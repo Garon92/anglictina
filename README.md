@@ -50,7 +50,7 @@ vite-plugin-pwa (Workbox), idb (IndexedDB), Vitest.
 
 ```
 src/
-  kit/            sdílený g92 kit (vendorovaná kopie z menu/kit — needitovat, aktualizace: menu/kit/sync.sh)
+  kit/            sdílený g92 kit (vendorovaná kopie z g92-kit v repu garon — needitovat, aktualizace: ~/AI/Garon/g92-kit/kit/sync.sh)
   components/     Layout (lišta + navigace), drill.tsx (společné stavební bloky cvičení), ui.tsx
   pages/          obrazovky jednotlivých modulů
   exam/           simulátor didaktického testu (struktura, bodování, přehrávač poslechu, výsledky)

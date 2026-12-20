@@ -3,7 +3,7 @@
 Webová aplikace (PWA) pro přípravu na státní maturitu z angličtiny — didaktický test CERMAT, úroveň B1.
 Běží na <https://garon92.github.io/anglictina/>, funguje offline a všechna data ukládá jen v zařízení.
 
-Součást rodiny aplikací [garon92.github.io](https://garon92.github.io/menu/) — sdílí design systém „g92 kit“
+Součást rodiny aplikací na [garon.cz](https://garon.cz/) — sdílí design systém „g92 kit“
 (horní lišta, motiv světlý/tmavý, zvuky, nastavení, statistiky pro menu).
 
 ## Co umí

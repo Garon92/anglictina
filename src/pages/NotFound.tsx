@@ -4,7 +4,7 @@ import { Empty } from '../ui/ui';
 export default function NotFound() {
   return (
     <div className="page">
-      <Empty title="Tahle stránka tu není" action={<Link to="/" className="btn btn--go">Na dnešní lekci</Link>}>
+      <Empty heading title="Tahle stránka tu není" action={<Link to="/" className="btn btn--go">Na dnešní lekci</Link>}>
         Odkaz je nejspíš starý.
       </Empty>
     </div>

@@ -184,10 +184,12 @@ export function Fold({ title, open = false, children }: { title: ReactNode; open
   );
 }
 
-export function Empty({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
+/** `heading`: the message is the whole page, so its title is the page heading. */
+export function Empty({ title, children, action, heading = false }: { title: string; children?: ReactNode; action?: ReactNode; heading?: boolean }) {
+  const Title = heading ? 'h1' : 'p';
   return (
     <div className="sheet empty">
-      <p className="empty__title">{title}</p>
+      <Title className="empty__title">{title}</Title>
       {children && <div className="empty__text">{children}</div>}
       {action && <div className="empty__do">{action}</div>}
     </div>

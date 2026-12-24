@@ -217,7 +217,7 @@ export default function ExamRunner() {
       return (
         <div className="page">
           <PageHead title="Žádný rozdělaný test" back="/exam" />
-          <Empty title="Tady teď nic nečeká" action={<Link to="/exam" className="btn btn--go">Vybrat test</Link>}>
+          <Empty heading title="Tady teď nic nečeká" action={<Link to="/exam" className="btn btn--go">Vybrat test</Link>}>
             Rozdělaný test tu najdeš, když ho v půlce přerušíš.
           </Empty>
         </div>

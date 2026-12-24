@@ -18,7 +18,7 @@ export const DIAGNOSTIC_QUESTIONS: DiagnosticQuestion[] = [
     level: 'A1',
     type: 'mcq',
     skill: 'vocab',
-    question: 'What is the colour of the sky on a clear day?',
+    question: 'What colour is the sky on a clear day?',
     options: ['red', 'blue', 'green', 'yellow'],
     answerIndex: 1,
     explanationCs: 'Nebe za jasného dne je modré – „blue“.',
@@ -31,7 +31,7 @@ export const DIAGNOSTIC_QUESTIONS: DiagnosticQuestion[] = [
     question: 'Which word means a place where you sleep?',
     options: ['kitchen', 'bedroom', 'garden', 'office'],
     answerIndex: 1,
-    explanationCs: '„Bedroom“ znamená ložnice – místnost, kde spíte.',
+    explanationCs: '„Bedroom“ znamená ložnice – místnost, kde se spí.',
   },
   {
     id: 'diag_03',
@@ -67,7 +67,7 @@ export const DIAGNOSTIC_QUESTIONS: DiagnosticQuestion[] = [
     level: 'A1',
     type: 'fill',
     skill: 'grammar',
-    question: 'They ___ from Prague. (to be)',
+    question: 'These are my friends Petr and Jana. They ___ from Prague. (to be)',
     answer: 'are',
     explanationCs: 'S „they“ se pojí tvar „are“.',
   },
@@ -79,7 +79,7 @@ export const DIAGNOSTIC_QUESTIONS: DiagnosticQuestion[] = [
     question: 'He ___ to school every day.',
     options: ['go', 'goes', 'going', 'gone'],
     answerIndex: 1,
-    explanationCs: 'Ve třetí osobě jednotného čísla přidáváme „-es“: he goes.',
+    explanationCs: 'Ve třetí osobě jednotného čísla přidáváme „-s“ nebo „-es“: he goes.',
   },
   {
     id: 'diag_08',
@@ -89,7 +89,7 @@ export const DIAGNOSTIC_QUESTIONS: DiagnosticQuestion[] = [
     question: '___ you like coffee?',
     options: ['Are', 'Do', 'Is', 'Has'],
     answerIndex: 1,
-    explanationCs: 'Otázky s „you“ v přítomném čase tvoříme pomocí „Do“.',
+    explanationCs: 'Otázku s „you“ a běžným slovesem (like) tvoříme v přítomném čase pomocí „Do“: Do you like…?',
   },
   {
     id: 'diag_09',
@@ -122,7 +122,7 @@ export const DIAGNOSTIC_QUESTIONS: DiagnosticQuestion[] = [
     question: 'If you feel "exhausted", you feel very ___.',
     options: ['happy', 'tired', 'hungry', 'angry'],
     answerIndex: 1,
-    explanationCs: '„Exhausted“ znamená velmi unavený – „tired“.',
+    explanationCs: '„Exhausted“ znamená „very tired“ – velmi unavený, vyčerpaný.',
   },
   {
     id: 'diag_12',
@@ -158,11 +158,11 @@ export const DIAGNOSTIC_QUESTIONS: DiagnosticQuestion[] = [
     level: 'A2',
     type: 'mcq',
     skill: 'grammar',
-    question: 'She ___ dinner when I called her.',
+    question: 'She ___ dinner when I called her, so she couldn\'t talk.',
     options: ['cooks', 'cooked', 'was cooking', 'has cooked'],
     answerIndex: 2,
     explanationCs:
-      'Probíhající děj v minulosti přerušený jinou událostí = past continuous: „was cooking“.',
+      'Děj, který v minulosti právě probíhal, když se stalo něco jiného = minulý čas průběhový (past continuous): „was cooking“.',
   },
   {
     id: 'diag_16',
@@ -239,8 +239,8 @@ export const DIAGNOSTIC_QUESTIONS: DiagnosticQuestion[] = [
     skill: 'vocab',
     question:
       'Despite all the difficulties, she managed to ___ her goal. (synonym of "achieve")',
-    answer: 'accomplish|reach|attain|fulfil|fulfill|realise|realize',
-    explanationCs: '„Accomplish“ (také „reach“, „attain“, „fulfil“) je synonymum pro „achieve“ – dosáhnout cíle.',
+    answer: 'reach|accomplish|attain|meet|fulfil|fulfill|realise|realize',
+    explanationCs: '„Reach“ (také „accomplish“, „attain“, „fulfil“) je synonymum pro „achieve“ – dosáhnout cíle.',
   },
   {
     id: 'diag_23',
@@ -278,10 +278,10 @@ export const DIAGNOSTIC_QUESTIONS: DiagnosticQuestion[] = [
     level: 'B1',
     type: 'fill',
     skill: 'grammar',
-    question: 'She asked me where I ___ the previous day. (to go – reported speech)',
+    question: 'She asked me where I ___ the previous day. (to go – past perfect)',
     answer: 'had gone',
     explanationCs:
-      'V nepřímé řeči se minulý čas mění na předminulý: went → „had gone“.',
+      'V nepřímé řeči se minulý čas posouvá do předminulého (past perfect): went → „had gone“.',
   },
   {
     id: 'diag_27',

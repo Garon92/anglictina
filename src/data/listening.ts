@@ -1,6 +1,7 @@
 import type { ListeningExercise } from '../types';
+import { TALKS } from './talks';
 
-export const LISTENING_EXERCISES: ListeningExercise[] = [
+const SHORT: ListeningExercise[] = [
   // ─── A1 DICTATION (listen_01–listen_04) ────────────────────────────
   {
     id: 'listen_01',
@@ -93,6 +94,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
     type: 'comprehension',
     level: 'A1',
     topic: 'travel',
+    title: 'At the Train Station',
     script:
       'I am at the train station. I want to go to Prague. The next train leaves at ten. I need to buy a ticket.',
     questions: [
@@ -102,6 +104,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'Where is the speaker?',
         options: ['At the airport', 'At the bus stop', 'At the train station', 'At home'],
         answerIndex: 2,
+        quote: 'I am at the train station.',
       },
       {
         id: 'listen_05_q2',
@@ -109,6 +112,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'The next train leaves at ten.',
         options: ['True', 'False'],
         answerIndex: 0,
+        quote: 'The next train leaves at ten.',
       },
     ],
   },
@@ -117,6 +121,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
     type: 'comprehension',
     level: 'A1',
     topic: 'weather',
+    title: 'A Sunny Day',
     script:
       'It is sunny today. It is warm outside. I don\'t need a jacket. I am going to go to the park.',
     questions: [
@@ -126,6 +131,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'What is the weather like?',
         options: ['Sunny', 'Cloudy', 'Rainy', 'Snowy'],
         answerIndex: 0,
+        quote: 'It is sunny today.',
       },
       {
         id: 'listen_06_q2',
@@ -133,6 +139,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'The speaker needs a jacket.',
         options: ['True', 'False'],
         answerIndex: 1,
+        quote: "I don't need a jacket.",
       },
     ],
   },
@@ -141,6 +148,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
     type: 'comprehension',
     level: 'A1',
     topic: 'freetime',
+    title: 'My Favourite Book',
     script:
       'I like to read books. My favourite book is about animals. I read every evening before bed.',
     questions: [
@@ -150,6 +158,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'What does the speaker like to do?',
         options: ['Watch TV', 'Cook dinner', 'Play games', 'Read books'],
         answerIndex: 3,
+        quote: 'I like to read books.',
       },
       {
         id: 'listen_07_q2',
@@ -157,6 +166,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'When does the speaker read?',
         options: ['In the morning', 'Every evening', 'After lunch', 'At weekends'],
         answerIndex: 1,
+        quote: 'I read every evening before bed.',
       },
     ],
   },
@@ -321,6 +331,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
     type: 'comprehension',
     level: 'A2',
     topic: 'daily',
+    title: "Tom's Morning",
     script:
       'Tom usually gets up at half past six. He has a shower and then eats breakfast with his family. He leaves the house at quarter past seven and walks to work. It takes him about twenty minutes.',
     questions: [
@@ -330,6 +341,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'What time does Tom get up?',
         options: ['At six', 'At half past six', 'At seven', 'At quarter past seven'],
         answerIndex: 1,
+        quote: 'Tom usually gets up at half past six.',
       },
       {
         id: 'listen_16_q2',
@@ -337,6 +349,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'Tom has breakfast with his family.',
         options: ['True', 'False'],
         answerIndex: 0,
+        quote: 'He has a shower and then eats breakfast with his family.',
       },
       {
         id: 'listen_16_q3',
@@ -344,6 +357,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'How long does it take Tom to get to work?',
         options: ['Five minutes', 'Ten minutes', 'Fifteen minutes', 'Twenty minutes'],
         answerIndex: 3,
+        quote: 'It takes him about twenty minutes.',
       },
     ],
   },
@@ -352,6 +366,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
     type: 'comprehension',
     level: 'A2',
     topic: 'family',
+    title: 'Sunday Lunch',
     script:
       'My name is Anna and I have a big family. I have two brothers and one sister. My older brother is married and has a baby daughter. We all meet at my parents\' house every Sunday for lunch.',
     questions: [
@@ -361,13 +376,15 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'How many brothers does Anna have?',
         options: ['One', 'Two', 'Three', 'Four'],
         answerIndex: 1,
+        quote: 'I have two brothers and one sister.',
       },
       {
         id: 'listen_17_q2',
         type: 'truefalse',
-        question: 'Anna\'s older brother has a son.',
+        question: 'Anna\'s older brother has a baby son.',
         options: ['True', 'False'],
         answerIndex: 1,
+        quote: 'My older brother is married and has a baby daughter.',
       },
       {
         id: 'listen_17_q3',
@@ -375,6 +392,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'When does the family meet?',
         options: ['Every Saturday', 'Every Sunday', 'Every Friday', 'Once a month'],
         answerIndex: 1,
+        quote: "We all meet at my parents' house every Sunday for lunch.",
       },
     ],
   },
@@ -383,6 +401,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
     type: 'comprehension',
     level: 'A2',
     topic: 'food',
+    title: 'An Italian Restaurant',
     script:
       'Last night we went to an Italian restaurant. I had pasta with tomato sauce and my friend ordered a large pizza. The food was delicious but the service was a bit slow. We waited thirty minutes for our meal.',
     questions: [
@@ -392,6 +411,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'What kind of restaurant did they go to?',
         options: ['Chinese', 'Mexican', 'Italian', 'French'],
         answerIndex: 2,
+        quote: 'Last night we went to an Italian restaurant.',
       },
       {
         id: 'listen_18_q2',
@@ -399,6 +419,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'They waited about half an hour for their food.',
         options: ['True', 'False'],
         answerIndex: 0,
+        quote: 'We waited thirty minutes for our meal.',
       },
     ],
   },
@@ -407,6 +428,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
     type: 'comprehension',
     level: 'A2',
     topic: 'shopping',
+    title: 'New Shoes',
     script:
       'I went to the shopping centre yesterday to buy new shoes. I tried on three pairs but they were all too expensive. In the end, I found a nice pair in a small shop near my house. They were on sale for half price.',
     questions: [
@@ -416,6 +438,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'What did the speaker want to buy?',
         options: ['New shoes', 'A jacket', 'A bag', 'A dress'],
         answerIndex: 0,
+        quote: 'I went to the shopping centre yesterday to buy new shoes.',
       },
       {
         id: 'listen_19_q2',
@@ -423,6 +446,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'The speaker bought shoes at the shopping centre.',
         options: ['True', 'False'],
         answerIndex: 1,
+        quote: 'I tried on three pairs but they were all too expensive.',
       },
       {
         id: 'listen_19_q3',
@@ -435,6 +459,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
           'At a market',
         ],
         answerIndex: 1,
+        quote: 'In the end, I found a nice pair in a small shop near my house.',
       },
     ],
   },
@@ -443,6 +468,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
     type: 'comprehension',
     level: 'A2',
     topic: 'work',
+    title: 'A Hotel Receptionist',
     script:
       'Sarah works as a receptionist at a hotel. She starts work at eight in the morning and finishes at four. She answers the phone, welcomes guests and helps them with their questions. She really enjoys meeting people from different countries.',
     questions: [
@@ -452,6 +478,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'Where does Sarah work?',
         options: ['At a school', 'At a hospital', 'At an office', 'At a hotel'],
         answerIndex: 3,
+        quote: 'Sarah works as a receptionist at a hotel.',
       },
       {
         id: 'listen_20_q2',
@@ -459,6 +486,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'What time does Sarah finish work?',
         options: ['At four', 'At five', 'At six', 'At eight'],
         answerIndex: 0,
+        quote: 'She starts work at eight in the morning and finishes at four.',
       },
       {
         id: 'listen_20_q3',
@@ -466,6 +494,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'Sarah enjoys meeting people from different countries.',
         options: ['True', 'False'],
         answerIndex: 0,
+        quote: 'She really enjoys meeting people from different countries.',
       },
     ],
   },
@@ -474,6 +503,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
     type: 'comprehension',
     level: 'A2',
     topic: 'education',
+    title: 'Our English Class',
     script:
       'Our English class is on Monday and Wednesday from nine to half past ten. The teacher gives us homework every week. We usually practise speaking in pairs and sometimes we watch short videos in English.',
     questions: [
@@ -483,6 +513,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'How often is the English class?',
         options: ['Twice a week', 'Three times a week', 'Four times a week', 'Every day'],
         answerIndex: 0,
+        quote: 'Our English class is on Monday and Wednesday from nine to half past ten.',
       },
       {
         id: 'listen_21_q2',
@@ -490,6 +521,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'The English class is on Monday and Friday.',
         options: ['True', 'False'],
         answerIndex: 1,
+        quote: 'Our English class is on Monday and Wednesday from nine to half past ten.',
       },
     ],
   },
@@ -498,6 +530,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
     type: 'comprehension',
     level: 'A2',
     topic: 'freetime',
+    title: 'A Bike Ride',
     script:
       'At weekends I usually go cycling with my friend Mark. We ride along the river for about an hour. After that, we stop at a café and have coffee and cake. It is our favourite weekend activity.',
     questions: [
@@ -507,6 +540,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'What do the speaker and Mark usually do at weekends?',
         options: ['Go swimming', 'Go running', 'Go cycling', 'Go hiking'],
         answerIndex: 2,
+        quote: 'At weekends I usually go cycling with my friend Mark.',
       },
       {
         id: 'listen_22_q2',
@@ -514,6 +548,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'They ride along the river.',
         options: ['True', 'False'],
         answerIndex: 0,
+        quote: 'We ride along the river for about an hour.',
       },
       {
         id: 'listen_22_q3',
@@ -526,6 +561,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
           'Watch a film at the cinema',
         ],
         answerIndex: 1,
+        quote: 'After that, we stop at a café and have coffee and cake.',
       },
     ],
   },
@@ -557,7 +593,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         id: 'listen_24_q1',
         type: 'fill',
         question: 'The match was ___ because of the heavy rain.',
-        answer: 'cancelled',
+        answer: 'cancelled|canceled',
       },
     ],
   },
@@ -666,13 +702,14 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
     type: 'comprehension',
     level: 'B1',
     topic: 'shopping',
+    title: 'Shopping Online',
     script:
       'More and more people prefer shopping online these days. You can compare prices easily, read customer reviews and have items delivered to your door. However, some people still enjoy going to real shops because they like to try things on before they buy them. Another disadvantage of online shopping is that you sometimes have to wait several days for delivery.',
     questions: [
       {
         id: 'listen_30_q1',
         type: 'mcq',
-        question: 'What is one advantage of online shopping mentioned in the text?',
+        question: 'What is one advantage of online shopping mentioned in the recording?',
         options: [
           'You can talk to shop assistants',
           'Items are always cheaper',
@@ -680,6 +717,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
           'Delivery is always free',
         ],
         answerIndex: 2,
+        quote: 'You can compare prices easily, read customer reviews and have items delivered to your door.',
       },
       {
         id: 'listen_30_q2',
@@ -687,6 +725,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'According to the speaker, delivery always takes several days.',
         options: ['True', 'False'],
         answerIndex: 1,
+        quote: 'Another disadvantage of online shopping is that you sometimes have to wait several days for delivery.',
       },
       {
         id: 'listen_30_q3',
@@ -699,6 +738,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
           'It is more expensive',
         ],
         answerIndex: 1,
+        quote: 'Another disadvantage of online shopping is that you sometimes have to wait several days for delivery.',
       },
     ],
   },
@@ -707,8 +747,9 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
     type: 'comprehension',
     level: 'B1',
     topic: 'work',
+    title: 'Working from Home',
     script:
-      'Since the pandemic, many companies have allowed their employees to work from home. Some people find it easier to concentrate without the noise of an open office. On the other hand, others miss the social contact with their colleagues. Many firms now offer a hybrid model where employees work from home two or three days a week and come to the office for the rest.',
+      'In recent years, many companies have allowed their employees to work from home. Some people find it easier to concentrate without the noise of an open-plan office. On the other hand, others miss the social contact with their colleagues. Many firms now offer a hybrid model where employees work from home two or three days a week and come to the office for the rest.',
     questions: [
       {
         id: 'listen_31_q1',
@@ -721,6 +762,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
           'They don\'t need a computer',
         ],
         answerIndex: 0,
+        quote: 'Some people find it easier to concentrate without the noise of an open-plan office.',
       },
       {
         id: 'listen_31_q2',
@@ -728,6 +770,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'In the hybrid model, employees work from home four days a week.',
         options: ['True', 'False'],
         answerIndex: 1,
+        quote: 'Many firms now offer a hybrid model where employees work from home two or three days a week and come to the office for the rest.',
       },
       {
         id: 'listen_31_q3',
@@ -740,6 +783,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
           'Working in two different offices',
         ],
         answerIndex: 1,
+        quote: 'Many firms now offer a hybrid model where employees work from home two or three days a week and come to the office for the rest.',
       },
     ],
   },
@@ -748,13 +792,14 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
     type: 'comprehension',
     level: 'B1',
     topic: 'education',
+    title: 'Learning a Language',
     script:
-      'Learning a foreign language takes time and patience. Experts say the best way to improve is to practise every day, even if it is only for fifteen minutes. Reading books, listening to podcasts and watching films in the target language can all help. It is also very useful to speak with native speakers whenever you get the chance.',
+      'Learning a foreign language takes time and patience. Experts say the best way to improve is to practise every day, even if it is only for fifteen minutes. Reading books, listening to podcasts and watching films in the language you are learning can all help. It is also very useful to speak with native speakers whenever you get the chance.',
     questions: [
       {
         id: 'listen_32_q1',
         type: 'mcq',
-        question: 'According to the text, what is the best way to improve?',
+        question: 'According to the recording, what is the best way to improve?',
         options: [
           'Practise every day',
           'Study for many hours once a week',
@@ -762,6 +807,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
           'Take expensive courses',
         ],
         answerIndex: 0,
+        quote: 'Experts say the best way to improve is to practise every day, even if it is only for fifteen minutes.',
       },
       {
         id: 'listen_32_q2',
@@ -769,6 +815,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'Experts say you need to practise for at least an hour a day.',
         options: ['True', 'False'],
         answerIndex: 1,
+        quote: 'Experts say the best way to improve is to practise every day, even if it is only for fifteen minutes.',
       },
       {
         id: 'listen_32_q3',
@@ -781,6 +828,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
           'Memorising word lists',
         ],
         answerIndex: 2,
+        quote: 'It is also very useful to speak with native speakers whenever you get the chance.',
       },
     ],
   },
@@ -789,6 +837,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
     type: 'comprehension',
     level: 'B1',
     topic: 'health',
+    title: "A Good Night's Sleep",
     script:
       'Getting enough sleep is essential for good health. Most adults need between seven and nine hours of sleep each night. If you don\'t sleep well, you may feel tired and find it hard to concentrate during the day. Doctors recommend avoiding screens for at least an hour before bed and keeping your bedroom cool and dark.',
     questions: [
@@ -803,6 +852,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
           'Nine to eleven hours',
         ],
         answerIndex: 2,
+        quote: 'Most adults need between seven and nine hours of sleep each night.',
       },
       {
         id: 'listen_33_q2',
@@ -810,6 +860,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'Doctors recommend keeping your bedroom warm.',
         options: ['True', 'False'],
         answerIndex: 1,
+        quote: 'Doctors recommend avoiding screens for at least an hour before bed and keeping your bedroom cool and dark.',
       },
     ],
   },
@@ -818,6 +869,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
     type: 'comprehension',
     level: 'B1',
     topic: 'travel',
+    title: 'A Road Trip in France',
     script:
       'Last summer, we went on a road trip through southern France. We rented a car in Nice and drove along the coast towards Marseille. The scenery was absolutely beautiful, with the blue sea on one side and hills on the other. We stopped in several small villages to try local food and visit markets. The whole trip took about ten days and it was one of the best holidays we have ever had.',
     questions: [
@@ -827,6 +879,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'Where did they rent a car?',
         options: ['In Paris', 'In Marseille', 'In Lyon', 'In Nice'],
         answerIndex: 3,
+        quote: 'We rented a car in Nice and drove along the coast towards Marseille.',
       },
       {
         id: 'listen_34_q2',
@@ -834,6 +887,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'The trip lasted about two weeks.',
         options: ['True', 'False'],
         answerIndex: 1,
+        quote: 'The whole trip took about ten days and it was one of the best holidays we have ever had.',
       },
       {
         id: 'listen_34_q3',
@@ -846,6 +900,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
           'They took cooking lessons',
         ],
         answerIndex: 0,
+        quote: 'We stopped in several small villages to try local food and visit markets.',
       },
     ],
   },
@@ -854,6 +909,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
     type: 'comprehension',
     level: 'B1',
     topic: 'sports',
+    title: 'Why People Run',
     script:
       'Running has become one of the most popular forms of exercise worldwide. You don\'t need any special equipment, just a good pair of shoes. Many cities now organise free weekly runs in local parks. Beginners should start slowly and gradually increase their distance. It is important to warm up before you run and stretch afterwards to prevent injuries.',
     questions: [
@@ -868,6 +924,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
           'A gym membership',
         ],
         answerIndex: 2,
+        quote: "You don't need any special equipment, just a good pair of shoes.",
       },
       {
         id: 'listen_35_q2',
@@ -875,6 +932,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
         question: 'Many cities organise free runs once a month.',
         options: ['True', 'False'],
         answerIndex: 1,
+        quote: 'Many cities now organise free weekly runs in local parks.',
       },
       {
         id: 'listen_35_q3',
@@ -887,6 +945,7 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
           'To improve your breathing',
         ],
         answerIndex: 1,
+        quote: 'It is important to warm up before you run and stretch afterwards to prevent injuries.',
       },
     ],
   },
@@ -978,3 +1037,6 @@ export const LISTENING_EXERCISES: ListeningExercise[] = [
     ],
   },
 ];
+
+/** Single sentences, short talks of one person and conversations. */
+export const LISTENING_EXERCISES: ListeningExercise[] = [...SHORT, ...TALKS];

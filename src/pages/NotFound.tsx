@@ -1,15 +1,12 @@
 import { Link } from 'react-router';
+import { Empty } from '../ui/ui';
 
 export default function NotFound() {
   return (
-    <div className="page-container py-12 text-center">
-      <div className="mb-3 text-5xl" aria-hidden="true">🧭</div>
-      <h1 className="page-title">Tahle stránka neexistuje</h1>
-      <p className="page-subtitle">Možná se změnila adresa. Zkus to z přehledu.</p>
-      <div className="flex justify-center gap-3">
-        <Link to="/" className="btn-primary">Dnešní plán</Link>
-        <Link to="/practice" className="btn-secondary">Procvičování</Link>
-      </div>
+    <div className="page">
+      <Empty title="Tahle stránka tu není" action={<Link to="/" className="btn btn--go">Na dnešní lekci</Link>}>
+        Odkaz je nejspíš starý.
+      </Empty>
     </div>
   );
 }

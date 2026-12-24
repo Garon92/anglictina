@@ -28,25 +28,25 @@ export const WORD_ORDER_EXERCISES: WordOrderExercise[] = [
   {
     id: 'wo_03',
     level: 'A1',
-    words: ['together', 'play', 'football', 'they'],
-    answer: 'They play football together.',
-    hintCs: 'Hrají spolu fotbal.',
+    words: ['very', 'play', 'football', 'well', 'they'],
+    answer: 'They play football very well.',
+    hintCs: 'Hrají fotbal velmi dobře.',
     category: 'basic_svo',
   },
   {
     id: 'wo_04',
     level: 'A1',
-    words: ['black', 'drinks', 'coffee', 'he'],
-    answer: 'He drinks black coffee.',
-    hintCs: 'Pije černou kávu.',
+    words: ['green', 'drinks', 'tea', 'he'],
+    answer: 'He drinks green tea.',
+    hintCs: 'Pije zelený čaj.',
     category: 'basic_svo',
   },
   {
     id: 'wo_05',
     level: 'A1',
-    words: ['at', 'lunch', 'eat', 'school', 'we'],
-    answer: 'We eat lunch at school.',
-    hintCs: 'Jíme oběd ve škole.',
+    words: ['every', 'fish', 'eat', 'friday', 'we'],
+    answer: 'We eat fish every Friday.',
+    hintCs: 'Každý pátek jíme rybu.',
     category: 'basic_svo',
   },
   {
@@ -86,7 +86,7 @@ export const WORD_ORDER_EXERCISES: WordOrderExercise[] = [
     level: 'B1',
     words: ['a', 'wanted', 'has', 'to', 'she', 'become', 'always', 'doctor'],
     answer: 'She has always wanted to become a doctor.',
-    hintCs: 'Vždycky chtěla být lékařkou.',
+    hintCs: 'Vždycky se chtěla stát lékařkou.',
     category: 'basic_svo',
   },
 
@@ -158,9 +158,9 @@ export const WORD_ORDER_EXERCISES: WordOrderExercise[] = [
   {
     id: 'wo_19',
     level: 'B1',
-    words: ['do', 'place', 'you', 'what', 'in', 'my', 'would'],
-    answer: 'What would you do in my place?',
-    hintCs: 'Co bys dělal na mém místě?',
+    words: ['to', 'film', 'you', 'which', 'us', 'would', 'recommend'],
+    answer: 'Which film would you recommend to us?',
+    hintCs: 'Který film bys nám doporučila?',
     category: 'questions',
   },
   {
@@ -208,9 +208,9 @@ export const WORD_ORDER_EXERCISES: WordOrderExercise[] = [
   {
     id: 'wo_25',
     level: 'A2',
-    words: ['our', 'not', 'yet', 'finished', 'have', 'we', 'homework'],
-    answer: 'We have not finished our homework yet.',
-    hintCs: 'Ještě jsme nedodělali domácí úkol.',
+    words: ['our', 'not', 'finished', 'have', 'we', 'homework'],
+    answer: 'We have not finished our homework.',
+    hintCs: 'Nedodělali jsme domácí úkol.',
     category: 'negatives',
   },
   {
@@ -258,9 +258,9 @@ export const WORD_ORDER_EXERCISES: WordOrderExercise[] = [
   {
     id: 'wo_31',
     level: 'A1',
-    words: ['warm', 'always', 'drinks', 'milk', 'she'],
-    answer: 'She always drinks warm milk.',
-    hintCs: 'Vždycky pije teplé mléko.',
+    words: ['apple', 'always', 'drinks', 'juice', 'she'],
+    answer: 'She always drinks apple juice.',
+    hintCs: 'Vždycky pije jablečný džus.',
     category: 'adverbs',
   },
   {
@@ -274,17 +274,17 @@ export const WORD_ORDER_EXERCISES: WordOrderExercise[] = [
   {
     id: 'wo_33',
     level: 'A1',
-    words: ['in', 'bed', 'read', 'i', 'often'],
-    answer: 'I often read in bed.',
-    hintCs: 'Často čtu v posteli.',
+    words: ['hungry', 'am', 'i', 'always'],
+    answer: 'I am always hungry.',
+    hintCs: 'Mám pořád hlad.',
     category: 'adverbs',
   },
   {
     id: 'wo_34',
     level: 'A1',
-    words: ['school', 'walk', 'usually', 'to', 'they'],
-    answer: 'They usually walk to school.',
-    hintCs: 'Obvykle chodí do školy pěšky.',
+    words: ['school', 'walk', 'always', 'to', 'they'],
+    answer: 'They always walk to school.',
+    hintCs: 'Vždycky chodí do školy pěšky.',
     category: 'adverbs',
   },
   {
@@ -306,17 +306,17 @@ export const WORD_ORDER_EXERCISES: WordOrderExercise[] = [
   {
     id: 'wo_37',
     level: 'A2',
-    words: ['always', 'arrives', 'on', 'almost', 'time', 'he'],
-    answer: 'He almost always arrives on time.',
-    hintCs: 'Téměř vždy přichází včas.',
+    words: ['never', 'on', 'is', 'time', 'he'],
+    answer: 'He is never on time.',
+    hintCs: 'Nikdy nechodí včas.',
     category: 'adverbs',
   },
   {
     id: 'wo_38',
     level: 'B1',
-    words: ['probably', 'come', 'party', 'the', 'to', 'she', 'won\'t'],
-    answer: 'She probably won\'t come to the party.',
-    hintCs: 'Pravděpodobně na večírek nepřijde.',
+    words: ['always', 'good', 'maths', 'been', 'at', 'she', 'has'],
+    answer: 'She has always been good at maths.',
+    hintCs: 'Vždycky byla dobrá v matematice.',
     category: 'adverbs',
   },
   {
@@ -330,9 +330,9 @@ export const WORD_ORDER_EXERCISES: WordOrderExercise[] = [
   {
     id: 'wo_40',
     level: 'B1',
-    words: ['terrible', 'experienced', 'they', 'such', 'before', 'had', 'never', 'a', 'storm'],
-    answer: 'They had never experienced such a terrible storm before.',
-    hintCs: 'Nikdy předtím nezažili tak hroznou bouři.',
+    words: ['terrible', 'experienced', 'they', 'such', 'had', 'never', 'a', 'storm'],
+    answer: 'They had never experienced such a terrible storm.',
+    hintCs: 'Do té doby nikdy nezažili tak hroznou bouři.',
     category: 'adverbs',
   },
 
@@ -348,9 +348,9 @@ export const WORD_ORDER_EXERCISES: WordOrderExercise[] = [
   {
     id: 'wo_42',
     level: 'A1',
-    words: ['home', 'now', 'is', 'she', 'at'],
-    answer: 'She is at home now.',
-    hintCs: 'Teď je doma.',
+    words: ['home', 'today', 'is', 'she', 'at'],
+    answer: 'She is at home today.',
+    hintCs: 'Dnes je doma.',
     category: 'time_place',
   },
   {
@@ -404,17 +404,17 @@ export const WORD_ORDER_EXERCISES: WordOrderExercise[] = [
   {
     id: 'wo_49',
     level: 'B1',
-    words: ['since', 'graduated', 'been', 'from', 'university', 'berlin', 'she', 'in', 'has', 'living', 'she'],
-    answer: 'She has been living in Berlin since she graduated from university.',
-    hintCs: 'Žije v Berlíně od té doby, co dokončila univerzitu.',
+    words: ['to', 'we', 'next', 'flat', 'moving', 'a', 'month', 'are', 'bigger'],
+    answer: 'We are moving to a bigger flat next month.',
+    hintCs: 'Příští měsíc se stěhujeme do většího bytu.',
     category: 'time_place',
   },
   {
     id: 'wo_50',
     level: 'B1',
-    words: ['a', 'we', 'in', 'staying', 'by', 'be', 'sea', 'hotel', 'the', 'will'],
-    answer: 'We will be staying in a hotel by the sea.',
-    hintCs: 'Budeme bydlet v hotelu u moře.',
+    words: ['week', 'we', 'in', 'staying', 'small', 'be', 'next', 'hotel', 'a', 'will'],
+    answer: 'We will be staying in a small hotel next week.',
+    hintCs: 'Příští týden budeme bydlet v malém hotelu.',
     category: 'time_place',
   },
 
@@ -480,7 +480,7 @@ export const WORD_ORDER_EXERCISES: WordOrderExercise[] = [
     level: 'A2',
     words: ['ring', 'little', 'found', 'a', 'silver', 'she', 'lovely'],
     answer: 'She found a lovely little silver ring.',
-    hintCs: 'Našla roztomilý malý stříbrný prsten.',
+    hintCs: 'Našla krásný malý stříbrný prsten.',
     category: 'adjective_order',
   },
   {
@@ -504,8 +504,8 @@ export const WORD_ORDER_EXERCISES: WordOrderExercise[] = [
   {
     id: 'wo_61',
     level: 'A2',
-    words: ['very', 'is', 'think', 'smart', 'that', 'i', 'she'],
-    answer: 'I think that she is very smart.',
+    words: ['very', 'is', 'think', 'clever', 'that', 'i', 'she'],
+    answer: 'I think that she is very clever.',
     hintCs: 'Myslím, že je velmi chytrá.',
     category: 'complex',
   },
@@ -664,14 +664,3 @@ export const WORD_ORDER_EXERCISES: WordOrderExercise[] = [
     category: 'indirect',
   },
 ];
-
-export const WORD_ORDER_CATEGORIES: Record<string, string> = {
-  basic_svo: 'Základní pořadí SVO (podmět-sloveso-předmět)',
-  questions: 'Otázky',
-  negatives: 'Zápory',
-  adverbs: 'Příslovce (pozice příslovcí)',
-  time_place: 'Čas a místo',
-  adjective_order: 'Pořadí přídavných jmen',
-  complex: 'Složité věty (vedlejší věty, podmínkové věty)',
-  indirect: 'Nepřímá řeč a nepřímé otázky',
-};

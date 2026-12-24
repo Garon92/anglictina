@@ -10,7 +10,7 @@ const READING_TEXTS_BASE: ReadingText[] = [
     level: 'A1',
     topic: 'daily',
     text:
-      'I wake up at seven o\'clock every morning. First, I brush my teeth and take a shower. ' +
+      'I wake up at seven o\'clock every morning. First, I brush my teeth and have a shower. ' +
       'Then I have breakfast. I usually eat bread with butter and drink tea. I go to school by bus. ' +
       'School starts at eight. I have lunch at school at twelve. After school, I do my homework and ' +
       'play computer games. In the evening, I watch TV with my family. I go to bed at ten o\'clock.',
@@ -154,7 +154,7 @@ const READING_TEXTS_BASE: ReadingText[] = [
     level: 'A2',
     topic: 'food',
     text:
-      'Eating healthy food is very important for teenagers. Your body needs energy to study, do sports, and grow. ' +
+      'Eating healthy food is very important for teenagers. Your body needs energy to study, do sport, and grow. ' +
       'A good breakfast gives you energy for the morning. You should eat fruit and vegetables every day — doctors say ' +
       'at least five portions. It is also important to drink enough water. Many students drink too much cola or juice ' +
       'with a lot of sugar. Fast food like burgers and chips tastes good, but you should not eat it every day. ' +
@@ -166,7 +166,7 @@ const READING_TEXTS_BASE: ReadingText[] = [
         id: 'read_food_01_q1',
         type: 'mcq',
         question: 'How many portions of fruit and vegetables should you eat daily?',
-        options: ['At least two', 'At least three', 'At least four', 'At least five'],
+        options: ['One or two', 'Two or three', 'Three or four', 'Five or more'],
         answerIndex: 3,
       },
       {
@@ -266,7 +266,7 @@ const READING_TEXTS_BASE: ReadingText[] = [
       'can reach 35 degrees in July and August. Many Czech people go swimming or visit castles during their holidays. ' +
       'Autumn starts in September. The leaves on the trees change colour to yellow, orange, and red. It often rains ' +
       'in October and November. Winter can be very cold with temperatures below zero. It sometimes snows in December ' +
-      'and January. Many people enjoy skiing in the mountains, for example in Krkonoše. ' +
+      'and January. Many people enjoy skiing, for example in the Krkonoše Mountains. ' +
       'Czech weather can be unpredictable — you might need sunglasses and an umbrella on the same day!',
     questions: [
       {
@@ -279,7 +279,7 @@ const READING_TEXTS_BASE: ReadingText[] = [
       {
         id: 'read_weather_01_q2',
         type: 'mcq',
-        question: 'What temperature can it reach in summer?',
+        question: 'How high can temperatures get in summer?',
         options: ['20 degrees', '25 degrees', '30 degrees', '35 degrees'],
         answerIndex: 3,
       },
@@ -293,8 +293,8 @@ const READING_TEXTS_BASE: ReadingText[] = [
       {
         id: 'read_weather_01_q4',
         type: 'mcq',
-        question: 'Where do many people go skiing?',
-        options: ['In Šumava', 'In Krkonoše', 'In Jeseníky', 'In Beskydy'],
+        question: 'According to the text, where do many people go skiing?',
+        options: ['In the Šumava Mountains', 'In the Krkonoše Mountains', 'In the Jeseníky Mountains', 'In the Beskydy Mountains'],
         answerIndex: 1,
       },
       {
@@ -402,7 +402,7 @@ const READING_TEXTS_BASE: ReadingText[] = [
       {
         id: 'read_nature_01_q2',
         type: 'truefalse',
-        question: 'In the Czech Republic, towns have containers for sorting waste.',
+        question: 'In the Czech Republic, most towns have containers for sorting waste.',
         options: ['True', 'False'],
         answerIndex: 0,
       },
@@ -443,7 +443,7 @@ const READING_TEXTS_BASE: ReadingText[] = [
     topic: 'work',
     text:
       'Finding your first job can be both exciting and stressful. Many Czech students start working part-time ' +
-      'while they are still at secondary school, usually in shops, cafés, or as tutors. A part-time job teaches ' +
+      'while they are still at secondary school, usually in shops or cafés, or as tutors. A part-time job teaches ' +
       'you important skills like responsibility, time management, and communication.\n\n' +
       'When you apply for a job, you need to write a CV and sometimes a cover letter. Your CV should include your ' +
       'personal details, education, skills, and any work experience you have. It is a good idea to mention ' +
@@ -459,7 +459,7 @@ const READING_TEXTS_BASE: ReadingText[] = [
         question: 'Where do many Czech students work part-time?',
         options: [
           'In offices and banks',
-          'In shops, cafés, or as tutors',
+          'In shops or cafés, or as tutors',
           'In hospitals',
           'In factories',
         ],
@@ -585,9 +585,3 @@ export const READING_TEXTS: ReadingText[] = [
   ...READING_TEXTS_EXTRA1,
   ...READING_TEXTS_EXTRA2,
 ];
-
-export const READING_BY_LEVEL = (level: string) =>
-  READING_TEXTS.filter(t => t.level === level);
-
-export const READING_BY_TOPIC = (topic: string) =>
-  READING_TEXTS.filter(t => t.topic === topic);

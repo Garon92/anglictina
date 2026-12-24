@@ -1,493 +1,526 @@
-import { Fragment, useState, type ReactNode } from 'react';
-import type { ExamSet, PictureOption } from './types';
-import type { ExamAnswers } from './scoring';
-import { itemResults, isOpenAnswerCorrect } from './scoring';
+import { Fragment, useEffect, useState, type ReactNode } from 'react';
+import { displayAnswer, wordCount } from '../lib/answer';
+import { cz } from '../lib/cz';
+import { Lookup } from '../ui/Lookup';
+import { Box } from '../ui/marks';
+import { Icon } from '../ui/icons';
+import { Picture } from './pictures';
+import { Recording } from './Recording';
+import { checkOpen, itemResults, stripAffixes, type ExamAnswers } from './scoring';
 import { LETTERS, partInfo, type PartNo } from './structure';
-import ListeningPlayer from './ListeningPlayer';
-import { wordCount, displayAnswer } from '../lib/answer';
+import type { ExamSet, TrueFalseItem } from './types';
 
-export interface PartViewProps {
+interface PartViewProps {
   part: PartNo;
   set: ExamSet;
   answers: ExamAnswers;
-  onChange: (next: ExamAnswers) => void;
-  /** Show correct/incorrect marks and explanations (read-only). */
-  review: boolean;
-  /** Training mode — unlimited replays. */
+  onChange?: (next: ExamAnswers) => void;
+  /** Corrected: shows what was right and why, nothing can be changed. */
+  review?: boolean;
+  /** Training: recordings can be played as many times as needed. */
   practice: boolean;
-  plays: Record<string, number>;
-  onPlay: (key: string) => void;
+  plays?: Record<string, number>;
+  onPlay?: (key: string) => void;
+  /** Task to show, e.g. after a tap on the answer sheet; a new object goes there again. */
+  target?: { task: number };
 }
 
-export default function PartView(props: PartViewProps) {
-  switch (props.part) {
-    case 1: return <Part1 {...props} />;
-    case 2: return <Part2 {...props} />;
-    case 3: return <Part3 {...props} />;
-    case 4: return <Part4 {...props} />;
-    case 5: return <Part5 {...props} />;
-    case 6: return <Part6 {...props} />;
-    case 7: return <Part7 {...props} />;
-    case 8: return <Part8 {...props} />;
-    case 9: return <Part9 {...props} />;
-    case 10: return <Part10 {...props} />;
+/** Text of the instructions, as printed in the booklet. */
+export function instructions(p: PartNo, set: ExamSet): string {
+  switch (p) {
+    case 1: return 'Uslyšíte čtyři krátké nahrávky. Nejprve uslyšíte otázku a poté nahrávku. Ke každé úloze vyberte jeden správný obrázek A–D.';
+    case 2: return set.part2.introCs;
+    case 3: return set.part3.introCs;
+    case 4: return 'Uslyšíte čtyři krátké nahrávky. Nejprve uslyšíte otázku a poté nahrávku. Ke každé úloze vyberte jednu správnou odpověď A–D.';
+    case 5: return 'Přečtěte si pět krátkých textů. Ke každému vyberte jednu správnou odpověď A–D.';
+    case 6: return set.part6.introCs;
+    case 7: return set.part7.introCs;
+    case 8: return set.part8.introCs;
+    case 9: return set.part9.introCs;
+    case 10: return set.part10.introCs;
   }
 }
 
-/* ─── helpers ──────────────────────────────────────────────────────── */
-
-function taskNo(part: PartNo, i: number) {
-  return partInfo(part).firstTask + i;
+export default function PartView(p: PartViewProps) {
+  const { target } = p;
+  // Wait for the layout of the new part (and of the docked text on phones), then go to the task.
+  useEffect(() => {
+    if (!target) return;
+    const t = window.setTimeout(() => showTask(target.task), 60);
+    return () => window.clearTimeout(t);
+  }, [target]);
+  // The meaning of a word is no secret once the test is over.
+  return p.review ? <Lookup className="booklet">{render(p)}</Lookup> : <div className="booklet">{render(p)}</div>;
 }
 
-function set<K extends keyof ExamAnswers>(a: ExamAnswers, key: K, i: number, v: ExamAnswers[K][number]): ExamAnswers {
-  const arr = [...(a[key] as unknown[])] as ExamAnswers[K];
-  (arr as unknown[])[i] = v;
-  return { ...a, [key]: arr };
+function render(p: PartViewProps) {
+  switch (p.part) {
+    case 1: return <Pictures {...p} />;
+    case 2: return <Dialogue {...p} />;
+    case 3: return <Monologue {...p} />;
+    case 4: return <ShortRecordings {...p} />;
+    case 5: return <ShortTexts {...p} />;
+    case 6: return <InfoText {...p} />;
+    case 7: return <Article {...p} />;
+    case 8: return <Matching {...p} />;
+    case 9: return <ClozeChoice {...p} />;
+    case 10: return <OpenCloze {...p} />;
+  }
 }
 
-function Player({ p, k, script, intro, label }: { p: PartViewProps; k: string; script: string; intro?: string; label?: string }) {
+function showTask(task: number) {
+  const el = document.getElementById(`u${task}`);
+  if (!el) return;
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  void el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+  el.querySelector('.q__no')?.animate([{ background: 'var(--marker)' }, { background: 'var(--marker)', offset: 0.6 }, { background: 'transparent' }], 1600);
+}
+
+/* ─── Shared pieces ──────────────────────────────────────────────── */
+
+type AnswerKey = keyof ExamAnswers;
+
+function useAnswer<K extends AnswerKey>(p: PartViewProps, key: K) {
+  return (i: number, v: ExamAnswers[K][number]) => {
+    const next = [...(p.answers[key] as unknown[])];
+    next[i] = v;
+    p.onChange?.({ ...p.answers, [key]: next });
+  };
+}
+
+/** One task: number, content and, when corrected, points in the margin. */
+function Task({ p, i, ok, children }: { p: PartViewProps; i: number; ok?: boolean; children: ReactNode }) {
+  const info = partInfo(p.part);
   return (
-    <ListeningPlayer
+    <li className="q" id={`u${info.firstTask + i}`}>
+      <span className="q__no">{info.firstTask + i}</span>
+      <div className="q__body">{children}</div>
+      {ok !== undefined && <span className={`q__points ${ok ? 'ok' : 'bad'}`} aria-label={ok ? 'správně' : 'špatně'}>{ok ? `+${info.pointsPerItem}` : '0'}</span>}
+    </li>
+  );
+}
+
+/** Why the answer is what it is: open after a mistake, folded when it was right. */
+function Why({ ok, children }: { ok: boolean; children: string }) {
+  return ok ? (
+    <details className="why">
+      <summary>Proč</summary>
+      <p>{cz(children)}</p>
+    </details>
+  ) : (
+    <p className="verdict verdict--bad verdict__why">{cz(children)}</p>
+  );
+}
+
+const Question = ({ children }: { children: ReactNode }) => <p className="q__text" lang="en">{children}</p>;
+
+function Sound({ p, id, script, intro, excuse }: { p: PartViewProps; id: string; script: string; intro?: string; excuse?: boolean }) {
+  return (
+    <Recording
       script={script}
       intro={intro}
-      maxPlays={p.practice || p.review ? Infinity : 2}
-      used={p.plays[k] ?? 0}
-      onPlay={() => p.onPlay(k)}
-      showTranscript={p.review}
-      label={label}
+      used={p.plays?.[id] ?? 0}
+      limited={!p.practice && !p.review}
+      onPlay={() => p.onPlay?.(id)}
+      transcript={!!p.review}
+      excuse={excuse}
     />
   );
 }
 
-function TaskHeader({ no, children, result }: { no: number; children: ReactNode; result?: boolean }) {
-  return (
-    <div className="mb-2 flex items-start gap-2.5">
-      <span className={`exam-task-no ${result === true ? 'is-ok' : result === false ? 'is-bad' : ''}`}>{no}</span>
-      <div className="min-w-0 flex-1 pt-0.5 font-bold text-fg" lang="en">{children}</div>
-    </div>
-  );
+/** Which box was crossed just now (only that one is drawn stroke by stroke). */
+function useDrawn() {
+  const [drawn, setDrawn] = useState<string | null>(null);
+  return { isNew: (k: string | number) => drawn === String(k), draw: (k: string | number) => setDrawn(String(k)) };
 }
 
-function Explain({ show, ok, children, answer }: { show: boolean; ok: boolean; children: ReactNode; answer?: ReactNode }) {
-  if (!show) return null;
-  return (
-    <div className={`feedback mt-2 !py-2 text-sm ${ok ? 'feedback--ok' : 'feedback--bad'}`}>
-      {!ok && answer && <div className="font-bold text-fg">Správně: <span lang="en">{answer}</span></div>}
-      <div className="text-muted">{children}</div>
-    </div>
-  );
+function OptionBox({ i, value, right, review, isNew }: { i: number; value: number | null | undefined; right: number; review?: boolean; isNew: boolean }) {
+  const mine = value === i;
+  return <Box state={!mine ? 'empty' : !review ? 'crossed' : i === right ? 'right' : 'wrong'} missed={!!review && i === right} draw={mine && isNew} seed={i * 3 + right} />;
 }
 
-function Choice({
-  letter, label, selected, onClick, disabled, state, lang = 'en', compact = false,
-}: {
-  letter: string;
-  label: ReactNode;
-  selected: boolean;
-  onClick: () => void;
-  disabled: boolean;
-  state?: 'correct' | 'wrong' | 'dim';
-  lang?: string;
-  compact?: boolean;
+const optionState = (i: number, value: number | null | undefined, right: number, review?: boolean) =>
+  !review ? '' : i === right ? ' is-right' : i === value ? ' is-wrong' : ' is-dim';
+
+/** Something to cross; in a corrected test only text, with the result in words for those who cannot see it. */
+function Choice({ review, mine, right, className, label, title, onPick, children }: {
+  review?: boolean;
+  mine: boolean;
+  right: boolean;
+  className: string;
+  label?: string;
+  title?: string;
+  onPick: () => void;
+  children: ReactNode;
 }) {
-  const cls = `opt ${compact ? 'opt--compact ' : ''}${state === 'correct' ? 'is-correct' : state === 'wrong' ? 'is-wrong' : state === 'dim' ? 'is-dim' : selected ? 'is-selected' : ''}`;
+  if (!review) return <button type="button" className={className} aria-pressed={mine} aria-label={label} title={title} onClick={onPick}>{children}</button>;
+  const says = [right && 'správná odpověď', mine && 'tvoje odpověď'].filter(Boolean).join(', ');
   return (
-    <button type="button" className={cls} onClick={onClick} disabled={disabled} aria-pressed={selected} lang={lang}>
-      <span className="opt__key" aria-hidden="true">{letter}</span>
-      <span className="flex-1">{label}</span>
-    </button>
+    <div className={className} title={title}>
+      {children}
+      {says && <span className="sr-only">{says}</span>}
+    </div>
   );
 }
 
-function McqOptions({
-  options, value, onPick, review, answer,
-}: {
-  options: string[];
+function Options({ options, value, right, onPick, review, label }: {
+  options: readonly string[];
   value: number | null;
+  right: number;
   onPick: (i: number) => void;
-  review: boolean;
-  answer: number;
+  review?: boolean;
+  label: string;
 }) {
+  const pen = useDrawn();
   return (
-    <div className="grid gap-2 sm:grid-cols-2" role="radiogroup">
+    <div className="answers" role="group" aria-label={label}>
       {options.map((o, i) => (
-        <Choice
-          key={i}
-          letter={LETTERS[i]}
-          label={o}
-          selected={value === i}
-          onClick={() => onPick(i)}
-          disabled={review}
-          state={review ? (i === answer ? 'correct' : i === value ? 'wrong' : 'dim') : undefined}
-        />
+        <Choice key={i} review={review} mine={value === i} right={i === right} className={`answer${optionState(i, value, right, review)}`} onPick={() => { pen.draw(i); onPick(i); }}>
+          <OptionBox i={i} value={value} right={right} review={review} isNew={pen.isNew(i)} />
+          <span className="answer__key" aria-hidden="true">{LETTERS[i]}</span>
+          <span className="answer__text" lang="en">{review && i === value && i !== right ? <s>{o}</s> : o}</span>
+        </Choice>
       ))}
     </div>
   );
 }
 
-function TrueFalse({ value, onPick, review, answer }: { value: boolean | null; onPick: (v: boolean) => void; review: boolean; answer: boolean }) {
-  const st = (v: boolean) => (review ? (v === answer ? 'correct' : v === value ? 'wrong' : 'dim') : undefined);
+/** A line in capitals is a heading (`sections`: so is any short line without a full stop), one with a bullet belongs to a list. */
+function Paragraphs({ text, sections = false }: { text: string; sections?: boolean }) {
+  const heading = (s: string) => (s === s.toUpperCase() && /[A-Z]{3}/.test(s)) || (sections && s.length < 40 && !/[.,:!?]$/.test(s));
   return (
-    <div className="flex shrink-0 gap-2" role="radiogroup" aria-label="Pravda, nebo nepravda">
-      {([true, false] as const).map((v) => (
-        <button
-          key={String(v)}
-          type="button"
-          className={`exam-tf opt !min-h-[44px] !w-auto !px-3 ${st(v) === 'correct' ? 'is-correct' : st(v) === 'wrong' ? 'is-wrong' : st(v) === 'dim' ? 'is-dim' : value === v ? 'is-selected' : ''}`}
-          aria-pressed={value === v}
-          disabled={review}
-          onClick={() => onPick(v)}
-          title={v ? 'Pravda' : 'Nepravda'}
-        >
-          <span className="font-black">{v ? 'P' : 'N'}</span>
-          <span className="hidden text-xs sm:inline">{v ? 'pravda' : 'nepravda'}</span>
-        </button>
+    <div className="q__read" lang="en">
+      {text.split(/\n+/).map((para, i) => (
+        <p key={i} className={heading(para) ? 'is-heading' : para.startsWith('•') ? 'is-item' : undefined}>{para}</p>
       ))}
     </div>
   );
 }
 
-function Paragraphs({ text }: { text: string }) {
-  return (
-    <div className="reading-text" lang="en">
-      {text.split(/\n+/).map((para, i) => <p key={i}>{para}</p>)}
-    </div>
-  );
-}
+/* ─── 1: pictures ────────────────────────────────────────────────── */
 
-/* ─── Part 1: pictures ─────────────────────────────────────────────── */
-
-function Part1(p: PartViewProps) {
-  const res = p.review ? itemResults(1, p.set, p.answers) : [];
-  // The real test shows pictures only; captions would turn listening into reading.
-  const [captionsOn, setCaptionsOn] = useState(false);
-  const showCaptions = p.review || p.practice || captionsOn;
+function Pictures(p: PartViewProps) {
+  const put = useAnswer(p, 'p1');
+  const pen = useDrawn();
+  const results = p.review ? itemResults(1, p.set, p.answers) : [];
   return (
-    <div className="space-y-6">
-      {!p.review && !p.practice && (
-        <label className="flex items-center gap-2 text-sm text-muted">
-          <input type="checkbox" className="g92-toggle" checked={captionsOn} onChange={(e) => setCaptionsOn(e.target.checked)} />
-          Zobrazit popisky obrázků (u maturity nejsou)
-        </label>
-      )}
+    <ol className="qs qs--apart">
       {p.set.part1.items.map((it, i) => (
-        <section key={i} className="card !p-4">
-          <TaskHeader no={taskNo(1, i)} result={p.review ? res[i] : undefined}>{it.question}</TaskHeader>
-          <Player p={p} k={`p1-${i}`} script={it.script} intro={it.question} />
-          <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4" role="radiogroup">
-            {it.options.map((o, j) => (
-              <PictureChoice
-                key={j}
-                letter={LETTERS[j]}
-                option={o}
-                showCaption={showCaptions}
-                selected={p.answers.p1[i] === j}
-                disabled={p.review}
-                state={p.review ? (j === it.answer ? 'correct' : j === p.answers.p1[i] ? 'wrong' : 'dim') : undefined}
-                onClick={() => p.onChange(set(p.answers, 'p1', i, j))}
-              />
+        <Task key={i} p={p} i={i} ok={results[i]}>
+          <Question>{it.question}</Question>
+          <Sound p={p} id={`p1-${i}`} script={it.script} intro={it.question} excuse={i === 0} />
+          <div className="pictures" role="group" aria-label={it.question}>
+            {it.options.map((caption, j) => (
+              <Choice key={caption} review={p.review} mine={p.answers.p1[i] === j} right={j === it.answer} className={`picture${optionState(j, p.answers.p1[i], it.answer, p.review)}`} onPick={() => { pen.draw(`${i}-${j}`); put(i, j); }}>
+                <Picture caption={caption} />
+                <span className="picture__foot">
+                  <OptionBox i={j} value={p.answers.p1[i]} right={it.answer} review={p.review} isNew={pen.isNew(`${i}-${j}`)} />
+                  <b aria-hidden="true">{LETTERS[j]}</b>
+                  {p.review && <span lang="en">{caption}</span>}
+                </span>
+              </Choice>
             ))}
           </div>
-          <Explain show={p.review} ok={!!res[i]} answer={`${LETTERS[it.answer]} – ${it.options[it.answer].caption}`}>{it.explanationCs}</Explain>
-        </section>
-      ))}
-    </div>
-  );
-}
-
-function PictureChoice({ letter, option, selected, disabled, state, onClick, showCaption }: {
-  letter: string; option: PictureOption; selected: boolean; disabled: boolean; state?: 'correct' | 'wrong' | 'dim'; onClick: () => void; showCaption: boolean;
-}) {
-  const cls = `exam-pic ${state === 'correct' ? 'is-correct' : state === 'wrong' ? 'is-wrong' : state === 'dim' ? 'is-dim' : selected ? 'is-selected' : ''}`;
-  return (
-    <button type="button" className={cls} onClick={onClick} disabled={disabled} aria-pressed={selected} aria-label={`${letter}: ${option.caption}`}>
-      <span className="exam-pic__letter" aria-hidden="true">{letter}</span>
-      <span className="exam-pic__emoji" aria-hidden="true">{option.emoji}</span>
-      {showCaption && <span className="exam-pic__caption" lang="en">{option.caption}</span>}
-    </button>
-  );
-}
-
-/* ─── Part 2: dialogue true/false ──────────────────────────────────── */
-
-function StatementList({ part, items, values, onPick, review, results }: {
-  part: PartNo;
-  items: { text: string; answer: boolean; explanationCs: string }[];
-  values: (boolean | null)[];
-  onPick: (i: number, v: boolean) => void;
-  review: boolean;
-  results: boolean[];
-}) {
-  return (
-    <ol className="space-y-2">
-      {items.map((st, i) => (
-        <li key={i} className="rounded-2xl border border-border bg-surface p-3">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className={`exam-task-no ${review ? (results[i] ? 'is-ok' : 'is-bad') : ''}`}>{taskNo(part, i)}</span>
-            <span className="min-w-[12rem] flex-1 text-fg" lang="en">{st.text}</span>
-            <TrueFalse value={values[i]} onPick={(v) => onPick(i, v)} review={review} answer={st.answer} />
-          </div>
-          <Explain show={review} ok={results[i]} answer={st.answer ? 'P (pravda)' : 'N (nepravda)'}>{st.explanationCs}</Explain>
-        </li>
+          {p.review && <Why ok={results[i]}>{it.explanationCs}</Why>}
+        </Task>
       ))}
     </ol>
   );
 }
 
-function Part2(p: PartViewProps) {
-  const res = p.review ? itemResults(2, p.set, p.answers) : [];
+/* ─── 2 and 6: true or false ─────────────────────────────────────── */
+
+function Statements({ p, name, items }: { p: PartViewProps; name: 'p2' | 'p6'; items: TrueFalseItem[] }) {
+  const put = useAnswer(p, name);
+  const pen = useDrawn();
+  const values = p.answers[name];
   return (
-    <div className="space-y-4">
-      <Player p={p} k="p2" script={p.set.part2.script} label="rozhovor" />
-      <StatementList
-        part={2}
-        items={p.set.part2.statements}
-        values={p.answers.p2}
-        onPick={(i, v) => p.onChange(set(p.answers, 'p2', i, v))}
-        review={p.review}
-        results={res}
-      />
-    </div>
+    <ol className="sheet sheet--bleed qs">
+      {items.map((st, i) => {
+        const ok = values[i] === st.answer;
+        return (
+          <Task key={i} p={p} i={i} ok={p.review ? ok : undefined}>
+            <div className="tf">
+              <Question>{st.text}</Question>
+              <div className="tf__boxes" role="group" aria-label="Pravda, nebo nepravda">
+                {[true, false].map((v) => {
+                  const mine = values[i] === v;
+                  return (
+                    <Choice key={String(v)} review={p.review} mine={mine} right={v === st.answer} className="tick" label={v ? 'Pravda' : 'Nepravda'} title={v ? 'Pravda' : 'Nepravda'} onPick={() => { pen.draw(`${i}${v}`); put(i, v); }}>
+                      <span aria-hidden="true">{v ? 'P' : 'N'}</span>
+                      <Box state={!mine ? 'empty' : !p.review ? 'crossed' : ok ? 'right' : 'wrong'} missed={p.review && v === st.answer} draw={mine && pen.isNew(`${i}${v}`)} seed={i * 2 + Number(v)} />
+                    </Choice>
+                  );
+                })}
+              </div>
+            </div>
+            {p.review && <Why ok={ok}>{st.explanationCs}</Why>}
+          </Task>
+        );
+      })}
+    </ol>
   );
 }
 
-/* ─── Part 3: open answers ─────────────────────────────────────────── */
-
-function Part3(p: PartViewProps) {
+function Dialogue(p: PartViewProps) {
   return (
-    <div className="space-y-4">
-      <Player p={p} k="p3" script={p.set.part3.script} label="nahrávku" />
-      <p className="text-sm text-muted">Odpovídej anglicky, <strong>nejvýše 3 slovy</strong>. Čísla můžeš psát číslicemi.</p>
-      <ol className="space-y-3">
+    <>
+      <div className="sheet booklet__sound"><Sound p={p} id="p2" script={p.set.part2.script} /></div>
+      <Statements p={p} name="p2" items={p.set.part2.statements} />
+    </>
+  );
+}
+
+/* ─── 3: short answers ───────────────────────────────────────────── */
+
+function Monologue(p: PartViewProps) {
+  const put = useAnswer(p, 'p3');
+  return (
+    <>
+      <div className="sheet booklet__sound"><Sound p={p} id="p3" script={p.set.part3.script} /></div>
+      <ol className="sheet sheet--bleed qs">
         {p.set.part3.questions.map((q, i) => {
-          const val = p.answers.p3[i] ?? '';
-          const ok = p.review ? isOpenAnswerCorrect(val, q.accept, q.prefix, q.suffix) : undefined;
-          const tooLong = !p.review && wordCount(val) > 3;
+          const value = p.answers.p3[i] ?? '';
+          const outcome = p.review ? checkOpen(value, q.accept, q.prefix, q.suffix) : null;
+          const ok = outcome !== 'wrong';
           return (
-            <li key={i} className="rounded-2xl border border-border bg-surface p-3">
-              <TaskHeader no={taskNo(3, i)} result={ok}>{q.question}</TaskHeader>
-              <div className="flex flex-wrap items-center gap-2 pl-10" lang="en">
-                {q.prefix && <span className="font-bold text-muted">{q.prefix}</span>}
-                <input
-                  className={`input !w-auto min-w-0 flex-1 ${ok === true ? '!border-success !bg-success-soft' : ok === false ? '!border-danger !bg-danger-soft' : ''}`}
-                  value={val}
-                  disabled={p.review}
-                  onChange={(e) => p.onChange(set(p.answers, 'p3', i, e.target.value))}
-                  aria-label={`Odpověď na úlohu ${taskNo(3, i)}`}
-                  autoCapitalize="off"
-                  autoCorrect="off"
-                  autoComplete="off"
-                  spellCheck={false}
-                  maxLength={60}
-                />
-                {q.suffix && <span className="font-bold text-muted">{q.suffix}</span>}
-              </div>
-              {tooLong && <p className="mt-1 pl-10 text-xs font-bold text-warning">Pozor: víc než 3 slova se u maturity počítá jako chyba.</p>}
-              <Explain show={p.review} ok={!!ok} answer={q.accept.join(' / ')}>{q.explanationCs}</Explain>
-            </li>
+            <Task key={i} p={p} i={i} ok={p.review ? ok : undefined}>
+              <Question>{q.question}</Question>
+              <p className="q__line" lang="en">
+                {q.prefix && <span>{q.prefix}</span>}
+                {!p.review ? (
+                  <input
+                    className="gap"
+                    value={value}
+                    onChange={(e) => put(i, e.target.value)}
+                    aria-label={`Odpověď na úlohu ${partInfo(3).firstTask + i}`}
+                    autoCapitalize="off"
+                    autoCorrect="off"
+                    autoComplete="off"
+                    spellCheck={false}
+                    maxLength={60}
+                  />
+                ) : (
+                  <Corrected user={value} ok={outcome === 'right'} right={q.accept[0]} />
+                )}
+                {q.suffix && <span>{q.suffix}</span>}
+              </p>
+              {!p.review && wordCount(stripAffixes(value, q.prefix, q.suffix)) > 3 && <p className="q__warn">Víc než tři slova, to by se jako odpověď nepočítalo.</p>}
+              {outcome === 'spelling' && <p className="note">Počítá se to, jen pozor na pravopis.</p>}
+              {p.review && <Why ok={ok}>{q.explanationCs}</Why>}
+            </Task>
           );
         })}
       </ol>
-    </div>
+    </>
   );
 }
 
-/* ─── Part 4: short recordings MCQ ─────────────────────────────────── */
-
-function Part4(p: PartViewProps) {
-  const res = p.review ? itemResults(4, p.set, p.answers) : [];
+/** A written answer after the red pen went over it. */
+function Corrected({ user, ok, right }: { user: string; ok: boolean; right: string }) {
+  if (ok) return <span className="gap gap--done gap--right">{user}</span>;
   return (
-    <div className="space-y-6">
-      {p.set.part4.items.map((it, i) => (
-        <section key={i} className="card !p-4">
-          <TaskHeader no={taskNo(4, i)} result={p.review ? res[i] : undefined}>{it.question}</TaskHeader>
-          <Player p={p} k={`p4-${i}`} script={it.script} intro={it.question} />
-          <div className="mt-3">
-            <McqOptions options={it.options} value={p.answers.p4[i]} onPick={(j) => p.onChange(set(p.answers, 'p4', i, j))} review={p.review} answer={it.answer} />
-          </div>
-          <Explain show={p.review} ok={!!res[i]} answer={`${LETTERS[it.answer]} – ${it.options[it.answer]}`}>{it.explanationCs}</Explain>
-        </section>
-      ))}
-    </div>
+    <span className="gap gap--done">
+      {user.trim() && <><s>{user}</s> </>}
+      <ins>{displayAnswer(right, 1)}</ins>
+    </span>
   );
 }
 
-/* ─── Part 5: short texts ──────────────────────────────────────────── */
+/* ─── 4: short recordings ────────────────────────────────────────── */
 
-function Part5(p: PartViewProps) {
-  const res = p.review ? itemResults(5, p.set, p.answers) : [];
+function ShortRecordings(p: PartViewProps) {
+  const put = useAnswer(p, 'p4');
   return (
-    <div className="space-y-6">
-      {p.set.part5.items.map((it, i) => (
-        <section key={i} className="card !p-4">
-          <div className="exam-notice mb-3" lang="en">
-            {it.kind && <div className="exam-notice__kind">{it.kind}</div>}
-            <Paragraphs text={it.text} />
-          </div>
-          <TaskHeader no={taskNo(5, i)} result={p.review ? res[i] : undefined}>{it.question}</TaskHeader>
-          <McqOptions options={it.options} value={p.answers.p5[i]} onPick={(j) => p.onChange(set(p.answers, 'p5', i, j))} review={p.review} answer={it.answer} />
-          <Explain show={p.review} ok={!!res[i]} answer={`${LETTERS[it.answer]} – ${it.options[it.answer]}`}>{it.explanationCs}</Explain>
-        </section>
-      ))}
-    </div>
+    <ol className="qs qs--apart">
+      {p.set.part4.items.map((it, i) => {
+        const ok = p.answers.p4[i] === it.answer;
+        return (
+          <Task key={i} p={p} i={i} ok={p.review ? ok : undefined}>
+            <Question>{it.question}</Question>
+            <Sound p={p} id={`p4-${i}`} script={it.script} intro={it.question} excuse={i === 0} />
+            <Options options={it.options} value={p.answers.p4[i]} right={it.answer} onPick={(j) => put(i, j)} review={p.review} label={it.question} />
+            {p.review && <Why ok={ok}>{it.explanationCs}</Why>}
+          </Task>
+        );
+      })}
+    </ol>
   );
 }
 
-/* ─── Part 6: info text true/false ─────────────────────────────────── */
+/* ─── 5: short texts ─────────────────────────────────────────────── */
 
-function TwoColumn({ left, right }: { left: ReactNode; right: ReactNode }) {
+function ShortTexts(p: PartViewProps) {
+  const put = useAnswer(p, 'p5');
   return (
-    <div className="grid items-start gap-4 xl:grid-cols-2">
-      <div className="card !p-5 xl:sticky xl:top-[calc(var(--g92-appbar-total)+8.5rem)] xl:max-h-[calc(100dvh-var(--g92-appbar-total)-10rem)] xl:overflow-y-auto">{left}</div>
-      <div>{right}</div>
-    </div>
-  );
-}
-
-function Part6(p: PartViewProps) {
-  const res = p.review ? itemResults(6, p.set, p.answers) : [];
-  return (
-    <TwoColumn
-      left={
-        <>
-          <h3 className="mb-2 text-xl font-black text-fg" lang="en">{p.set.part6.title}</h3>
-          <Paragraphs text={p.set.part6.text} />
-        </>
-      }
-      right={
-        <StatementList
-          part={6}
-          items={p.set.part6.statements}
-          values={p.answers.p6}
-          onPick={(i, v) => p.onChange(set(p.answers, 'p6', i, v))}
-          review={p.review}
-          results={res}
-        />
-      }
-    />
-  );
-}
-
-/* ─── Part 7: article MCQ ──────────────────────────────────────────── */
-
-function Part7(p: PartViewProps) {
-  const res = p.review ? itemResults(7, p.set, p.answers) : [];
-  return (
-    <TwoColumn
-      left={
-        <>
-          <h3 className="mb-2 text-xl font-black text-fg" lang="en">{p.set.part7.title}</h3>
-          <Paragraphs text={p.set.part7.text} />
-        </>
-      }
-      right={
-        <div className="space-y-4">
-          {p.set.part7.questions.map((q, i) => (
-            <section key={i} className="card !p-4">
-              <TaskHeader no={taskNo(7, i)} result={p.review ? res[i] : undefined}>{q.question}</TaskHeader>
-              <div className="grid gap-2">
-                {q.options.map((o, j) => (
-                  <Choice
-                    key={j}
-                    letter={LETTERS[j]}
-                    label={o}
-                    selected={p.answers.p7[i] === j}
-                    onClick={() => p.onChange(set(p.answers, 'p7', i, j))}
-                    disabled={p.review}
-                    state={p.review ? (j === q.answer ? 'correct' : j === p.answers.p7[i] ? 'wrong' : 'dim') : undefined}
-                  />
-                ))}
+    <ol className="qs qs--apart">
+      {p.set.part5.items.map((it, i) => {
+        const ok = p.answers.p5[i] === it.answer;
+        return (
+          <Task key={i} p={p} i={i} ok={p.review ? ok : undefined}>
+            <div className="q__pair">
+              <div className="notice">
+                {it.kind && <small lang="en">{it.kind}</small>}
+                <Paragraphs text={it.text} />
               </div>
-              <Explain show={p.review} ok={!!res[i]} answer={`${LETTERS[q.answer]} – ${q.options[q.answer]}`}>{q.explanationCs}</Explain>
-            </section>
-          ))}
-        </div>
-      }
-    />
+              <div>
+                <Question>{it.question}</Question>
+                <Options options={it.options} value={p.answers.p5[i]} right={it.answer} onPick={(j) => put(i, j)} review={p.review} label={it.question} />
+                {p.review && <Why ok={ok}>{it.explanationCs}</Why>}
+              </div>
+            </div>
+          </Task>
+        );
+      })}
+    </ol>
   );
 }
 
-/* ─── Part 8: matching ─────────────────────────────────────────────── */
+/* ─── Text beside its tasks (6, 7, 8, 9) ─────────────────────────── */
 
-function Part8(p: PartViewProps) {
-  const res = p.review ? itemResults(8, p.set, p.answers) : [];
-  const usedBy = new Map<number, number>();
-  p.answers.p8.forEach((v, i) => v !== null && usedBy.set(v, i));
+/**
+ * Wide screens: text on the left, tasks on the right. Phones: first the whole text, then it stays
+ * in the upper part of the screen with the tasks below it.
+ */
+function Beside({ p, text, children, go }: { p: PartViewProps; text: ReactNode; children: ReactNode; go: string }) {
+  const [asking, setAsking] = useState(!!p.review || !!p.target);
+  const [seen, setSeen] = useState(p.target);
+  if (p.target !== seen) {
+    setSeen(p.target);
+    if (p.target) setAsking(true);
+  }
+  const turn = (to: boolean) => {
+    setAsking(to);
+    window.setTimeout(() => window.scrollTo({ top: 0 }), 0);
+  };
   return (
-    <div className="grid items-start gap-4 xl:grid-cols-2">
-      <div className="space-y-3">
-        <a
-          href="#offers-8"
-          className="btn-soft btn-sm xl:!hidden"
-          onClick={(e) => {
-            e.preventDefault();
-            document.getElementById('offers-8')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }}
-        >
-          Nabídky A–G jsou pod lidmi ↓
-        </a>
-        {p.set.part8.people.map((person, i) => (
-          <section key={i} className="card !p-4">
-            <TaskHeader no={taskNo(8, i)} result={p.review ? res[i] : undefined}>{person.name}</TaskHeader>
-            <p className="mb-3 text-sm leading-relaxed text-fg" lang="en">{person.text}</p>
-            <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={`Nabídka pro: ${person.name}`}>
-              {p.set.part8.offers.map((_, j) => {
-                const selected = p.answers.p8[i] === j;
-                const takenByOther = usedBy.has(j) && usedBy.get(j) !== i;
-                const state = p.review ? (j === person.answer ? 'is-correct' : selected ? 'is-wrong' : 'is-dim') : selected ? 'is-selected' : '';
-                return (
-                  <button
-                    key={j}
-                    type="button"
-                    className={`exam-letter ${state} ${takenByOther && !p.review ? 'is-taken' : ''}`}
-                    aria-pressed={selected}
-                    disabled={p.review}
-                    onClick={() => p.onChange(set(p.answers, 'p8', i, selected ? null : j))}
-                    title={takenByOther ? `Nabídka ${LETTERS[j]} je už přiřazená jinde` : `Nabídka ${LETTERS[j]}`}
-                  >
-                    {LETTERS[j]}
-                  </button>
-                );
-              })}
-            </div>
-            {!p.review && p.answers.p8[i] !== null && p.answers.p8[i] !== undefined && (
-              <details className="mt-2 rounded-xl bg-surface-2 px-3 py-2 text-sm xl:hidden">
-                <summary className="cursor-pointer font-bold text-accent-text">
-                  Vybráno: {LETTERS[p.answers.p8[i]!]} – {p.set.part8.offers[p.answers.p8[i]!].title}
-                </summary>
-                <p className="mt-1 leading-relaxed text-fg" lang="en">{p.set.part8.offers[p.answers.p8[i]!].text}</p>
-              </details>
-            )}
-            <Explain show={p.review} ok={!!res[i]} answer={`${LETTERS[person.answer]} – ${p.set.part8.offers[person.answer].title}`}>{person.explanationCs}</Explain>
-          </section>
-        ))}
+    <div className={`beside${asking ? ' beside--asking' : ''}`}>
+      <div className="beside__text">
+        <div className="sheet sheet--bleed beside__scroll">{text}</div>
+        <button type="button" className="btn btn--small beside__whole" onClick={() => turn(false)}><Icon name="book" />Celý text</button>
       </div>
-      <div id="offers-8" className="scroll-mt-40 space-y-3 xl:sticky xl:top-[calc(var(--g92-appbar-total)+8.5rem)] xl:max-h-[calc(100dvh-var(--g92-appbar-total)-10rem)] xl:overflow-y-auto xl:pr-1">
-        {p.set.part8.offers.map((o, j) => (
-          <article key={j} className={`card !p-4 ${usedBy.has(j) ? '!border-accent-border' : ''}`}>
-            <div className="mb-1 flex items-center gap-2">
-              <span className="exam-letter is-static">{LETTERS[j]}</span>
-              <h4 className="font-black text-fg" lang="en">{o.title}</h4>
-            </div>
-            <p className="text-sm leading-relaxed text-fg" lang="en">{o.text}</p>
-          </article>
-        ))}
-      </div>
+      <button type="button" className="btn btn--go btn--big beside__go" onClick={() => turn(true)}>{go}</button>
+      <div className="beside__tasks">{children}</div>
     </div>
   );
 }
 
-/* ─── Gap texts (parts 9 and 10) ───────────────────────────────────── */
+const Heading = ({ children }: { children: string }) => <h2 className="reader__title" lang="en">{children}</h2>;
 
-function GapText({ text, renderGap }: { text: string; renderGap: (n: number) => ReactNode }) {
+function InfoText(p: PartViewProps) {
+  const { title, text, statements } = p.set.part6;
   return (
-    <div className="reading-text" lang="en">
-      {text.split(/\n+/).map((para, pi) => (
-        <p key={pi}>
-          {para.split(/(\{\{\d+\}\})/).map((chunk, ci) => {
+    <Beside p={p} go="Přejít k úlohám" text={<><Heading>{title}</Heading><Paragraphs text={text} sections /></>}>
+      <Statements p={p} name="p6" items={statements} />
+    </Beside>
+  );
+}
+
+function Article(p: PartViewProps) {
+  const put = useAnswer(p, 'p7');
+  const { title, text, questions } = p.set.part7;
+  return (
+    <Beside p={p} go="Přejít k úlohám" text={<><Heading>{title}</Heading><Paragraphs text={text} /></>}>
+      <ol className="sheet sheet--bleed qs">
+        {questions.map((q, i) => {
+          const ok = p.answers.p7[i] === q.answer;
+          return (
+            <Task key={i} p={p} i={i} ok={p.review ? ok : undefined}>
+              <Question>{q.question}</Question>
+              <Options options={q.options} value={p.answers.p7[i]} right={q.answer} onPick={(j) => put(i, j)} review={p.review} label={q.question} />
+              {p.review && <Why ok={ok}>{q.explanationCs}</Why>}
+            </Task>
+          );
+        })}
+      </ol>
+    </Beside>
+  );
+}
+
+/* ─── 8: people and offers ───────────────────────────────────────── */
+
+function Matching(p: PartViewProps) {
+  const put = useAnswer(p, 'p8');
+  const pen = useDrawn();
+  const { people, offers } = p.set.part8;
+  /** Phones show one offer at a time. */
+  const [open, setOpen] = useState(0);
+  const mine = p.answers.p8;
+  return (
+    <Beside
+      p={p}
+      go="Přejít k lidem"
+      text={
+        <>
+          <div className="offers__tabs" role="group" aria-label="Nabídky">
+            {offers.map((o, j) => (
+              <button key={j} type="button" aria-pressed={open === j} aria-label={`Nabídka ${LETTERS[j]}: ${o.title}`} className={mine.includes(j) ? 'is-used' : ''} onClick={() => setOpen(j)}>{LETTERS[j]}</button>
+            ))}
+          </div>
+          <ol className="offers">
+            {offers.map((o, j) => (
+              <li key={j} className={`${open === j ? 'is-open' : ''}${mine.includes(j) ? ' is-used' : ''}`}>
+                <b className="offers__letter">{LETTERS[j]}</b>
+                <div>
+                  <h3 lang="en">{o.title}</h3>
+                  <Paragraphs text={o.text} />
+                </div>
+              </li>
+            ))}
+          </ol>
+        </>
+      }
+    >
+      <ol className="sheet sheet--bleed qs">
+        {people.map((person, i) => {
+          const ok = mine[i] === person.answer;
+          return (
+            <Task key={i} p={p} i={i} ok={p.review ? ok : undefined}>
+              <p className="q__text" lang="en"><b>{person.name}</b></p>
+              <Paragraphs text={person.text} />
+              <div className="letters" role="group" aria-label={`Nabídka pro: ${person.name}`}>
+                {offers.map((o, j) => {
+                  const taken = !p.review && mine[i] !== j && mine.includes(j);
+                  return (
+                    <Choice
+                      key={j}
+                      review={p.review}
+                      mine={mine[i] === j}
+                      right={j === person.answer}
+                      className={`tick${taken ? ' is-taken' : ''}${optionState(j, mine[i], person.answer, p.review)}`}
+                      label={`${LETTERS[j]}: ${o.title}`}
+                      title={taken ? `${o.title} (už u někoho jiného)` : o.title}
+                      onPick={() => {
+                        pen.draw(`${i}-${j}`);
+                        setOpen(j);
+                        put(i, mine[i] === j ? null : j);
+                      }}
+                    >
+                      <span aria-hidden="true">{LETTERS[j]}</span>
+                      <OptionBox i={j} value={mine[i]} right={person.answer} review={p.review} isNew={pen.isNew(`${i}-${j}`)} />
+                    </Choice>
+                  );
+                })}
+              </div>
+              {p.review && <Why ok={ok}>{person.explanationCs}</Why>}
+            </Task>
+          );
+        })}
+      </ol>
+    </Beside>
+  );
+}
+
+/* ─── 9 and 10: text with gaps ───────────────────────────────────── */
+
+function GapText({ text, gap }: { text: string; gap: (n: number) => ReactNode }) {
+  return (
+    <div className="q__read q__read--gaps" lang="en">
+      {text.split(/\n+/).map((para, k) => (
+        <p key={k}>
+          {para.split(/(\{\{\d+\}\})/).map((chunk, c) => {
             const m = /^\{\{(\d+)\}\}$/.exec(chunk);
-            return m ? <Fragment key={ci}>{renderGap(Number(m[1]))}</Fragment> : <Fragment key={ci}>{chunk}</Fragment>;
+            return <Fragment key={c}>{m ? gap(Number(m[1])) : chunk}</Fragment>;
           })}
         </p>
       ))}
@@ -495,118 +528,118 @@ function GapText({ text, renderGap }: { text: string; renderGap: (n: number) => 
   );
 }
 
-function Part9(p: PartViewProps) {
-  const res = p.review ? itemResults(9, p.set, p.answers) : [];
-  const gaps = p.set.part9.gaps;
+function ClozeChoice(p: PartViewProps) {
+  const put = useAnswer(p, 'p9');
+  const pen = useDrawn();
+  const { title, text, gaps } = p.set.part9;
+  const [now, setNow] = useState<number | null>(null);
+  const first = partInfo(9).firstTask;
+
+  /** Keep the sentence with the given gap in sight while the text is scrolled on its own. */
+  function follow(i: number) {
+    setNow(i);
+    const gap = document.getElementById(`m${first + i}`);
+    const box = gap?.closest<HTMLElement>('.beside__scroll');
+    if (!gap || !box || box.scrollHeight <= box.clientHeight) return;
+    box.scrollTo({ top: gap.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - box.clientHeight / 2, behavior: 'smooth' });
+  }
+
   return (
-    <TwoColumn
-      left={
+    <Beside
+      p={p}
+      go="Přejít k možnostem"
+      text={
         <>
-          <h3 className="mb-2 text-xl font-black text-fg" lang="en">{p.set.part9.title}</h3>
+          <Heading>{title}</Heading>
           <GapText
-            text={p.set.part9.text}
-            renderGap={(n) => {
+            text={text}
+            gap={(n) => {
               const i = n - 1;
               const v = p.answers.p9[i];
-              const state = p.review ? (res[i] ? 'is-ok' : 'is-bad') : v !== null ? 'is-filled' : '';
+              const g = gaps[i];
+              const right = v === g.answer;
               return (
-                <a href={`#gap9-${n}`} className={`exam-gap ${state}`} onClick={(e) => { e.preventDefault(); document.getElementById(`gap9-${n}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}>
-                  <span className="exam-gap__no">{taskNo(9, i)}</span>
-                  {v !== null && v !== undefined ? gaps[i].options[v] : '______'}
-                </a>
+                <button type="button" id={`m${first + i}`} className={`gap gap--numbered${now === i ? ' gap--now' : ''}${p.review && right ? ' gap--right' : ''}`} onClick={() => { setNow(i); showTask(first + i); }}>
+                  <small>{first + i}</small>
+                  {p.review && !right ? <>{v !== null && <><s>{g.options[v]}</s> </>}<ins>{g.options[g.answer]}</ins></> : v !== null ? g.options[v] : ''}
+                </button>
               );
             }}
           />
         </>
       }
-      right={
-        <ol className="space-y-2">
-          {gaps.map((g, i) => (
-            <li key={i} id={`gap9-${i + 1}`} className="rounded-2xl border border-border bg-surface p-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className={`exam-task-no ${p.review ? (res[i] ? 'is-ok' : 'is-bad') : ''}`}>{taskNo(9, i)}</span>
-                <div className="grid flex-1 grid-cols-3 gap-1.5">
-                  {g.options.map((o, j) => (
-                    <Choice
-                      key={j}
-                      compact
-                      letter={LETTERS[j]}
-                      label={o}
-                      selected={p.answers.p9[i] === j}
-                      onClick={() => p.onChange(set(p.answers, 'p9', i, j))}
-                      disabled={p.review}
-                      state={p.review ? (j === g.answer ? 'correct' : j === p.answers.p9[i] ? 'wrong' : 'dim') : undefined}
-                    />
-                  ))}
-                </div>
+    >
+      <ol className="sheet sheet--bleed qs qs--tight">
+        {gaps.map((g, i) => {
+          const v = p.answers.p9[i];
+          const ok = v === g.answer;
+          return (
+            <Task key={i} p={p} i={i} ok={p.review ? ok : undefined}>
+              <div className="threes" role="group" aria-label={`Možnosti pro mezeru ${first + i}`}>
+                {g.options.map((o, j) => (
+                  <Choice key={j} review={p.review} mine={v === j} right={j === g.answer} className={`tick${optionState(j, v, g.answer, p.review)}`} onPick={() => { pen.draw(`${i}-${j}`); put(i, j); follow(i); }}>
+                    <OptionBox i={j} value={v} right={g.answer} review={p.review} isNew={pen.isNew(`${i}-${j}`)} />
+                    <span lang="en">{p.review && v === j && !ok ? <s>{o}</s> : o}</span>
+                  </Choice>
+                ))}
               </div>
-              <Explain show={p.review} ok={!!res[i]} answer={`${LETTERS[g.answer]} – ${g.options[g.answer]}`}>{g.explanationCs}</Explain>
-            </li>
-          ))}
-        </ol>
-      }
-    />
+              {p.review && <Why ok={ok}>{g.explanationCs}</Why>}
+            </Task>
+          );
+        })}
+      </ol>
+    </Beside>
   );
 }
 
-function Part10(p: PartViewProps) {
-  const res = p.review ? itemResults(10, p.set, p.answers) : [];
-  const gaps = p.set.part10.gaps;
+function OpenCloze(p: PartViewProps) {
+  const put = useAnswer(p, 'p10');
+  const { title, text, example, gaps } = p.set.part10;
+  const first = partInfo(10).firstTask;
+  const results = p.review ? itemResults(10, p.set, p.answers) : [];
   return (
-    <div className="space-y-4">
-      <div className="card !p-5">
-        <h3 className="mb-2 text-xl font-black text-fg" lang="en">{p.set.part10.title}</h3>
+    <>
+      <div className="sheet sheet--bleed booklet__text">
+        <Heading>{title}</Heading>
         <GapText
-          text={p.set.part10.text}
-          renderGap={(n) => {
-            if (n === 0) {
-              return (
-                <span className="exam-gap is-example" title="Vzor">
-                  <span className="exam-gap__no">0</span>
-                  {p.set.part10.example}
-                </span>
-              );
-            }
+          text={text}
+          gap={(n) => {
+            if (n === 0) return <span className="gap gap--numbered gap--example" title="Vzor"><small>0</small>{example}</span>;
             const i = n - 1;
-            const v = p.answers.p10[i] ?? '';
-            const state = p.review ? (res[i] ? '!border-success !bg-success-soft' : '!border-danger !bg-danger-soft') : '';
+            const value = p.answers.p10[i] ?? '';
             return (
-              <span className="exam-gap-input">
-                <span className="exam-gap__no">{taskNo(10, i)}</span>
-                <input
-                  className={`exam-inline-input ${state}`}
-                  value={v}
-                  disabled={p.review}
-                  onChange={(e) => p.onChange(set(p.answers, 'p10', i, e.target.value.replace(/\s+/g, ' ')))}
-                  aria-label={`Úloha ${taskNo(10, i)}`}
-                  autoCapitalize="off"
-                  autoCorrect="off"
-                  autoComplete="off"
-                  spellCheck={false}
-                  maxLength={24}
-                  size={Math.max(6, v.length + 1)}
-                />
+              <span className="gap--with" id={p.review ? undefined : `u${first + i}`}>
+                <small className="q__no">{first + i}</small>
+                {p.review ? (
+                  <Corrected user={value} ok={results[i]} right={gaps[i].accept[0]} />
+                ) : (
+                  <input
+                    className="gap"
+                    value={value}
+                    onChange={(e) => put(i, e.target.value.replace(/\s+/g, ' '))}
+                    aria-label={`Slovo do mezery ${first + i}`}
+                    autoCapitalize="off"
+                    autoCorrect="off"
+                    autoComplete="off"
+                    spellCheck={false}
+                    maxLength={24}
+                  />
+                )}
               </span>
             );
           }}
         />
       </div>
-      {!p.review && <p className="text-sm text-muted">Do každé mezery napiš <strong>jedno slovo</strong> ve správném tvaru. Úloha 0 je vzor.</p>}
       {p.review && (
-        <ol className="space-y-2">
+        <ol className="sheet sheet--bleed qs">
           {gaps.map((g, i) => (
-            <li key={i} className="rounded-2xl border border-border bg-surface p-3">
-              <div className="flex items-center gap-2">
-                <span className={`exam-task-no ${res[i] ? 'is-ok' : 'is-bad'}`}>{taskNo(10, i)}</span>
-                <span className="text-sm text-fg" lang="en">
-                  Tvoje odpověď: <strong>{p.answers.p10[i] || '—'}</strong>
-                </span>
-              </div>
-              <Explain show ok={res[i]} answer={displayAnswer(g.accept.join('|'))}>{g.explanationCs}</Explain>
-            </li>
+            <Task key={i} p={p} i={i} ok={results[i]}>
+              <p className="q__text" lang="en"><Corrected user={p.answers.p10[i] ?? ''} ok={results[i]} right={g.accept[0]} /></p>
+              <Why ok={results[i]}>{g.explanationCs}</Why>
+            </Task>
           ))}
         </ol>
       )}
-    </div>
+    </>
   );
 }

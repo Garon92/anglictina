@@ -6,7 +6,7 @@ import type { ExamSet } from '../../exam/types';
  */
 export const SET_E: ExamSet = {
   id: 'set-e',
-  title: 'Cvičný test E',
+  title: 'Test E',
   descriptionCs:
     'Dárek pro sestru, první hodiny v autoškole, výlet lodí po řece, sdílená kola ve městě, mladá šachová šampionka, víkendové brigády, historie pizzy a omyl na narozeninové oslavě.',
 
@@ -19,18 +19,13 @@ export const SET_E: ExamSet = {
           'W: Have you got a birthday present for your sister yet?',
           'M: Not yet. I wanted to get Emily a watch, but the one she likes is far too expensive.',
           'W: What about a phone case? Or a book? She reads all the time.',
-          "M: Mum has already bought her a phone case, and Grandma always gives her books. I think I'll get her some headphones. Hers broke last week, and she listens to music on the bus every day.",
+          "M: Mum has already bought her a phone case, and Emily gets all her books from the library. I think I'll get her some headphones. Hers broke last week, and she listens to music on the bus every day.",
           'W: Good idea. I saw some nice ones at the market.',
         ].join('\n'),
-        options: [
-          { emoji: '⌚', caption: 'A watch' },
-          { emoji: '🎧', caption: 'Headphones' },
-          { emoji: '📱', caption: 'A phone case' },
-          { emoji: '📚', caption: 'A book' },
-        ],
+        options: ['a watch', 'headphones', 'a phone case', 'a book'],
         answer: 1,
         explanationCs:
-          "Chlapec sestře koupí sluchátka: „I think I'll get her some headphones.“ Hodinky jsou moc drahé, obal na telefon už koupila máma a knihy jí dává babička.",
+          "Chlapec sestře koupí sluchátka: „I think I'll get her some headphones.“ Hodinky jsou moc drahé, obal na telefon už koupila máma a knihy si Emily půjčuje v knihovně.",
       },
       {
         question: "What was the weather like for most of Peter's holiday?",
@@ -42,12 +37,7 @@ export const SET_E: ExamSet = {
           'W: Oh dear. Was there any snow in the mountains?',
           "M: No, it wasn't that cold. And on the last afternoon the sun finally came out.",
         ].join('\n'),
-        options: [
-          { emoji: '🌧️☂️', caption: 'Rainy' },
-          { emoji: '☀️😎', caption: 'Hot and sunny' },
-          { emoji: '🏔️❄️', caption: 'Snowy' },
-          { emoji: '💨🧥', caption: 'Cold and windy' },
-        ],
+        options: ['rainy', 'hot and sunny', 'snowy', 'cold and windy'],
         answer: 3,
         explanationCs:
           'Většinu týdne bylo chladno a větrno: „For the rest of the week it was cold and really windy.“ Pršelo jen v den příjezdu, sníh nebyl a slunce vyšlo až poslední odpoledne.',
@@ -62,12 +52,7 @@ export const SET_E: ExamSet = {
           'M: A hotel? But you hated working as a waitress in a hotel restaurant last summer.',
           'W: That was hard work. Reception is different. The interview is on Tuesday.',
         ].join('\n'),
-        options: [
-          { emoji: '🛎️🏨', caption: 'Hotel receptionist' },
-          { emoji: '👩‍🏫📚', caption: 'Teacher' },
-          { emoji: '🛒🧾', caption: 'Supermarket assistant' },
-          { emoji: '🍽️👩', caption: 'Waitress' },
-        ],
+        options: ['hotel receptionist', 'teacher', 'supermarket assistant', 'waitress'],
         answer: 0,
         explanationCs:
           'Clare se hlásí na místo recepční: „the Grand Hotel is looking for a receptionist“. V supermarketu pracuje teď, na učitelku by potřebovala vysokou školu a servírkou byla loni v létě.',
@@ -82,12 +67,7 @@ export const SET_E: ExamSet = {
           "M: Fine. I'll wait by the main door at half past six.",
           "W: Great. And don't forget the tickets!",
         ].join('\n'),
-        options: [
-          { emoji: '🚌🚏', caption: 'At the bus station' },
-          { emoji: '☕🌳', caption: 'At the café' },
-          { emoji: '📚🏛️', caption: 'In front of the library' },
-          { emoji: '🎵🎤', caption: 'At the concert hall' },
-        ],
+        options: ['at the bus station', 'at the café', 'in front of the library', 'at the concert hall'],
         answer: 2,
         explanationCs:
           "Kamarádi se sejdou před knihovnou: „let's meet in front of the library“. Na nádraží je v sobotu plno a kavárna o víkendu zavírá už v pět.",
@@ -185,13 +165,32 @@ export const SET_E: ExamSet = {
     questions: [
       {
         question: 'Where can passengers find life jackets?',
-        accept: ['under the seats', 'under your seats', 'under their seats', 'under the seat', 'under seats'],
+        accept: [
+          'under the seats',
+          'under your seats',
+          'under their seats',
+          'under the seat',
+          'under seats',
+          'under your seat',
+          'under their seat',
+        ],
         explanationCs:
           "„You'll find life jackets under your seats.“ Děti do dvanácti let je musí mít na sobě po celou plavbu.",
       },
       {
         question: 'What made Millford rich in the fifteenth century?',
-        accept: ['the wool trade', 'wool trade', 'wool', 'trading wool'],
+        accept: [
+          'the wool trade',
+          'wool trade',
+          'wool',
+          'trading wool',
+          'wool trading',
+          'trade in wool',
+          'selling wool',
+          'the wool',
+          'wool merchants',
+          'the wool merchants',
+        ],
         explanationCs:
           '„In the fifteenth century it became rich from the wool trade.“ Původně to byla malá rybářská vesnice.',
       },
@@ -208,30 +207,52 @@ export const SET_E: ExamSet = {
           'cyclists and walkers',
           'walkers and cyclists',
           'cyclists, walkers',
+          'walkers, cyclists',
           'cyclists and pedestrians',
+          'pedestrians and cyclists',
+          'cyclists or walkers',
+          'walkers or cyclists',
         ],
         explanationCs:
           "„Today it's open only to cyclists and walkers.“ Vlaky po mostě přestaly jezdit před padesáti lety.",
       },
       {
         question: 'On which day of the week is the castle closed?',
-        accept: ['Monday', 'Mondays', 'on Mondays', 'on Monday'],
+        accept: ['Monday', 'Mondays', 'on Mondays', 'on Monday', 'every Monday'],
         explanationCs: "Hrad je otevřený „every day except Mondays“, tedy v pondělí je zavřený.",
       },
       {
         question: 'What is the Old Mill restaurant famous for?',
-        accept: ['fish pie', 'its fish pie', 'the fish pie', 'fish pies'],
+        accept: ['fish pie', 'its fish pie', 'the fish pie', 'fish pies', 'a fish pie', 'for fish pie'],
         explanationCs: "„I can recommend the Old Mill restaurant next to the river. It's famous for its fish pie.“",
       },
       {
         question: 'By what time must passengers be back on the boat?',
-        accept: ['2.15', '2:15', '14.15', '14:15', 'quarter past two', 'quarter past 2', 'two fifteen', '2.15 p.m.', '2.15 pm', '2.15pm', '2:15 pm', '2:15pm', '2:15 p.m.'],
+        prefix: 'by',
+        accept: [
+          '2.15',
+          '2:15',
+          '14.15',
+          '14:15',
+          'quarter past two',
+          'quarter past 2',
+          'a quarter past two',
+          'a quarter past 2',
+          'two fifteen',
+          'fourteen fifteen',
+          '2.15 p.m.',
+          '2.15 pm',
+          '2.15pm',
+          '2:15 pm',
+          '2:15pm',
+          '2:15 p.m.',
+        ],
         explanationCs:
           '„Please be back on the boat by quarter past two.“ Loď připlouvá do Hamfordu ve 12.30 a stojí tam hodinu a tři čtvrtě. Ve čtyři se vrací do Millfordu.',
       },
       {
         question: 'Apart from postcards and maps, what does the boat shop sell?',
-        accept: ['honey', 'jars of honey', 'jar of honey'],
+        accept: ['honey', 'jars of honey', 'jar of honey', 'some honey', 'honey jars', 'honey in jars'],
         explanationCs:
           "„We also sell jars of honey from the captain's own bees.“ Pohlednice a mapy jsou v otázce již uvedeny.",
       },
@@ -408,7 +429,7 @@ export const SET_E: ExamSet = {
       'Prices\nEach ride costs £1 to unlock the bike, plus 10p for every minute you ride. If you use GoBike often, a monthly pass is better value. It costs £12 and includes as many rides as you like, but each ride can only be up to 45 minutes long. After that, you pay 10p per minute again. Students with a valid student card get 30% off the monthly pass.',
       'Taking and returning a bike\nFind a bike in the app, scan the code on the handlebars and the lock will open. At the end of your ride, you must return the bike to a GoBike docking station. The app shows how many free spaces there are at each station. Never leave a bike outside a station, even for a few minutes, or you will have to pay a £20 fine. If the station you arrive at is full, the app will give you 15 extra minutes free to find another one.',
       'Rules\nAlways ride on the road or in cycle lanes. Cycling on the pavement is not allowed, even where there is no cycle lane. We do not provide helmets, but we strongly recommend that you wear one. Only one person may ride each bike. The lights come on automatically when you start riding.',
-      'If something goes wrong\nIf your bike is damaged, press the red ‘Report’ button in the app and you will not pay for that ride. If you have an accident, first make sure that you and any other people are safe. If anyone is hurt, call 999. Then phone our 24-hour helpline on 0800 555 0199 as soon as possible, even if the bike does not look damaged. Please do not try to repair a GoBike yourself.',
+      'If something goes wrong\nIf your bike is damaged, press the red ‘Report’ button in the app and you will not pay for that ride. If you have an accident, first make sure that you and any other people are safe. If anyone is hurt, call 999. Then phone our 24-hour helpline on 0808 157 0199 as soon as possible, even if the bike does not look damaged. Please do not try to repair a GoBike yourself.',
     ].join('\n\n'),
     statements: [
       {
@@ -626,16 +647,16 @@ export const SET_E: ExamSet = {
       'Přečtěte si text o historii pizzy. Do každé mezery (50–59) vyberte jednu správnou možnost A–C.',
     title: 'A Slice of History',
     text: [
-      'Pizza is one of {{1}} most popular foods in the world, but its history is much longer than many people think. In ancient Greece and Rome, people already ate flat bread {{2}} oil, herbs and cheese on top. However, the pizza we know today comes from Naples, in the south of Italy. In the eighteenth century, Naples {{3}} a crowded city, and many of its people were poor. They needed cheap food that they could eat quickly, often while they were walking in the street, and pizza was perfect.',
+      'Pizza is popular all over {{1}} world, but its history is much longer than many people think. In ancient Greece and Rome, people already ate flat bread {{2}} oil, herbs and cheese on top. However, the pizza we know today comes from Naples, in the south of Italy. In the eighteenth century, Naples {{3}} a crowded city, and many of its people were poor. They needed cheap food that they could eat quickly, often while they were walking in the street, and pizza was perfect.',
       'Tomatoes had arrived in Europe from the Americas {{4}} the sixteenth century, but at first many Europeans {{5}} they were dangerous to eat. The poor people of Naples were among the first to put them on bread. According to a famous story, in 1889 a pizza maker {{6}} name was Raffaele Esposito cooked for Queen Margherita of Italy. He made a pizza in the colours of the Italian flag: red tomatoes, white mozzarella and green basil. The queen loved it, and the pizza {{7}} named after her.',
-      'Pizza travelled to America with Italian families who moved there at the end of the nineteenth century. In 1905, a man called Gennaro Lombardi {{8}} up the first pizzeria in the United States, in New York. After the Second World War, American soldiers who had been to Italy came home hungry for pizza, and it became even {{9}} popular. Since then, pizza {{10}} one of the world\'s favourite foods, and today you can find it almost everywhere, from Tokyo to Prague.',
+      'Pizza travelled to America with Italian families who moved there at the end of the nineteenth century. In 1905, a man called Gennaro Lombardi {{8}} up one of the first pizzerias in the United States, in New York. After the Second World War, American soldiers who had been to Italy came home hungry for pizza, and it became even {{9}} popular. Since then, pizza {{10}} one of the world\'s favourite foods, and today you can find it almost everywhere, from Tokyo to Prague.',
     ].join('\n\n'),
     gaps: [
       {
         options: ['a', 'the', 'an'],
         answer: 1,
         explanationCs:
-          'Ve spojení one of + 3. stupeň přídavného jména používáme určitý člen: one of the most popular foods.',
+          'Svět je jen jeden, proto má určitý člen the: all over the world = po celém světě.',
       },
       {
         options: ['with', 'of', 'by'],
@@ -663,7 +684,7 @@ export const SET_E: ExamSet = {
         options: ['whose', 'who', 'which'],
         answer: 0,
         explanationCs:
-          'Whose vyjadřuje přivlastnění (jehož, jejíž): a pizza maker whose name was… = pekař, který se jmenoval…',
+          'Whose vyjadřuje přivlastnění (jehož, jejíž): a pizza maker whose name was… = pizzař, který se jmenoval…',
       },
       {
         options: ['has', 'was', 'did'],
@@ -705,7 +726,7 @@ export const SET_E: ExamSet = {
         explanationCs: 'By bus = autobusem; u dopravních prostředků bez členu používáme předložku by.',
       },
       {
-        accept: ['an'],
+        accept: ['an', 'one'],
         explanationCs: 'Neurčitý člen před slovem začínajícím samohláskou: an enormous table.',
       },
       {
@@ -718,8 +739,8 @@ export const SET_E: ExamSet = {
           'Otázka v předpřítomném čase: Have you brought…? Tvar brought je příčestí minulé, s did by muselo následovat bring.',
       },
       {
-        accept: ['laughing', 'giggling'],
-        explanationCs: "Po slovese stop následuje tvar -ing: they couldn't stop laughing = nemohli se přestat smát.",
+        accept: ['laughing', 'giggling', 'smiling', 'chuckling', 'grinning'],
+        explanationCs: "Po slovese stop (přestat) následuje tvar -ing: they couldn't stop laughing = nemohli se přestat smát.",
       },
     ],
   },

@@ -1,0 +1,583 @@
+/* Shared pieces: paper sheets, lists, buttons, fields. Layered, so utilities can adjust them. */
+@layer components {
+  /* ── Paper ── */
+  .sheet {
+    min-width: 0;
+    background: var(--g92-surface);
+    border: 1px solid var(--g92-border);
+    border-radius: var(--g92-radius-lg);
+  }
+  .sheet--pad {
+    padding: 1rem 1.125rem;
+  }
+  @media (max-width: 639px) {
+    /* phones: the paper runs edge to edge */
+    .sheet--bleed {
+      margin-inline: calc(-1 * max(var(--g92-gutter), env(safe-area-inset-left, 0px)));
+      border-inline: 0;
+      border-radius: 0;
+    }
+  }
+
+  .label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 1.125rem 0 0.375rem;
+    color: var(--g92-text-muted);
+    font-size: var(--g92-fs-sm);
+    font-weight: 600;
+  }
+  .label:first-child {
+    margin-top: 0;
+  }
+  .label h2 {
+    line-height: inherit;
+  }
+  .label a {
+    font-weight: 500;
+  }
+  .note {
+    color: var(--g92-text-muted);
+    font-size: var(--g92-fs-sm);
+  }
+
+  /* ── Lists of rows ── */
+  .rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .rows > li + li {
+    border-top: 1px solid var(--g92-border);
+  }
+  @media (min-width: 640px) {
+    /* a long list in two columns, read from top to bottom */
+    .rows--two {
+      columns: 2;
+      column-gap: 0;
+      column-rule: 1px solid var(--g92-border);
+      overflow: hidden;
+    }
+    .rows--two > li {
+      break-inside: avoid;
+    }
+    .rows--two > li + li {
+      border-top: 0;
+    }
+    .rows--two > li {
+      box-shadow: 0 1px 0 var(--g92-border);
+    }
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    width: 100%;
+    min-height: 46px;
+    padding: 0.3125rem 0.75rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: left;
+    text-decoration: none;
+  }
+  a.row:hover,
+  button.row:not(:disabled):hover {
+    background: var(--g92-surface-2);
+  }
+  .rows > li:first-child > .row {
+    border-start-start-radius: calc(var(--g92-radius-lg) - 1px);
+    border-start-end-radius: calc(var(--g92-radius-lg) - 1px);
+  }
+  .rows > li:last-child > .row {
+    border-end-start-radius: calc(var(--g92-radius-lg) - 1px);
+    border-end-end-radius: calc(var(--g92-radius-lg) - 1px);
+  }
+  .row__mark {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.875rem;
+    color: var(--accent-text);
+    font-family: var(--en);
+    font-size: 1.0625rem;
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .row__mark svg {
+    width: 20px;
+    height: 20px;
+  }
+  .row__text {
+    flex: 1;
+    min-width: 0;
+  }
+  .row__name {
+    display: block;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .row__desc {
+    display: block;
+    overflow: hidden;
+    color: var(--g92-text-muted);
+    font-size: var(--g92-fs-xs);
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .row__desc--wrap {
+    white-space: normal;
+  }
+  .row__meta {
+    flex: none;
+    color: var(--g92-text-muted);
+    font-size: var(--g92-fs-sm);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4375rem;
+    min-height: 38px;
+    padding: 0.375rem 0.875rem;
+    border: 1px solid var(--g92-border-strong);
+    border-radius: var(--g92-radius-md);
+    background: var(--g92-surface);
+    color: var(--g92-text);
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    transition: background-color var(--g92-dur-1), border-color var(--g92-dur-1);
+  }
+  .btn:hover:not(:disabled) {
+    background: var(--g92-surface-2);
+  }
+  .btn:active:not(:disabled) {
+    background: var(--g92-surface-3);
+  }
+  .btn:disabled {
+    border-color: var(--g92-border);
+    color: var(--g92-text-subtle);
+    cursor: default;
+    opacity: 0.6;
+  }
+  .btn svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+  .btn--go {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-weight: 600;
+  }
+  .btn--go:hover:not(:disabled) {
+    background: var(--accent-strong);
+  }
+  .btn--go:active:not(:disabled) {
+    background: color-mix(in oklab, var(--accent) 70%, var(--g92-text));
+  }
+  .btn--go:disabled {
+    border-color: transparent;
+    background: var(--g92-surface-3);
+    color: var(--g92-text-muted);
+    opacity: 1;
+  }
+  .btn--go .kbd {
+    border-color: currentColor;
+    color: inherit;
+    opacity: 0.7;
+  }
+  .btn--plain {
+    border-color: transparent;
+    background: transparent;
+    color: var(--accent-text);
+  }
+  .btn--red {
+    color: var(--g92-danger);
+  }
+  .btn--big {
+    min-height: 46px;
+    padding-inline: 1.375rem;
+    font-size: var(--g92-fs-lg);
+  }
+  .btn--icon {
+    width: 38px;
+    padding: 0;
+  }
+  .btn--small {
+    min-height: 30px;
+    padding: 0.1875rem 0.625rem;
+    font-size: var(--g92-fs-sm);
+  }
+  @media (pointer: coarse) {
+    .btn {
+      min-height: 44px;
+    }
+    .btn--big {
+      min-height: 48px;
+    }
+    .btn--icon {
+      width: 44px;
+    }
+    .btn--small {
+      min-height: 38px;
+    }
+  }
+  .linkbtn {
+    border: 0;
+    padding: 0.125rem 0;
+    background: none;
+  }
+  .linkbtn,
+  .main a:not([class]) {
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+  }
+  .linkbtn:hover,
+  .main a:not([class]):hover {
+    text-decoration-thickness: 0.14em;
+  }
+
+  .speak {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: var(--g92-radius-sm);
+    background: none;
+    color: var(--accent-text);
+  }
+  .speak svg {
+    width: 20px;
+    height: 20px;
+  }
+  .speak:hover {
+    background: var(--g92-info-soft);
+  }
+  @media (pointer: coarse) {
+    .speak {
+      width: 44px;
+      height: 44px;
+    }
+  }
+
+  /* ── Choices ── */
+  .seg {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    max-width: 100%;
+    padding: 2px;
+    border-radius: var(--g92-radius-md);
+    background: var(--g92-surface-3);
+  }
+  .seg > button {
+    flex: 1 1 auto;
+    min-height: 30px;
+    padding: 0.125rem 0.75rem;
+    border: 0;
+    border-radius: calc(var(--g92-radius-md) - 2px);
+    background: none;
+    color: var(--g92-text-muted);
+    font-size: var(--g92-fs-sm);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .seg > button:hover {
+    color: var(--g92-text);
+  }
+  .seg > button[aria-pressed='true'] {
+    background: var(--g92-surface);
+    color: var(--g92-text);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.16);
+  }
+  @media (pointer: coarse) {
+    .seg > button {
+      min-height: 38px;
+    }
+  }
+
+  .select,
+  .field {
+    width: 100%;
+    min-height: 38px;
+    padding: 0.375rem 0.625rem;
+    border: 1px solid var(--g92-border-strong);
+    border-radius: var(--g92-radius-md);
+    background: var(--g92-surface);
+    color: var(--g92-text);
+  }
+  .select {
+    appearance: none;
+    padding-right: 1.875rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23858a94' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+    background-position: right 0.375rem center;
+    background-repeat: no-repeat;
+    background-size: 20px;
+    text-overflow: ellipsis;
+  }
+  .field::placeholder {
+    color: var(--g92-text-subtle);
+    font-family: var(--g92-font);
+  }
+  .field:focus-visible,
+  .select:focus-visible {
+    border-color: var(--accent);
+    outline: 2px solid var(--accent-ring);
+    outline-offset: 0;
+  }
+  @media (pointer: coarse) {
+    .select,
+    .field {
+      min-height: 44px;
+      font-size: 1rem; /* no zoom on iOS */
+    }
+  }
+
+  .form {
+    display: grid;
+    gap: 0;
+  }
+  .form__row {
+    display: grid;
+    grid-template-columns: minmax(7rem, 11rem) 1fr;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 48px;
+    padding: 0.4375rem 0.875rem;
+  }
+  .form__row + .form__row {
+    border-top: 1px solid var(--g92-border);
+  }
+  .form__row > :last-child {
+    justify-self: end;
+    max-width: 100%;
+  }
+  .form__row--wide > :last-child {
+    justify-self: stretch;
+  }
+  .form__label {
+    font-weight: 500;
+  }
+  /* On a phone the label gives way: the control keeps the width it needs. */
+  @media (max-width: 420px) {
+    .form__row {
+      grid-template-columns: minmax(4.25rem, 1fr) minmax(0, auto);
+      gap: 0.625rem;
+    }
+    .form__row--wide {
+      grid-template-columns: 5.25rem minmax(0, 1fr);
+    }
+    .form__row .seg > button {
+      padding-inline: 0.5rem;
+    }
+  }
+
+  .check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 38px;
+    cursor: pointer;
+  }
+
+  /* ── Disclosure ── */
+  .fold > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 44px;
+    padding: 0.375rem 0.875rem;
+    font-weight: 500;
+    list-style: none;
+    cursor: pointer;
+  }
+  .fold > summary::-webkit-details-marker {
+    display: none;
+  }
+  .fold > summary::before {
+    content: '';
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin-right: 0.1875rem;
+    border: solid var(--g92-text-muted);
+    border-width: 0 1.8px 1.8px 0;
+    transform: rotate(-45deg);
+    transition: transform var(--g92-dur-2);
+  }
+  .fold[open] > summary::before {
+    transform: rotate(45deg) translate(-1px, -1px);
+  }
+  .fold > summary:hover {
+    color: var(--accent-text);
+  }
+  .fold__body {
+    padding: 0.125rem 0.875rem 0.875rem;
+  }
+
+  /* ── Small things ── */
+  .meter {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--g92-surface-3);
+    overflow: hidden;
+  }
+  .meter > span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transition: width var(--g92-dur-3) var(--g92-ease-out);
+  }
+  .hl {
+    padding: 0.05em 0.15em;
+    margin: -0.05em -0.15em;
+    border-radius: 2px;
+    background: var(--marker);
+    color: inherit;
+  }
+  .ok {
+    color: var(--g92-success);
+  }
+  .bad {
+    color: var(--g92-danger);
+  }
+  s,
+  .struck {
+    text-decoration: line-through;
+    text-decoration-color: var(--g92-danger);
+    text-decoration-thickness: 2px;
+  }
+  .empty {
+    padding: 2rem 1.25rem;
+    text-align: center;
+  }
+  .empty__title {
+    font-size: var(--g92-fs-lg);
+    font-weight: 600;
+  }
+  .empty__text {
+    max-width: 30rem;
+    margin: 0.25rem auto 0;
+    color: var(--g92-text-muted);
+  }
+  .empty__do {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .kbd {
+    display: inline-block;
+    min-width: 1.375em;
+    padding: 0 0.3em;
+    border: 1px solid var(--g92-border-strong);
+    border-radius: 4px;
+    color: var(--g92-text-muted);
+    font-family: var(--g92-font);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: center;
+  }
+  @media (pointer: coarse) {
+    .kbd {
+      display: none;
+    }
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* ── Pen marks: a box as on the answer sheet, crossed with a ballpoint ── */
+.box {
+  flex: none;
+  position: relative;
+  display: inline-block;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 1.4px solid var(--g92-text-muted);
+  border-radius: 2px;
+  background: var(--g92-surface);
+}
+.box svg {
+  position: absolute;
+  inset: -3px;
+  width: calc(100% + 6px);
+  max-width: none;
+  height: calc(100% + 6px);
+  overflow: visible;
+}
+.box path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.box--draw path {
+  stroke-dasharray: 32;
+  stroke-dashoffset: 32;
+  animation: draw 0.11s linear forwards;
+}
+.box--draw path + path {
+  animation-delay: 0.1s;
+}
+.box--right {
+  border-color: var(--g92-success);
+  outline: 2px solid color-mix(in srgb, var(--g92-success) 34%, transparent);
+  outline-offset: 1px;
+}
+.box--wrong {
+  border-color: var(--g92-danger);
+}
+.box--wrong path {
+  stroke: var(--g92-danger);
+}
+.box--ghost {
+  border-color: var(--g92-border-strong);
+}
+.box--now {
+  border-color: var(--accent);
+  border-width: 2px;
+}
+.box--small {
+  width: 0.875rem;
+  height: 0.875rem;
+  border-width: 1.2px;
+}
+.box--small svg {
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+}
+.box--small path {
+  stroke-width: 3;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}

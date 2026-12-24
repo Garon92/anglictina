@@ -1,4 +1,5 @@
 import { toast } from './kit';
+import { getActiveSession, isFocusMode } from './lib/activeSession';
 
 /** Remove caches created by the hand-written service worker used before v2. */
 async function cleanupLegacyCaches() {
@@ -11,32 +12,32 @@ async function cleanupLegacyCaches() {
   }
 }
 
+/** A message about the app itself never comes in the middle of an exercise, a lesson or a test. */
+function whenFree(tell: () => void) {
+  const busy = () => isFocusMode() || !!getActiveSession() || /\/(exam\/run|lekce)(\/|$)/.test(location.pathname);
+  if (!busy()) return tell();
+  const wait = window.setInterval(() => {
+    if (busy()) return;
+    window.clearInterval(wait);
+    tell();
+  }, 3000);
+}
+
 export function setupPwa() {
   if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return;
   void cleanupLegacyCaches();
   void import('virtual:pwa-register').then(({ registerSW }) => {
     const updateSW = registerSW({
       immediate: true,
-      onNeedRefresh() {
-        const offer = () =>
-          toast('Je k dispozici nová verze aplikace.', {
+      onNeedRefresh: () =>
+        whenFree(() =>
+          toast('Je tu nová verze appky.', {
             variant: 'accent',
             duration: 0,
-            action: { label: 'Obnovit', onClick: () => void updateSW(true) },
-          });
-        // Never interrupt a running exam — offer the update after leaving it.
-        if (location.pathname.includes('/exam/run')) {
-          const wait = window.setInterval(() => {
-            if (!location.pathname.includes('/exam/run')) {
-              window.clearInterval(wait);
-              offer();
-            }
-          }, 5000);
-        } else offer();
-      },
-      onOfflineReady() {
-        toast('Aplikace je připravená i pro offline použití.', { variant: 'success', duration: 4000 });
-      },
+            action: { label: 'Načíst', onClick: () => void updateSW(true) },
+          }),
+        ),
+      onOfflineReady: () => whenFree(() => toast('Hotovo. Appka teď funguje i bez internetu.', { variant: 'success', duration: 4000 })),
     });
   });
 }

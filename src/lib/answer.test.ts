@@ -36,6 +36,13 @@ describe('isAnswerCorrect', () => {
   });
   it('does not treat possessive nouns as contractions', () => {
     expect(canonicalForms("John's book")).toEqual(["john's book"]);
+    expect(isAnswerCorrect("John's book", "John's book")).toBe(true);
+    expect(isAnswerCorrect('John is book', "John's book")).toBe(false);
+  });
+  it('takes a short form after a noun', () => {
+    expect(isAnswerCorrect("The weather's nice today.", 'The weather is nice today.')).toBe(true);
+    expect(isAnswerCorrect("My sister's been to Paris.", 'My sister has been to Paris.')).toBe(true);
+    expect(isAnswerCorrect("My sister's was in Paris.", 'My sister was in Paris.')).toBe(false);
   });
 });
 
@@ -61,5 +68,34 @@ describe('multi-gap answers', () => {
     expect(isGapAnswerCorrect(["'s", 'gone'], "has ... gone|'s ... gone")).toBe(true);
     expect(isGapAnswerCorrect(['has'], 'has ... gone')).toBe(false);
     expect(gapVariants('a ... b|c … d')).toEqual([['a', 'b'], ['c', 'd']]);
+  });
+});
+
+describe('punctuation and numbers inside the answer', () => {
+  it('does not punish commas, dashes or exclamation marks', () => {
+    expect(isAnswerCorrect('Yesterday, I went to the cinema.', 'Yesterday I went to the cinema.')).toBe(true);
+    expect(isAnswerCorrect('If it rains I stay at home.', 'If it rains, I stay at home.')).toBe(true);
+    expect(isAnswerCorrect("Look! It's snowing. Let's go out.", "Look, it's snowing! Let's go out.")).toBe(true);
+    expect(isAnswerCorrect('Hurry up - we are late', "Hurry up, we're late!")).toBe(true);
+    expect(isAnswerCorrect('Mr Brown said hello', 'Mr. Brown said, "Hello."')).toBe(true);
+  });
+  it('takes digits for number words and back', () => {
+    expect(isAnswerCorrect('I get up at 7.', 'I get up at seven.')).toBe(true);
+    expect(isAnswerCorrect('She has two cats', 'She has 2 cats.')).toBe(true);
+    expect(isAnswerCorrect('in 1990', 'in 1991')).toBe(false);
+  });
+  it('takes American spelling as well', () => {
+    const pairs = [['color', 'colour'], ['My favorite colors', 'My favourite colours'], ['organized', 'organised'], ['theater', 'theatre'], ['traveling', 'travelling'], ['program', 'programme'], ['per cent', 'percent'], ['defense', 'defence'], ['He apologized.', 'He apologised.'], ['He practises every day', 'He practices every day']];
+    for (const [us, uk] of pairs) {
+      expect(isAnswerCorrect(us, uk), us).toBe(true);
+      expect(isAnswerCorrect(uk, us), uk).toBe(true);
+    }
+    expect(isAnswerCorrect('enter', 'entre')).toBe(false);
+    expect(isAnswerCorrect('later', 'latter')).toBe(false);
+  });
+  it('keeps times and decimals', () => {
+    expect(isAnswerCorrect('at 8:30', 'at 8:30.')).toBe(true);
+    expect(isAnswerCorrect('at 8:30', 'at 8:20')).toBe(false);
+    expect(isAnswerCorrect('3.5 km', '35 km')).toBe(false);
   });
 });

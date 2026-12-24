@@ -1,177 +1,96 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
-import { useSettings } from '../App';
-import { addFavorite, removeFavorite, useFavorites, type FavoriteItem } from '../favorites';
-import { speak } from '../tts';
-import { plural, toast } from '../kit';
-import { EmptyState, PageHeader, SpeakButton } from '../components/ui';
+import { getFavorites, useFavorites, type FavoriteItem } from '../favorites';
+import { useSpeaker } from '../hooks/useSpeaker';
+import { countLabel, toast } from '../kit';
+import { copyText } from '../lib/clipboard';
+import { pairTask, type Pair } from '../tasks/build/pairs';
+import { TaskRun } from '../tasks/TaskRun';
+import type { Entry } from '../tasks/types';
+import { Star } from '../ui/Star';
+import { Empty, Label, PageHead, Select, Speak } from '../ui/ui';
+import { shuffleArray, uniqueBy } from '../utils';
+import { favoritePair } from '../vocab/pools';
 
-const TYPE_META: Record<FavoriteItem['type'], { label: string; cls: string }> = {
-  vocab: { label: 'Slovíčko', cls: 'bg-info-soft text-info' },
-  phrase: { label: 'Fráze', cls: 'bg-accent-soft text-accent-text' },
-  irregular: { label: 'Neprav. sloveso', cls: 'bg-warning-soft text-warning' },
-  idiom: { label: 'Idiom', cls: 'bg-success-soft text-success' },
-  collocation: { label: 'Kolokace', cls: 'bg-danger-soft text-danger' },
+const TYPES: Record<FavoriteItem['type'], string> = {
+  vocab: 'Slovíčka',
+  phrase: 'Fráze',
+  irregular: 'Nepravidelná slovesa',
+  idiom: 'Idiomy',
+  collocation: 'Ustálená spojení',
 };
-const TYPE_ORDER = Object.keys(TYPE_META);
+const MIN_QUIZ = 4;
+const ROUND = 15;
 
-/** The favourites quiz needs at least this many items. */
-const QUIZ_MIN = 4;
-
-function typeMeta(type: string) {
-  return TYPE_META[type as FavoriteItem['type']] ?? { label: type, cls: '' };
-}
-
-async function copyText(text: string): Promise<boolean> {
-  try {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch {
-    /* fall through to the legacy way */
-  }
-  try {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.append(ta);
-    ta.select();
-    const ok = document.execCommand('copy');
-    ta.remove();
-    return ok;
-  } catch {
-    return false;
-  }
-}
+const newest = (list: readonly FavoriteItem[]) => [...list].sort((a, b) => b.addedAt - a.addedAt);
 
 export default function Favorites() {
-  const { settings } = useSettings();
-  const favorites = useFavorites();
-  const [filter, setFilter] = useState<string>('all');
+  const now = useFavorites();
+  // Items whose star was just taken off stay in the list until the page is left, so it can be put back.
+  const [items] = useState(() => newest(getFavorites()));
+  const [type, setType] = useState('');
+  const [run, setRun] = useState<{ no: number; entries: Entry[] } | null>(null);
+  const { say } = useSpeaker();
 
-  // Newest first (copy — never sort the shared cached array in place).
-  const items = useMemo(() => [...favorites].sort((a, b) => b.addedAt - a.addedAt), [favorites]);
-  const types = useMemo(
-    () => [...new Set(items.map((i) => i.type))].sort((a, b) => (TYPE_ORDER.indexOf(a) + 1 || 99) - (TYPE_ORDER.indexOf(b) + 1 || 99)),
-    [items],
-  );
-  // A filter whose last item was removed falls back to "Vše".
-  const activeFilter = filter !== 'all' && !types.includes(filter as FavoriteItem['type']) ? 'all' : filter;
-  const filtered = activeFilter === 'all' ? items : items.filter((i) => i.type === activeFilter);
+  const used = useMemo(() => (Object.keys(TYPES) as FavoriteItem['type'][]).filter((t) => items.some((i) => i.type === t)), [items]);
+  const list = items.filter((i) => !type || i.type === type);
 
-  function handleRemove(item: FavoriteItem) {
-    removeFavorite(item.id);
-    if (item.type === activeFilter && !items.some((i) => i.id !== item.id && i.type === item.type)) setFilter('all');
-    toast(`Odebráno: ${item.text}`, {
-      action: {
-        label: 'Vrátit',
-        onClick: () => addFavorite({ id: item.id, type: item.type, text: item.text, translation: item.translation }),
-      },
-    });
+  function start() {
+    const pairs: Pair[] = uniqueBy(now.filter((f) => !type || f.type === type).map(favoritePair), (p) => p.en.toLowerCase());
+    const entries = shuffleArray(pairs)
+      .slice(0, ROUND)
+      .map((p, i): Entry => ({ id: p.id, make: () => pairTask(p, i % 2 ? 'cs' : 'en', pairs) }));
+    setRun({ no: (run?.no ?? 0) + 1, entries });
+    window.scrollTo({ top: 0 });
+  }
+  async function copy() {
+    const ok = await copyText(list.map((i) => `${i.text} – ${i.translation}`).join('\n'));
+    toast(ok ? 'Seznam je zkopírovaný' : 'Kopírování prohlížeč nepovolil', { variant: ok ? 'success' : 'danger' });
   }
 
-  async function handleCopy() {
-    const text = filtered.map((i) => `${i.text} — ${i.translation}`).join('\n');
-    const ok = await copyText(text);
-    if (ok) toast(`Zkopírováno do schránky (${filtered.length})`, { variant: 'success' });
-    else toast('Kopírování se nepovedlo — prohlížeč nepovolil přístup ke schránce.', { variant: 'danger' });
+  if (run) {
+    return <TaskRun key={run.no} entries={run.entries} module="favorites_quiz" title="Oblíbené" onExit={() => setRun(null)} onAgain={start} />;
   }
-
+  if (items.length === 0) {
+    return (
+      <div className="page">
+        <PageHead back="/practice" title="Oblíbené" />
+        <Empty title="Zatím tu nic není" action={<Link to="/search" className="btn btn--go">Najít slovo</Link>}>
+          Klepni na hvězdičku u slova na kartičce, ve slovníku nebo v textu a objeví se tady.
+        </Empty>
+      </div>
+    );
+  }
+  const count = Math.min(ROUND, now.filter((f) => !type || f.type === type).length);
   return (
-    <div className="page-container">
-      <PageHeader
-        back="/practice"
-        icon="⭐"
-        title="Oblíbené"
-        subtitle={items.length ? `Tvoje uložená slova a fráze (${items.length})` : 'Tvoje uložená slova a fráze'}
-        actions={
-          items.length > 0 ? (
-            <button type="button" className="btn-secondary btn-sm !min-h-[44px]" onClick={() => void handleCopy()}>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <rect x="9" y="9" width="11" height="11" rx="2" />
-                <path d="M5 15V6a2 2 0 0 1 2-2h9" />
-              </svg>
-              Kopírovat
-            </button>
-          ) : undefined
-        }
-      />
-
-      {items.length === 0 ? (
-        <EmptyState
-          icon="⭐"
-          title="Zatím nemáš žádné oblíbené"
-          action={
-            <div className="flex flex-wrap justify-center gap-2">
-              <Link to="/search" className="btn-primary">🔍 Hledat slova</Link>
-              <Link to="/vocab-topics" className="btn-secondary">🧭 Slovíčka podle témat</Link>
-            </div>
-          }
-        >
-          Klepni na srdíčko u slovíčka ve slovníku, v tématech nebo ve vyhledávání — uložená slova se ti objeví tady a můžeš si je procvičit v kvízu.
-        </EmptyState>
-      ) : (
-        <>
-          <section className="card g92-card--accent mb-5 flex flex-wrap items-center gap-3 !p-4">
-            <span className="text-3xl" aria-hidden="true">💛</span>
-            <div className="min-w-0 flex-1">
-              <h2 className="font-black text-fg">Kvíz z oblíbených</h2>
-              <p className="text-sm text-muted">
-                {items.length >= QUIZ_MIN
-                  ? 'Procvič si uložená slova v krátkém kvízu.'
-                  : `Kvíz se odemkne od ${QUIZ_MIN} uložených položek — chybí ${QUIZ_MIN - items.length}.`}
-              </p>
-            </div>
-            {items.length >= QUIZ_MIN && (
-              <Link to="/favorites-quiz" className="btn-primary">Spustit kvíz</Link>
-            )}
-          </section>
-
-          {types.length > 1 && (
-            <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Filtr podle typu">
-              <button type="button" className="g92-chip" aria-pressed={activeFilter === 'all'} onClick={() => setFilter('all')}>
-                Vše ({items.length})
-              </button>
-              {types.map((t) => (
-                <button key={t} type="button" className="g92-chip" aria-pressed={activeFilter === t} onClick={() => setFilter(t)}>
-                  {typeMeta(t).label} ({items.filter((i) => i.type === t).length})
-                </button>
-              ))}
-            </div>
-          )}
-
-          <ul className="card divide-y divide-border !py-1" aria-label={`${filtered.length} ${plural(filtered.length, 'položka', 'položky', 'položek')}`}>
-            {filtered.map((item) => {
-              const meta = typeMeta(item.type);
-              return (
-                <li key={item.id} className="flex items-center gap-3 py-3">
-                  <SpeakButton onClick={() => void speak(item.text, settings.ttsRate)} label={`Přehrát: ${item.text}`} />
-                  <div className="min-w-0 flex-1">
-                    <p className="font-bold break-words text-fg" lang="en">{item.text}</p>
-                    <p className="text-sm break-words text-muted">{item.translation}</p>
-                    <span className={`badge mt-1 sm:hidden ${meta.cls}`}>{meta.label}</span>
-                  </div>
-                  <span className={`badge hidden shrink-0 sm:inline-flex ${meta.cls}`}>{meta.label}</span>
-                  <button
-                    type="button"
-                    className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-subtle transition-colors hover:bg-danger-soft hover:text-danger"
-                    onClick={() => handleRemove(item)}
-                    aria-label={`Odebrat z oblíbených: ${item.text}`}
-                    title="Odebrat z oblíbených"
-                  >
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" />
-                    </svg>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </>
-      )}
+    <div className="page">
+      <PageHead back="/practice" title="Oblíbené" sub="Slova a fráze, u kterých je hvězdička." />
+      <div className="flex flex-wrap gap-2">
+        <button type="button" className="btn btn--go" disabled={count < MIN_QUIZ} onClick={start}>
+          {count < MIN_QUIZ ? `Kvíz je od ${MIN_QUIZ} slov` : `Procvičit ${count}`}
+        </button>
+        <button type="button" className="btn" onClick={() => void copy()}>Kopírovat seznam</button>
+      </div>
+      <Label
+        side={used.length > 1 && (
+          <span className="w-52 max-w-[60%]">
+            <Select label="Druh" value={type} onChange={setType} options={[{ value: '', label: 'Všechno' }, ...used.map((t) => ({ value: t as string, label: TYPES[t] }))]} />
+          </span>
+        )}
+      >
+        {countLabel(list.length, 'položka', 'položky', 'položek')}
+      </Label>
+      <ul className="sheet dict">
+        {list.map((f) => (
+          <li key={f.id}>
+            <p className="dict__text">
+              <span className="dict__head" lang="en">{f.text}</span> {f.translation}
+            </p>
+            <Speak onClick={() => say(f.text)} label={`Přehrát: ${f.text}`} />
+            <Star item={f} />
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

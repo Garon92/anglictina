@@ -1,13 +1,31 @@
 /// <reference types="vitest/config" />
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { g92Pwa, g92NotFoundPage } from './src/kit/pwa.ts';
+import { tieShort } from './src/lib/cz.ts';
 
 /** A maturita app is for teenagers, not kids: manifest categories = education only. */
 function withCategories<T extends { manifest?: Record<string, unknown> }>(o: T): T {
   return { ...o, manifest: { ...o.manifest, categories: ['education'] } };
+}
+
+/**
+ * Czech texts written in the code: a one-letter word is tied to the next one by a non-breaking space.
+ * Only lines with Czech letters are touched; in the code around them it is a space like any other.
+ * Texts from src/data go through `cz()` when they are shown.
+ */
+function czechTypography(): Plugin {
+  return {
+    name: 'czech-typography',
+    enforce: 'pre',
+    transform(code, id) {
+      const file = id.split('?')[0];
+      if (!/\/src\/(?!kit\/|data\/).*\.tsx?$/.test(file) || file.includes('.test.')) return;
+      return { code: code.replace(/^.*[áčďéěíňóřšťúůýž].*$/gim, tieShort), map: null };
+    },
+  };
 }
 
 export default defineConfig({
@@ -15,11 +33,14 @@ export default defineConfig({
   server: { port: 5173, strictPort: true },
   preview: { port: 4173, strictPort: true },
   plugins: [
+    czechTypography(),
     react(),
     tailwindcss(),
     VitePWA(
       withCategories(g92Pwa('anglictina', {
-        description: 'Slovíčka s chytrým opakováním, gramatika, čtení, poslech a cvičné didaktické testy k maturitě z angličtiny.',
+        description: 'Denní lekce na míru, slovíčka, gramatika, čtení, poslech, psaní a cvičné didaktické testy k maturitě z angličtiny.',
+        themeColor: '#fafaf8',
+        backgroundColor: '#f3f3f0',
         // Registered manually (src/pwa.ts) with an "update available" prompt, so an exam is never reloaded mid-way.
         // The service worker keeps its historic URL /anglictina/sw.js, so older installs update in place.
         extra: { registerType: 'prompt', injectRegister: false, filename: 'sw.js' },

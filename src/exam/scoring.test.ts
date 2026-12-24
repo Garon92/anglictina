@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { EXAM_SETS } from './sets';
-import { PARTS, partMax, partsForMode } from './structure';
-import { emptyAnswers, scoreExam, isOpenAnswerCorrect, stripAffixes, sentenceAroundGap, itemResults, answeredCount, type ExamAnswers } from './scoring';
+import { hasPicture } from './pictures';
+import { PARTS, partMax, partOfTask, partsForMode } from './structure';
+import { emptyAnswers, scoreExam, isOpenAnswerCorrect, stripAffixes, sentenceAroundGap, itemResults, answeredCount, type ExamAnswers, checkOpen } from './scoring';
 import type { ExamSet } from './types';
 
 function perfectAnswers(set: ExamSet): ExamAnswers {
@@ -22,6 +23,7 @@ function perfectAnswers(set: ExamSet): ExamAnswers {
 describe('exam structure', () => {
   it('matches the official test: 64 tasks, 100 points, 40/40/20', () => {
     expect(PARTS.reduce((s, p) => s + p.items, 0)).toBe(64);
+    expect([1, 4, 5, 24, 25, 49, 50, 60, 64].map(partOfTask)).toEqual([1, 1, 2, 4, 5, 8, 9, 10, 10]);
     expect(PARTS.reduce((s, p) => s + partMax(p.no), 0)).toBe(100);
     const sub = (k: string) => PARTS.filter((p) => p.subtest === k).reduce((s, p) => s + partMax(p.no), 0);
     expect([sub('listening'), sub('reading'), sub('language')]).toEqual([40, 40, 20]);
@@ -55,7 +57,7 @@ describe.each(EXAM_SETS.map((s) => [s.id, s] as const))('practice set %s', (_id,
     for (const it of [...set.part1.items, ...set.part4.items, ...set.part5.items, ...set.part7.questions]) {
       expect(it.answer).toBeGreaterThanOrEqual(0);
       expect(it.answer).toBeLessThan(4);
-      expect(new Set(it.options.map((o) => (typeof o === 'string' ? o : o.caption).trim().toLowerCase())).size).toBe(4);
+      expect(new Set(it.options.map((o) => o.trim().toLowerCase())).size).toBe(4);
     }
     const used = set.part8.people.map((p) => p.answer);
     expect(new Set(used).size).toBe(5);
@@ -96,6 +98,13 @@ describe.each(EXAM_SETS.map((s) => [s.id, s] as const))('practice set %s', (_id,
   });
 });
 
+describe('drawings of part 1', () => {
+  it('has one for every caption', () => {
+    const captions = EXAM_SETS.flatMap((s) => s.part1.items.flatMap((it) => it.options));
+    expect(captions.filter((c) => !hasPicture(c))).toEqual([]);
+  });
+});
+
 describe('scoring rules', () => {
   const set = EXAM_SETS[0];
   it('computes the pass mark at 44 %', () => {
@@ -118,6 +127,21 @@ describe('scoring rules', () => {
     expect(stripAffixes('in 2019', 'in')).toBe('2019');
     expect(stripAffixes('£45', '£')).toBe('45');
     expect(isOpenAnswerCorrect('in 1998', ['1998'], 'in')).toBe(true);
+  });
+  it('forgives an article, the currency and one slip of the pen in a longer word', () => {
+    expect(isOpenAnswerCorrect('the Victoria Park', ['Victoria Park'])).toBe(true);
+    expect(isOpenAnswerCorrect('5£', ['5', 'five'], '£')).toBe(true);
+    expect(isOpenAnswerCorrect('5 pounds', ['5', 'five', '5 pounds'], '£')).toBe(true);
+    expect(checkOpen('Edinburg', ['Edinburgh'])).toBe('spelling');
+    expect(checkOpen('walking botos', ['walking boots'])).toBe('spelling');
+    expect(checkOpen('Edinburgh', ['Edinburgh'])).toBe('right');
+  });
+  it('does not forgive another number, a short word or two slips', () => {
+    expect(checkOpen('1341', ['1340'])).toBe('wrong');
+    expect(checkOpen('lamb', ['lamp'])).toBe('wrong');
+    expect(checkOpen('Edimburg', ['Edinburgh'])).toBe('wrong');
+    expect(checkOpen('chicken', ['kitchen'])).toBe('wrong');
+    expect(checkOpen('', ['kitchen'])).toBe('wrong');
   });
   it('counts answered items', () => {
     const a = emptyAnswers();

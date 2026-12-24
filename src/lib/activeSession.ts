@@ -8,7 +8,7 @@
 import { confirmLeave as kitConfirmLeave } from '../kit';
 import { safeConfirm } from './confirm';
 
-export interface ActiveSession {
+interface ActiveSession {
   id: string;
   /** Ask before leaving (false = leave silently, finalize still runs). */
   confirm: boolean;
@@ -27,7 +27,7 @@ let focusDepth = 0;
 const listeners = new Set<() => void>();
 
 function emit() {
-  for (const fn of [...listeners]) fn();
+  listeners.forEach((fn) => fn());
 }
 
 export function subscribeActiveSession(fn: () => void): () => void {

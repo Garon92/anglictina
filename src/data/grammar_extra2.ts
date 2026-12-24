@@ -39,17 +39,17 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
   cloze('gx2_004', 'present_simple', 'A2',
     'She always ___ (do) her homework before she ___ (watch) TV.',
     'does ... watches',
-    'Ve 3. osobě: do → does, watch → watches. Koncovka -es se přidává po -ch.',
+    'Ve 3. osobě: do → does, watch → watches. Koncovka -es se přidává po -o a -ch.',
     ['present_simple', '3rd_person', 'sequence']),
 
   cloze('gx2_005', 'present_simple', 'A2',
-    'The school bus ___ (not / stop) near my house.',
+    'The school bus ___ (not / stop) near my house, so I always walk to school.',
     'doesn\'t stop',
     'Zápor u he/she/it: doesn\'t + základní tvar slovesa (bez -s).',
     ['present_simple', 'negative']),
 
   mcq('gx2_006', 'present_simple', 'A2',
-    'How often ___ you check your Instagram?',
+    'How often ___ you check your phone?',
     ['does', 'do', 'are'],
     'do',
     'Otázky s „you“ tvoříme pomocí „do“: Do you...? / How often do you...?',
@@ -57,13 +57,13 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
 
   translate('gx2_007', 'present_simple', 'B1',
     'Můj otec pracuje z domova a obvykle začíná v osm.',
-    'My father works from home and usually starts at eight.|My father works from home and usually starts at 8.|My dad works from home and usually starts at eight.',
+    'My father works from home and usually starts at eight.|My father works from home and usually starts at 8.|My father works from home and he usually starts at eight.|My dad works from home and usually starts at eight.|My dad works from home and usually starts at 8.|My dad works from home and he usually starts at eight.',
     'Přítomný čas prostý pro pravidelné činnosti. U he/she/it: work → works, start → starts.',
     ['present_simple', '3rd_person', 'work']),
 
   open_cloze('gx2_008', 'present_simple', 'A2',
     'The sun ___ in the east. (= vychází)',
-    'rises',
+    'rises|comes up',
     'Přítomný čas prostý se používá i pro obecné pravdy a přírodní zákony. The sun (= it) → rises.',
     ['present_simple', 'facts']),
 
@@ -84,7 +84,7 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
 
   translate('gx2_011', 'present_continuous', 'A1',
     'Právě teď poslouchám podcast.',
-    'I am listening to a podcast right now.|I am listening to a podcast now.|Right now I am listening to a podcast.',
+    'I am listening to a podcast right now.|I am listening to a podcast now.|Right now I am listening to a podcast.|I am listening to a podcast at the moment.',
     'Průběhový čas: I am + sloveso-ing. „Právě teď“ = right now.',
     ['present_continuous', 'happening_now', 'technology']),
 
@@ -95,9 +95,9 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
     ['present_continuous', 'happening_now', 'technology']),
 
   cloze('gx2_013', 'present_continuous', 'A2',
-    'We ___ (plan) a trip to London next month.',
+    'At the moment we ___ (plan) our trip to London next month.',
     'are planning',
-    'Přítomný průběhový čas se používá i pro plánované budoucí události.',
+    'Výlet bude až příští měsíc, ale plánování probíhá právě teď (at the moment) → přítomný průběhový čas. Pozor na dvě n: plan → planning.',
     ['present_continuous', 'future_plans', 'travel']),
 
   mcq('gx2_014', 'present_continuous', 'A2',
@@ -109,14 +109,14 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
 
   translate('gx2_015', 'present_continuous', 'B1',
     'Tento týden se učím na zkoušku z matematiky.',
-    'I am studying for a maths exam this week.|This week I am studying for a maths exam.|I am studying for a math exam this week.|I am studying for my maths exam this week.',
+    'I am studying for a maths exam this week.|This week I am studying for a maths exam.|I am studying for a math exam this week.|I am studying for my maths exam this week.|I am revising for a maths exam this week.|I am revising for my maths exam this week.',
     'Průběhový čas pro dočasné děje kolem přítomnosti: „this week“ = tento týden.',
     ['present_continuous', 'temporary', 'school']),
 
   cloze('gx2_016', 'present_continuous', 'B1',
-    'More and more people ___ (take) online courses these days.',
-    'are taking',
-    'Přítomný průběhový čas vyjadřuje aktuální trendy: are + taking.',
+    'Online courses ___ (get) more and more popular at the moment.',
+    'are getting',
+    'Přítomný průběhový čas vyjadřuje i to, co se právě teď mění (aktuální trendy): are + getting.',
     ['present_continuous', 'trends', 'technology']),
 
   // ─── PAST SIMPLE (10) ───────────────────────────────────────────────
@@ -136,14 +136,14 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
 
   translate('gx2_019', 'past_simple', 'A1',
     'Včera jsem hrál fotbal s kamarády.',
-    'I played football with my friends yesterday.|Yesterday I played football with my friends.',
+    'I played football with my friends yesterday.|Yesterday I played football with my friends.|I played football with friends yesterday.|Yesterday I played football with friends.',
     'Minulý čas pravidelných sloves: play → played. „Včera“ = yesterday.',
     ['past_simple', 'regular', 'sports']),
 
   cloze('gx2_020', 'past_simple', 'A2',
-    'We ___ (not / go) to the concert because it ___ (rain).',
+    'Last night we ___ (not / go) to the concert because it ___ (rain).',
     'didn\'t go ... rained|didn\'t go ... was raining',
-    'Zápor v minulém čase: didn\'t + základní tvar. Druhé sloveso je kladné → rained.',
+    'Zápor v minulém čase: didn\'t + základní tvar. Druhé sloveso je kladné → rained (lze i „was raining“).',
     ['past_simple', 'negative']),
 
   cloze('gx2_021', 'past_simple', 'A2',
@@ -153,7 +153,7 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
     ['past_simple', 'irregular', 'travel']),
 
   mcq('gx2_022', 'past_simple', 'A2',
-    '___ you finish the project on time?',
+    '___ you finish the project on time last week?',
     ['Do', 'Did', 'Were'],
     'Did',
     'Otázky v minulém čase prostém tvoříme pomocí „Did“ + podmět + základní tvar.',
@@ -166,19 +166,19 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
     ['past_simple', 'irregular', 'technology']),
 
   cloze('gx2_024', 'past_simple', 'B1',
-    'The students ___ (hand) in their essays and then ___ (leave) the classroom.',
+    'Yesterday the students ___ (hand) in their essays and then ___ (leave) the classroom.',
     'handed ... left',
     'Dva po sobě jdoucí děje v minulosti: hand → handed (pravidelné), leave → left (nepravidelné).',
     ['past_simple', 'sequence', 'school']),
 
   translate('gx2_025', 'past_simple', 'B1',
     'Přečetla tu knihu za dva dny a hned si stáhla další.',
-    'She read the book in two days and immediately downloaded another one.|She read the book in two days and downloaded another one immediately.',
+    'She read the book in two days and immediately downloaded another one.|She read the book in two days and downloaded another one immediately.|She read the book in two days and immediately downloaded another.|She read that book in two days and immediately downloaded another one.',
     'Read v minulém čase se píše stejně, ale vyslovuje /red/. Download → downloaded.',
     ['past_simple', 'irregular', 'technology']),
 
   cloze('gx2_026', 'past_simple', 'B1',
-    'The Wi-Fi ___ (go) down, so I ___ (do) my homework at the library.',
+    'Yesterday the Wi-Fi ___ (go) down, so I ___ (do) my homework at the library.',
     'went ... did',
     'Go down = přestat fungovat (went down). „Did“ jako plnovýznamové sloveso = udělal.',
     ['past_simple', 'irregular', 'technology']),
@@ -186,13 +186,13 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
   // ─── PAST CONTINUOUS (10) ────────────────────────────────────────────
 
   cloze('gx2_027', 'past_continuous', 'A2',
-    'I ___ (watch) a YouTube video when my mum called.',
+    'I ___ (watch) a funny video when my mum called.',
     'was watching',
     'Minulý průběhový čas: was/were + sloveso-ing. Děj probíhal, když ho přerušil jiný.',
     ['past_continuous', 'interrupted_action']),
 
   mcq('gx2_028', 'past_continuous', 'A2',
-    'At 7 o\'clock yesterday she ___ dinner, so she didn\'t answer the phone.',
+    'When I rang her at 7 o\'clock yesterday, she ___ dinner, so she didn\'t answer.',
     ['cooked', 'was cooking', 'cooks'],
     'was cooking',
     'Děj probíhající v určitém čase v minulosti → minulý průběhový čas.',
@@ -200,18 +200,18 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
 
   translate('gx2_029', 'past_continuous', 'A2',
     'Když jsem přišel domů, bratr hrál hru na počítači.',
-    'When I came home, my brother was playing a computer game.|When I got home, my brother was playing a computer game.|When I came home, my brother was playing a game on the computer.',
+    'When I came home, my brother was playing a computer game.|When I got home, my brother was playing a computer game.|When I came home, my brother was playing a game on the computer.|My brother was playing a computer game when I came home.|My brother was playing a computer game when I got home.',
     'Kratší děj (came) je v minulém prostém, delší probíhající děj (was playing) v průběhovém.',
     ['past_continuous', 'interrupted_action', 'technology']),
 
   cloze('gx2_030', 'past_continuous', 'A2',
-    'At 10 pm last night, I ___ ___ (study) for my English test.',
+    'When you texted me at 10 pm last night, I ___ ___ (study) for my English test.',
     'was studying',
     'Minulý průběhový: was + studying. Děj probíhal v konkrétní dobu v minulosti.',
     ['past_continuous', 'specific_time', 'school']),
 
   cloze('gx2_031', 'past_continuous', 'A2',
-    'They ___ (chat) on WhatsApp while the teacher ___ (explain) the lesson.',
+    'When I came in, two students ___ (chat) while the teacher ___ (explain) the lesson.',
     'were chatting ... was explaining',
     'Dva současně probíhající děje v minulosti: oba v minulém průběhovém čase.',
     ['past_continuous', 'parallel_actions', 'school']),
@@ -225,12 +225,12 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
 
   translate('gx2_033', 'past_continuous', 'B1',
     'Celý víkend pršelo, tak jsme zůstali doma a dívali se na seriály.',
-    'It was raining all weekend, so we stayed at home and watched series.|It rained all weekend, so we stayed at home and watched series.|It was raining all weekend, so we stayed at home and watched TV series.',
+    'It was raining all weekend, so we stayed at home and watched series.|It rained all weekend, so we stayed at home and watched series.|It was raining all weekend, so we stayed at home and watched TV series.|It rained all weekend, so we stayed at home and watched TV series.|It rained the whole weekend, so we stayed at home and watched series.|It was raining the whole weekend, so we stayed at home and watched series.',
     'Déšť jako probíhající pozadí (was raining) + jednorázové děje (stayed, watched).',
     ['past_continuous', 'background', 'weather']),
 
   cloze('gx2_034', 'past_continuous', 'B1',
-    'While I ___ (scroll) through TikTok, I ___ (find) a really useful study hack.',
+    'I ___ (scroll) through my phone when I suddenly ___ (find) a really useful study tip.',
     'was scrolling ... found',
     'Probíhající děj (was scrolling) přerušený krátkým dějem (found) v minulém prostém.',
     ['past_continuous', 'interrupted_action', 'social_media']),
@@ -243,14 +243,14 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
 
   translate('gx2_036', 'past_continuous', 'B1',
     'Zrovna jsem nahrával video, když mi vypadl internet.',
-    'I was uploading a video when my internet went down.|I was uploading a video when the internet went down.|I was uploading a video when my internet connection went down.',
-    'Probíhající děj (was uploading) přerušený jednorázovou událostí (went down).',
+    'I was uploading a video when my internet went down.|I was uploading a video when the internet went down.|I was uploading a video when my internet connection went down.|I was recording a video when my internet went down.|I was recording a video when the internet went down.',
+    'Probíhající děj (was uploading) přerušený jednorázovou událostí (went down). „Nahrávat“ = upload (na web) nebo record (kamerou).',
     ['past_continuous', 'interrupted_action', 'technology']),
 
   // ─── PRESENT PERFECT (14) ───────────────────────────────────────────
 
   cloze('gx2_037', 'present_perfect', 'A2',
-    'My grandparents ___ (never / fly) in a plane.',
+    'My grandparents ___ (never / fly) in a plane before, so they are a bit nervous.',
     'have never flown',
     'Předpřítomný čas pro zkušenosti: have/has + never + příčestí minulé. Fly → flew → flown.',
     ['present_perfect', 'experience']),
@@ -269,7 +269,7 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
     ['present_perfect', 'already', 'experience']),
 
   cloze('gx2_040', 'present_perfect', 'A2',
-    'He ___ just ___ (post) a new profile picture on Instagram.',
+    'He ___ just ___ (post) a new photo online and it already has ten likes.',
     'has ... posted',
     'Předpřítomný čas s „just“ pro čerstvě dokončené děje: has + just + posted.',
     ['present_perfect', 'just', 'social_media']),
@@ -288,7 +288,7 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
     ['present_perfect', 'unfinished_time']),
 
   translate('gx2_043', 'present_perfect', 'A2',
-    'Někdy jsi byl v zahraničí?',
+    'Byl jsi někdy v zahraničí?',
     'Have you ever been abroad?',
     'Otázka na životní zkušenosti: Have you ever + příčestí minulé?',
     ['present_perfect', 'ever', 'experience', 'travel']),
@@ -300,7 +300,7 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
     ['present_perfect', 'for', 'duration']),
 
   open_cloze('gx2_045', 'present_perfect', 'B1',
-    'They ___ ___ married for ten years.',
+    'They ___ ___ married for ten years and they are still very happy.',
     'have been',
     'Předpřítomný čas se stavovým slovesem „be“: have been.',
     ['present_perfect', 'for', 'state_verbs']),
@@ -314,7 +314,7 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
 
   translate('gx2_047', 'present_perfect', 'B1',
     'Právě jsem dokončil svůj první online kurz.',
-    'I have just finished my first online course.',
+    'I have just finished my first online course.|I have just completed my first online course.',
     'Čerstvě dokončený děj: have + just + finished. „Právě“ = just.',
     ['present_perfect', 'just', 'technology']),
 
@@ -325,35 +325,35 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
     ['present_perfect', 'result', 'technology']),
 
   cloze('gx2_049', 'present_perfect', 'B1',
-    'How long ___ you ___ (have) this laptop?',
+    'How long ___ you ___ (have) this laptop? It still looks new!',
     'have ... had',
     'Otázka „How long“ + předpřítomný čas: have you had. Have → had.',
     ['present_perfect', 'how_long', 'technology']),
 
   translate('gx2_050', 'present_perfect', 'A2',
     'Nikdy jsem nezkusil sushi.',
-    'I have never tried sushi.|I have never eaten sushi.',
+    'I have never tried sushi.|I have never eaten sushi.|I have never had sushi.',
     'Předpřítomný čas pro zkušenosti se záporným „never“: have + never + tried.',
     ['present_perfect', 'never', 'experience', 'food']),
 
   // ─── FUTURE (10) ────────────────────────────────────────────────────
 
   cloze('gx2_051', 'future', 'A1',
-    'I ___ (help) you with your homework, don\'t worry.',
+    'Is your homework too hard? Wait, I ___ (help) you with it.',
     'will help',
     'Spontánní rozhodnutí nebo slib: will + základní tvar slovesa.',
     ['future', 'will', 'spontaneous']),
 
   mcq('gx2_052', 'future', 'A2',
     'Mum has bought flour, eggs and sugar. She ___ bake a cake.',
-    ['will', 'is going to', 'is'],
+    ['goes to', 'is going to', 'is'],
     'is going to',
     'Záměr, o kterém už je rozhodnuto (máma koupila suroviny) → be going to + základní tvar.',
     ['future', 'going_to', 'plans']),
 
   translate('gx2_053', 'future', 'A1',
     'Zítra budu hrát tenis.',
-    'I am going to play tennis tomorrow.|Tomorrow I am going to play tennis.|I will play tennis tomorrow.|I am playing tennis tomorrow.',
+    'I am going to play tennis tomorrow.|Tomorrow I am going to play tennis.|I will play tennis tomorrow.|I am playing tennis tomorrow.|Tomorrow I will play tennis.|I will be playing tennis tomorrow.',
     'Plánovaná budoucí aktivita: am going to + sloveso.',
     ['future', 'going_to', 'plans', 'sports']),
 
@@ -365,33 +365,33 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
 
   cloze('gx2_055', 'future', 'A2',
     'Our flight ___ (leave) at 6:30 tomorrow morning.',
-    'leaves',
-    'Přítomný čas prostý se používá pro jízdní řády a letové plány.',
+    'leaves|is leaving|will leave',
+    'U letových a jízdních řádů se nejčastěji používá přítomný čas prostý: leaves. Správně je i „is leaving“ nebo „will leave“.',
     ['future', 'timetable', 'travel']),
 
   mcq('gx2_056', 'future', 'B1',
     'By this time next year, I ___ school.',
     ['finish', 'will finish', 'will have finished'],
     'will have finished',
-    'Budoucí čas předpřítomný (future perfect): will have + příčestí minulé – děj dokončený před bodem v budoucnu.',
+    'Předbudoucí čas (future perfect): will have + příčestí minulé – děj dokončený před bodem v budoucnu.',
     ['future', 'future_perfect']),
 
   translate('gx2_057', 'future', 'A2',
     'Myslím, že jednou budou auta létat.',
-    'I think cars will fly one day.|I think that cars will fly one day.',
+    'I think cars will fly one day.|I think that cars will fly one day.|I think one day cars will fly.|I think that one day cars will fly.',
     'Předpověď založená na názoru: will + základní tvar. „Jednou“ = one day.',
     ['future', 'will', 'prediction', 'technology']),
 
   cloze('gx2_058', 'future', 'B1',
-    'I ___ (meet) my tutor at 3 pm – it\'s in my calendar.',
+    'Sorry, I can\'t come this afternoon. I ___ (meet) my tutor at 3 pm – it\'s in my calendar.',
     'am meeting|am going to meet',
     'Přítomný průběhový pro pevně domluvené schůzky v budoucnu (lze i „am going to meet“).',
     ['future', 'present_continuous_future', 'school']),
 
   cloze('gx2_059', 'future', 'B1',
-    'Don\'t call me at eight – I ___ ___ ___ (have) dinner then.',
-    'will be having',
-    'Budoucí průběhový čas: will be + sloveso-ing. Děj, který bude probíhat v určitém čase.',
+    'This time tomorrow, I ___ ___ ___ (sit) on a beach in Spain. I can\'t wait!',
+    'will be sitting',
+    'Budoucí průběhový čas: will be + sloveso-ing. Děj, který bude probíhat v určitou chvíli („this time tomorrow“ = zítra touhle dobou). Pozor na dvě t: sit → sitting.',
     ['future', 'future_continuous']),
 
   translate('gx2_060', 'future', 'A1',
@@ -422,14 +422,14 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
     ['modals', 'can', 'ability']),
 
   open_cloze('gx2_064', 'modals', 'A2',
-    'On building sites, workers ___ ___ wear a helmet. It\'s the law.',
+    'On building sites, workers ___ ___ wear a helmet. It\'s the law. (= musí)',
     'have to|need to',
     '„Have to“ vyjadřuje povinnost danou pravidly (vnější nutnost).',
     ['modals', 'have_to', 'obligation', 'school']),
 
   cloze('gx2_065', 'modals', 'A2',
     'You ___ eat more fruit and vegetables. (= měl bys)',
-    'should',
+    'should|ought to',
     '„Should“ vyjadřuje radu nebo doporučení.',
     ['modals', 'should', 'advice']),
 
@@ -441,21 +441,21 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
     ['modals', 'mustn\'t', 'prohibition']),
 
   translate('gx2_067', 'modals', 'A2',
-    'Před zkouškou bys měl jít spát dřív.',
+    'Před zkouškou bys měla jít spát dřív.',
     'You should go to bed earlier before the exam.|Before the exam you should go to bed earlier.|You should go to bed early before the exam.',
     '„Should“ = měl bys. Rada do budoucna.',
     ['modals', 'should', 'advice', 'school']),
 
   cloze('gx2_068', 'modals', 'B1',
     'She ___ come to the party, but she\'s not sure yet. (= možná přijde)',
-    'might|may',
+    'might|may|could',
     '„Might“ vyjadřuje možnost – něco se může, ale nemusí stát.',
     ['modals', 'might', 'possibility']),
 
   open_cloze('gx2_069', 'modals', 'B1',
     'You ___ ___ book the tickets in advance – they sell out fast. (= měl bys; nepoužij „should“)',
-    'ought to',
-    '„Ought to“ je formálnější verze „should“ – vyjadřuje doporučení.',
+    'ought to|had better',
+    '„Ought to“ je formálnější verze „should“ – vyjadřuje doporučení. Lze i „had better“ (udělal bys líp, kdyby…).',
     ['modals', 'ought_to', 'advice', 'travel']),
 
   mcq('gx2_070', 'modals', 'B1',
@@ -467,7 +467,7 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
 
   translate('gx2_071', 'modals', 'B1',
     'Nemusíš mi pomáhat, zvládnu to sám.',
-    'You don\'t have to help me, I can manage on my own.|You don\'t need to help me, I can manage on my own.|You don\'t have to help me, I can do it myself.',
+    'You don\'t have to help me, I can manage on my own.|You don\'t need to help me, I can manage on my own.|You don\'t have to help me, I can do it myself.|You don\'t need to help me, I can do it myself.|You don\'t have to help me, I can do it on my own.',
     '„Don\'t have to“ = nemusíš (není to nutné, ale můžeš). „Can“ = umím/zvládnu.',
     ['modals', 'don\'t_have_to', 'no_obligation']),
 
@@ -478,27 +478,27 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
     ['modals', 'can', 'request']),
 
   open_cloze('gx2_073', 'modals', 'B1',
-    'She ___ ___ forgotten about the meeting – let me text her.',
-    'may have|might have|could have|must have',
+    'She ___ ___ forgotten about the meeting – let me text her. (= možná zapomněla)',
+    'may have|might have|could have',
     '„May/might/could have + příčestí minulé“ = možná se to stalo. „Must have“ = určitě se to stalo.',
     ['modals', 'may_have', 'past_possibility']),
 
   translate('gx2_074', 'modals', 'A2',
     'Mohl bys mi půjčit nabíječku?',
-    'Could you lend me your charger?|Can you lend me your charger?',
+    'Could you lend me your charger?|Can you lend me your charger?|Could you lend me a charger?|Can you lend me a charger?',
     '„Could you...?“ je zdvořilá žádost. „Nabíječka“ = charger.',
     ['modals', 'could', 'request', 'technology']),
 
   // ─── ARTICLES (10) ──────────────────────────────────────────────────
 
   cloze('gx2_075', 'articles', 'A1',
-    'She is ___ student at ___ university in Brno.',
+    'She is ___ student at ___ university in Brno. (a / an / the)',
     'a ... a|a ... the',
     '„A student“ – neurčitý člen před souhláskovou výslovností. „A university“ – „u“ se zde vyslovuje /juː/. (Myslíme-li jednu konkrétní univerzitu, lze i „the university“.)',
     ['articles', 'indefinite']),
 
   mcq('gx2_076', 'articles', 'A1',
-    'I want to buy ___ new laptop.',
+    'My computer is broken. I want to buy ___ new laptop.',
     ['a', 'an', 'the'],
     'a',
     'Neurčitý člen „a“ před podstatným jménem s adjektivem začínajícím na souhlásku.',
@@ -506,40 +506,40 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
 
   translate('gx2_077', 'articles', 'A2',
     'Internet změnil způsob, jakým komunikujeme.',
-    'The Internet has changed the way we communicate.|The Internet changed the way we communicate.|The Internet has changed how we communicate.',
+    'The Internet has changed the way we communicate.|The Internet changed the way we communicate.|The Internet has changed how we communicate.|The Internet changed how we communicate.',
     'Určitý člen „the“ se používá u unikátních věcí: the Internet, the way.',
     ['articles', 'definite', 'technology']),
 
   open_cloze('gx2_078', 'articles', 'A2',
-    'I had ___ egg and ___ piece of toast for breakfast.',
+    'I had ___ egg and ___ piece of toast for breakfast. (a / an / the)',
     'an ... a',
     '„An“ před samohláskovou výslovností (egg), „a“ před souhláskovou (piece).',
     ['articles', 'indefinite', 'food']),
 
   cloze('gx2_079', 'articles', 'A2',
-    'Can you turn off ___ light? I want to sleep.',
+    'Can you turn off ___ light? I want to sleep. (a / an / the)',
     'the',
     'Určitý člen „the“ – mluvčí i posluchač vědí, o které světlo jde.',
     ['articles', 'definite']),
 
   mcq('gx2_080', 'articles', 'A2',
     'Can you play ___ violin?',
-    ['a', 'the', '-'],
+    ['a', 'the', 'an'],
     'the',
-    'Před hudebními nástroji používáme určitý člen „the“: play the piano.',
+    'Před hudebními nástroji používáme určitý člen „the“: play the violin, play the piano.',
     ['articles', 'definite', 'instruments']),
 
   translate('gx2_081', 'articles', 'A1',
     'To je dobrý nápad!',
-    'That\'s a good idea!|It\'s a good idea!',
+    'That\'s a good idea!|It\'s a good idea!|This is a good idea!',
     'Neurčitý člen „a“ – mluvíme o nápadu poprvé, není konkretizovaný.',
     ['articles', 'indefinite']),
 
   mcq('gx2_082', 'articles', 'B1',
-    '___ Mount Everest is ___ highest mountain in ___ world.',
-    ['- / the / the', 'the / the / the', '- / a / the'],
-    '- / the / the',
-    'Bez členu před názvy hor. „The highest“ – superlativ vyžaduje „the“. „The world“ – unikátní.',
+    '___ Mount Everest is ___ highest mountain in ___ world. (– = bez členu)',
+    ['– / the / the', 'the / the / the', '– / a / the'],
+    '– / the / the',
+    'Bez členu před názvy jednotlivých hor. „The highest“ – superlativ vyžaduje „the“. „The world“ – unikátní.',
     ['articles', 'zero_article', 'superlative', 'travel']),
 
   open_cloze('gx2_083', 'articles', 'A1',
@@ -549,16 +549,16 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
     ['articles', 'indefinite', 'jobs']),
 
   mcq('gx2_084', 'articles', 'A2',
-    'I love ___ chocolate, but I don\'t like ___ chocolate cake my aunt makes.',
-    ['- / the', 'the / the', 'a / a'],
-    '- / the',
+    'I love ___ chocolate, but I don\'t like ___ chocolate cake my aunt makes. (– = bez členu)',
+    ['– / the', 'the / the', 'a / a'],
+    '– / the',
     'Bez členu u obecného pojmu (chocolate). „The“ u konkrétního dortu (ten od tety).',
     ['articles', 'zero_article', 'definite', 'food']),
 
   // ─── PREPOSITIONS (14) ──────────────────────────────────────────────
 
   cloze('gx2_085', 'prepositions', 'A1',
-    'The party is ___ Saturday ___ 8 o\'clock.',
+    'The party is ___ Saturday ___ 8 o\'clock. (= v sobotu v 8 hodin)',
     'on ... at',
     '„On“ se používá s dny: on Saturday. „At“ s konkrétním časem: at 8 o\'clock.',
     ['prepositions', 'time']),
@@ -572,7 +572,7 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
 
   translate('gx2_087', 'prepositions', 'A1',
     'Kniha je na stole vedle počítače.',
-    'The book is on the table next to the computer.',
+    'The book is on the table next to the computer.|The book is on the table beside the computer.|The book is on the desk next to the computer.',
     '„On“ = na (povrchu). „Next to“ = vedle.',
     ['prepositions', 'place', 'technology']),
 
@@ -597,20 +597,20 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
 
   translate('gx2_091', 'prepositions', 'A2',
     'Záleží to na tobě.',
-    'It depends on you.|That depends on you.|It is up to you.',
+    'It depends on you.|That depends on you.|It is up to you.|That is up to you.',
     '„Depend on“ = záležet na. Ustálená předložková vazba. (Lze i „It\'s up to you.“)',
     ['prepositions', 'verb_preposition', 'weather']),
 
   cloze('gx2_092', 'prepositions', 'B1',
-    'The hotel is ___ the beach (= blízko), ___ a five-minute walk from the centre (= asi).',
-    'near ... about|near ... around',
-    '„Near“ = poblíž. „About“ = přibližně.',
+    'The hotel is ___ the beach, ___ a five-minute walk from the centre. (= blízko, asi)',
+    'near ... about|near ... around|close to ... about|close to ... around',
+    '„Near“ (nebo „close to“) = poblíž. „About“ (nebo „around“) = přibližně.',
     ['prepositions', 'place', 'travel']),
 
   open_cloze('gx2_093', 'prepositions', 'A1',
     'There is a cat ___ the chair. (= pod)',
-    'under',
-    '„Under“ = pod. Předložka místa.',
+    'under|underneath',
+    '„Under“ (také „underneath“) = pod. Předložka místa.',
     ['prepositions', 'place']),
 
   mcq('gx2_094', 'prepositions', 'B1',
@@ -639,7 +639,7 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
     ['prepositions', 'verb_preposition', 'school']),
 
   open_cloze('gx2_098', 'prepositions', 'A1',
-    'The cinema is ___ the bank and the post office.',
+    'The cinema is ___ the bank and the post office. (= mezi)',
     'between',
     '„Between“ = mezi (dvěma věcmi).',
     ['prepositions', 'place']),
@@ -649,14 +649,14 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
   cloze('gx2_099', 'comparatives', 'A1',
     'Summer is ___ (hot) than spring.',
     'hotter',
-    'Jednoslabičná přídavná jména: zdvojíme koncovou souhlásku + -er. Hot → hotter.',
+    'Krátká přídavná jména: přidáváme -er. Končí-li na jednu samohlásku a jednu souhlásku, souhlásku zdvojíme: hot → hotter (ale cold → colder).',
     ['comparatives', 'short_adjectives']),
 
   mcq('gx2_100', 'comparatives', 'A2',
     'This phone is ___ than my old one.',
     ['expensiver', 'more expensive', 'most expensive'],
     'more expensive',
-    'Víceslabičná přídavná jména tvoří 2. stupeň pomocí „more“: more expensive.',
+    'Dlouhá přídavná jména (3 a více slabik) tvoří 2. stupeň pomocí „more“: more expensive.',
     ['comparatives', 'long_adjectives', 'technology']),
 
   translate('gx2_101', 'comparatives', 'A1',
@@ -666,9 +666,9 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
     ['comparatives', 'short_adjectives']),
 
   cloze('gx2_102', 'comparatives', 'A2',
-    'Prague is ___ ___ ___ (beautiful) city in the Czech Republic.',
+    'Prague is ___ ___ ___ (beautiful) city in the Czech Republic. (= nejkrásnější)',
     'the most beautiful',
-    'Superlativ víceslabičných přídavných jmen: the most + přídavné jméno.',
+    'Superlativ dlouhých přídavných jmen: the most + přídavné jméno.',
     ['comparatives', 'superlative', 'travel']),
 
   cloze('gx2_103', 'comparatives', 'A2',
@@ -686,7 +686,7 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
 
   translate('gx2_105', 'comparatives', 'A2',
     'Tenhle film je nejhorší, co jsem kdy viděl.',
-    'This film is the worst I have ever seen.|This is the worst film I have ever seen.|This movie is the worst I have ever seen.|This is the worst movie I have ever seen.',
+    'This film is the worst I have ever seen.|This is the worst film I have ever seen.|This movie is the worst I have ever seen.|This is the worst movie I have ever seen.|This is the worst film that I have ever seen.',
     'Nepravidelný superlativ: bad → worst. „The worst I have ever seen“ – typická struktura.',
     ['comparatives', 'superlative', 'irregular']),
 
@@ -712,7 +712,7 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
 
   cloze('gx2_109', 'conditionals', 'A2',
     'If it ___ (rain) tomorrow, we will stay at home.',
-    'rains',
+    'rains|is raining',
     'První kondicionál: If + přítomný čas, will + základní tvar. V podmínce nepoužíváme „will“.',
     ['conditionals', 'first_conditional', 'weather']),
 
@@ -731,8 +731,8 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
 
   open_cloze('gx2_112', 'conditionals', 'B1',
     'If I ___ you, I ___ apply for that job.',
-    'were ... would|were ... wouldn\'t',
-    'Druhý kondicionál: If + minulý čas, would + základní tvar. U „be“ se ve spisovné angličtině používá „were“ pro všechny osoby.',
+    'were ... would|were ... wouldn\'t|was ... would|was ... wouldn\'t',
+    'Druhý kondicionál: If + minulý čas, would + základní tvar. U „be“ se ve spisovné angličtině používá „were“ pro všechny osoby (hovorově i „was“).',
     ['conditionals', 'second_conditional', 'work']),
 
   cloze('gx2_113', 'conditionals', 'B1',
@@ -750,7 +750,7 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
 
   translate('gx2_115', 'conditionals', 'B1',
     'Kdybych měl více peněz, cestoval bych po celém světě.',
-    'If I had more money, I would travel around the world.|If I had more money, I would travel all over the world.|If I had more money, I would travel the world.',
+    'If I had more money, I would travel around the world.|If I had more money, I would travel all over the world.|If I had more money, I would travel the world.|I would travel around the world if I had more money.',
     'Druhý kondicionál pro nereálné situace: If + past simple, would + infinitive.',
     ['conditionals', 'second_conditional', 'travel']),
 
@@ -761,7 +761,7 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
     ['conditionals', 'first_conditional']),
 
   open_cloze('gx2_117', 'conditionals', 'B1',
-    'If I ___ ___ the alarm, I wouldn\'t have been late.',
+    'If I ___ ___ (set) the alarm, I wouldn\'t have been late.',
     'had set',
     'Třetí kondicionál: If + past perfect, would have + příčestí minulé. Pro nereálné situace v minulosti.',
     ['conditionals', 'third_conditional']),
@@ -775,8 +775,8 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
 
   translate('gx2_119', 'conditionals', 'A2',
     'Když zmáčkneš tlačítko, světlo se rozsvítí.',
-    'If you press the button, the light turns on.|If you press the button, the light comes on.|If you press the button, the light goes on.|When you press the button, the light turns on.|When you press the button, the light comes on.|When you press the button, the light goes on.',
-    'Nultý kondicionál: If + přítomný, přítomný čas. Obecný fakt.',
+    'If you press the button, the light turns on.|If you press the button, the light comes on.|If you press the button, the light goes on.|When you press the button, the light turns on.|When you press the button, the light comes on.|When you press the button, the light goes on.|If you press the button, the light will turn on.|If you press the button, the light will come on.|When you press the button, the light will turn on.|When you press the button, the light will come on.',
+    'Nultý kondicionál: If + přítomný, přítomný čas. Obecný fakt. Lze i první kondicionál: „the light will turn on“.',
     ['conditionals', 'zero_conditional', 'technology']),
 
   cloze('gx2_120', 'conditionals', 'B1',
@@ -786,7 +786,7 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
     ['conditionals', 'mixed_conditional', 'travel']),
 
   open_cloze('gx2_121', 'conditionals', 'B1',
-    'I ___ help you if I ___ more free time.',
+    'I ___ help you if I ___ more free time. (= Pomohl bych ti, kdybych…)',
     'would ... had|could ... had',
     'Druhý kondicionál: would + základní tvar, if + minulý čas.',
     ['conditionals', 'second_conditional']),
@@ -800,7 +800,7 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
   // ─── PASSIVE (10) ───────────────────────────────────────────────────
 
   cloze('gx2_123', 'passive', 'A2',
-    'Coffee ___ (grow) in Brazil and Colombia.',
+    'Coffee ___ (grow) by farmers in Brazil and Colombia.',
     'is grown',
     'Trpný rod v přítomném čase: is/are + příčestí minulé. Grow → grew → grown.',
     ['passive', 'present_passive']),
@@ -819,9 +819,9 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
     ['passive', 'present_perfect_passive', 'technology']),
 
   cloze('gx2_126', 'passive', 'B1',
-    'The new school ___ ___ ___ (build) next year.',
-    'will be built',
-    'Trpný rod v budoucím čase: will be + příčestí minulé. Build → built.',
+    'The new sports centre ___ ___ ___ (build) next year.',
+    'will be built|is going to be built|is being built',
+    'Trpný rod v budoucím čase: will be + příčestí minulé. Build → built. Lze i „is going to be built“ nebo u pevného plánu „is being built“.',
     ['passive', 'future_passive', 'school']),
 
   cloze('gx2_127', 'passive', 'B1',
@@ -839,7 +839,7 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
 
   translate('gx2_129', 'passive', 'A2',
     'Ta fotka byla sdílena tisíckrát na sociálních sítích.',
-    'That photo was shared a thousand times on social media.|That photo was shared thousands of times on social media.|That photo has been shared a thousand times on social media.',
+    'That photo was shared a thousand times on social media.|That photo was shared thousands of times on social media.|That photo has been shared a thousand times on social media.|The photo was shared a thousand times on social media.|The photo was shared thousands of times on social media.',
     'Trpný rod v minulém čase: was + shared. Share → shared.',
     ['passive', 'past_passive', 'social_media']),
 
@@ -850,14 +850,14 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
     ['passive', 'present_continuous_passive']),
 
   open_cloze('gx2_131', 'passive', 'A2',
-    'These trainers ___ ___ in Vietnam.',
+    'These trainers ___ ___ (make) in Vietnam.',
     'were made|are made',
     'Trpný rod: were (nebo are) + příčestí minulé. Make → made.',
     ['passive', 'past_passive', 'shopping']),
 
   translate('gx2_132', 'passive', 'B1',
     'Nové pravidlo bude oznámeno příští týden.',
-    'The new rule will be announced next week.',
+    'The new rule will be announced next week.|A new rule will be announced next week.',
     'Trpný rod v budoucím čase: will be + příčestí minulé. Announce → announced.',
     ['passive', 'future_passive']),
 
@@ -889,7 +889,7 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
     ['questions', 'how_long', 'present_perfect_continuous']),
 
   cloze('gx2_137', 'questions', 'A2',
-    '___ did you choose this school?',
+    '___ did you choose this school? – Because I like languages.',
     'Why',
     '„Why“ se ptá na důvod. Why + did + podmět + sloveso?',
     ['questions', 'wh_questions', 'school']),
@@ -903,13 +903,13 @@ export const GRAMMAR_EXTRA2: GrammarExercise[] = [
 
   translate('gx2_139', 'questions', 'B1',
     'Mohl bys mi říct, kde je nejbližší zastávka?',
-    'Could you tell me where the nearest stop is?|Could you tell me where the nearest bus stop is?|Can you tell me where the nearest stop is?',
+    'Could you tell me where the nearest stop is?|Could you tell me where the nearest bus stop is?|Can you tell me where the nearest stop is?|Can you tell me where the nearest bus stop is?',
     'Nepřímá otázka: Could you tell me + tázací slovo + podmět + sloveso (přímý slovosled).',
     ['questions', 'indirect_questions', 'travel']),
 
   cloze('gx2_140', 'questions', 'B1',
-    'Do you know what time the train ___ (leave)?',
-    'leaves',
-    'Nepřímá otázka má přímý slovosled: what time the train leaves (ne „does the train leave“).',
+    'Do you know what time the next train ___ (leave)?',
+    'leaves|is leaving|will leave',
+    'Nepřímá otázka má přímý slovosled: what time the train leaves (ne „does the train leave“). Lze i „is leaving“ nebo „will leave“.',
     ['questions', 'indirect_questions', 'travel']),
 ];

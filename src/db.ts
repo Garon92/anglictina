@@ -12,7 +12,7 @@ import { dayKey, addDays } from './lib/dates';
  * Upgrades only ever ADD stores/indexes; user data is never cleared by a migration.
  */
 export const DB_NAME = 'anglictina-db';
-export const DB_VERSION = 2;
+const DB_VERSION = 2;
 export const LEGACY_ERRORS_KEY = 'anglictina_errors';
 
 interface AppDB extends DBSchema {
@@ -171,7 +171,7 @@ export async function resetDBConnection(): Promise<void> {
 export async function getSettings(): Promise<UserSettings> {
   const db = await getDB();
   const s = await db.get('settings', 'main');
-  return { ...DEFAULT_SETTINGS, ...(s ?? {}) };
+  return { ...DEFAULT_SETTINGS, ...s };
 }
 
 export async function saveSettings(settings: UserSettings): Promise<void> {
@@ -182,7 +182,7 @@ export async function saveSettings(settings: UserSettings): Promise<void> {
 export async function getStats(): Promise<UserStats> {
   const db = await getDB();
   const s = await db.get('stats', 'main');
-  return { ...DEFAULT_STATS, ...(s ?? {}) };
+  return { ...DEFAULT_STATS, ...s };
 }
 
 export async function saveStats(stats: UserStats): Promise<void> {
@@ -214,19 +214,17 @@ export function currentStreak(stats: UserStats, today = dayKey()): number {
 
 // ─── SRS ─────────────────────────────────────────────────────────────
 
-export async function getSRSState(cardId: string): Promise<SRSState | undefined> {
-  const db = await getDB();
-  return db.get('srsState', cardId);
-}
-
 export async function saveSRSState(state: SRSState): Promise<void> {
   const db = await getDB();
   await db.put('srsState', state);
 }
 
-export async function deleteSRSState(cardId: string): Promise<void> {
+/** Save and delete several cards at once (sorting words into known and unknown). */
+export async function changeSRSStates(put: SRSState[], remove: string[] = []): Promise<void> {
   const db = await getDB();
-  await db.delete('srsState', cardId);
+  const tx = db.transaction('srsState', 'readwrite');
+  await Promise.all([...put.map((s) => tx.store.put(s)), ...remove.map((id) => tx.store.delete(id))]);
+  await tx.done;
 }
 
 /** Cards that are due now (reviewed at least once), most overdue first. */
@@ -347,6 +345,8 @@ export async function kvEntries<T>(prefix: string): Promise<{ key: string; value
 // ─── Backup ──────────────────────────────────────────────────────────
 
 const LS_BACKUP_KEYS = ['anglictina_favorites', 'anglictina_custom_words'];
+/** Unfinished written work, one plain text per template. */
+export const DRAFT_PREFIX = 'anglictina_writing_draft_';
 
 export async function exportAllData(): Promise<string> {
   const db = await getDB();
@@ -357,6 +357,7 @@ export async function exportAllData(): Promise<string> {
       if (raw) localStorageData[k] = JSON.parse(raw);
     } catch { /* ignore */ }
   }
+  const drafts = Object.fromEntries(Object.entries({ ...localStorage }).filter(([k]) => k.startsWith(DRAFT_PREFIX)));
   const data = {
     app: 'anglictina',
     schema: DB_VERSION,
@@ -370,6 +371,7 @@ export async function exportAllData(): Promise<string> {
     mistakes: await db.getAll('mistakes'),
     kv: await db.getAll('kv'),
     localStorage: localStorageData,
+    drafts,
   };
   return JSON.stringify(data, null, 2);
 }
@@ -396,19 +398,9 @@ export async function importData(json: string): Promise<void> {
       if (k in data.localStorage) localStorage.setItem(k, JSON.stringify(data.localStorage[k]));
     }
   }
-}
-
-export async function getDrillStatsByType(): Promise<Record<string, { sessions: number; correct: number; total: number }>> {
-  const db = await getDB();
-  const all = await db.getAll('drillSession');
-  const result: Record<string, { sessions: number; correct: number; total: number }> = {};
-  for (const s of all) {
-    if (!result[s.type]) result[s.type] = { sessions: 0, correct: 0, total: 0 };
-    result[s.type].sessions += 1;
-    result[s.type].correct += s.correctItems;
-    result[s.type].total += s.totalItems;
+  for (const [k, text] of Object.entries(data.drafts ?? {})) {
+    if (k.startsWith(DRAFT_PREFIX) && typeof text === 'string') localStorage.setItem(k, text);
   }
-  return result;
 }
 
 export async function clearAllData(): Promise<void> {

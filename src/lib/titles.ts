@@ -3,6 +3,7 @@ import { getModuleByPath } from '../modules';
 
 const STATIC: Record<string, string> = {
   '/': 'Dnes',
+  '/lekce': 'Dnešní lekce',
   '/practice': 'Procvičování',
   '/exam': 'Maturita nanečisto',
   '/exam/run': 'Test',

@@ -1,230 +1,138 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Link } from 'react-router';
-import { exportAllData, importData, clearAllData, getSettings } from '../db';
-import { downloadFile } from '../utils';
-import { getAvailableVoices, setVoiceByName, speak, getCurrentVoiceName } from '../tts';
-import { VOCABULARY } from '../data/vocabulary';
-import { usePwaInstall } from '../hooks/usePwaInstall';
+import { useRef } from 'react';
 import { useSettings } from '../App';
-import { useSettings as useKitSettings } from '../lib/useKitSettings';
-import { openSettingsDialog, setSettings as setKitSettings, toast, KIT_VERSION, SETTINGS_LABELS } from '../kit';
-import { safeConfirm } from '../lib/confirm';
-import { resetAppLocalData } from '../lib/reset';
+import { VOCABULARY } from '../data/vocabulary';
+import { useVoices } from '../hooks/useEnglishVoice';
+import { openSettingsDialog, setSettings as setKitSettings } from '../kit';
+import { deleteEverything, restoreBackup, saveBackup } from '../lib/backup';
 import { dayKey } from '../lib/dates';
+import { useInstall } from '../lib/install';
+import { useSettings as useKitSettings } from '../lib/useKitSettings';
+import { setVoiceByName, speak, voiceLabel } from '../tts';
 import type { UserSettings } from '../types';
-import { PageHeader } from '../components/ui';
+import { FormRow, Label, PageHead, Row, Seg, Select } from '../ui/ui';
+import { downloadFile } from '../utils';
+
+/** Options of a numeric setting; a value from an older version stays available. */
+function numbers(list: number[], value: number, unit = ''): { value: string; label: string }[] {
+  const all = list.includes(value) ? list : [...list, value].sort((a, b) => a - b);
+  return all.map((n) => ({ value: String(n), label: `${n}${unit}` }));
+}
+
+const SPEEDS = [
+  { value: '0.75', label: 'Pomalu' },
+  { value: '0.9', label: 'Normálně' },
+  { value: '1.05', label: 'Rychle' },
+];
+const nearestSpeed = (rate: number) => [...SPEEDS].sort((a, b) => Math.abs(+a.value - rate) - Math.abs(+b.value - rate))[0].value;
+
+function exportForAnki() {
+  const lines = VOCABULARY.map((w) => `${w.en}\t${w.cs}${w.example ? `<br><i>${w.example}</i>` : ''}`);
+  downloadFile(lines.join('\n'), `anglictina-anki-${dayKey()}.txt`, 'text/tab-separated-values');
+}
 
 export default function Settings() {
   const { settings, updateSettings } = useSettings();
-  const kit = useKitSettings();
-  const fileRef = useRef<HTMLInputElement>(null);
-  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>(() => getAvailableVoices());
-  const { canInstall, install } = usePwaInstall();
-
-  useEffect(() => {
-    if (voices.length) return;
-    const t = window.setTimeout(() => setVoices(getAvailableVoices()), 800);
-    return () => window.clearTimeout(t);
-  }, [voices.length]);
-
+  const { voice } = useKitSettings();
+  const { voices, ready } = useVoices();
+  const { canInstall, install } = useInstall();
+  const file = useRef<HTMLInputElement>(null);
   const update = (patch: Partial<UserSettings>) => updateSettings({ ...settings, ...patch });
 
-  async function handleExport() {
-    const json = await exportAllData();
-    downloadFile(json, `anglictina-zaloha-${dayKey()}.json`);
-    toast('Záloha stažena', { variant: 'success' });
-  }
-
-  function handleAnkiExport() {
-    const lines = VOCABULARY.map((w) => `${w.en}\t${w.cs}${w.example ? `<br><i>${w.example}</i>` : ''}`);
-    downloadFile(lines.join('\n'), `anglictina-anki-${dayKey()}.txt`, 'text/tab-separated-values');
-  }
-
-  async function handleImport(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    e.target.value = '';
-    if (!file) return;
-    try {
-      const text = await file.text();
-      const data = JSON.parse(text);
-      if (!data || typeof data !== 'object' || !('stats' in data || 'srsStates' in data || 'settings' in data)) {
-        throw new Error('not a backup');
-      }
-      const ok = await safeConfirm({
-        title: 'Obnovit ze zálohy?',
-        message: `Záloha z ${data.exportedAt ? new Date(data.exportedAt).toLocaleString('cs-CZ') : 'neznámého data'} se sloučí s daty v tomto zařízení (stejné záznamy se přepíšou).`,
-        confirmLabel: 'Obnovit',
-      });
-      if (!ok) return;
-      await importData(text);
-      updateSettings(await getSettings());
-      toast('Záloha obnovena', { variant: 'success' });
-    } catch {
-      toast('Soubor se nepodařilo načíst — je to záloha z této aplikace?', { variant: 'danger' });
-    }
-  }
-
-  async function handleReset() {
-    const ok = await safeConfirm({
-      title: 'Smazat všechna data?',
-      message: 'Smaže se veškerý pokrok, slovíčka, chyby, výsledky testů, oblíbené i vlastní slovíčka. Tuto akci nejde vrátit. Doporučujeme nejdřív stáhnout zálohu.',
-      confirmLabel: 'Smazat vše',
-      danger: true,
-    });
-    if (!ok) return;
-    await clearAllData();
-    resetAppLocalData();
-    location.reload();
+  function hear(rate = settings.ttsRate) {
+    void speak('Hello! How are you today?', rate);
   }
 
   return (
-    <div className="page-container">
-      <PageHeader title="Nastavení" subtitle="Cíle učení, výslovnost a záloha dat." back="/" backLabel="Dnes" icon="⚙️" />
+    <div className="page">
+      <PageHead back="/" title="Nastavení" />
+      <Label>Cíl</Label>
+      <div className="sheet form">
+        <FormRow label="Den testu">
+          <input type="date" className="field !w-auto" value={settings.examDate} aria-label="Den didaktického testu" onChange={(e) => e.target.value && update({ examDate: e.target.value })} />
+        </FormRow>
+        <FormRow label="Odpočítávat dny">
+          <input type="checkbox" role="switch" className="g92-toggle" checked={settings.showCountdown} aria-label="Odpočítávat dny do testu" onChange={(e) => update({ showCountdown: e.target.checked })} />
+        </FormRow>
+        <FormRow label="Kolik bodů chceš">
+          <Select label="Cílový počet bodů" value={String(settings.goalScore)} options={numbers([44, 50, 60, 70, 80, 90], settings.goalScore, ' ze 100')} onChange={(v) => update({ goalScore: Number(v) })} />
+        </FormRow>
+      </div>
+      <p className="note mt-1.5 px-1">Přesné dny testů zveřejňuje CERMAT, angličtina bývá začátkem května. K úspěchu stačí 44 bodů.</p>
 
-      <button
-        type="button"
-        className="card mb-4 flex min-h-[44px] w-full items-center gap-3 !p-4 text-left transition-colors hover:border-accent"
-        onClick={() => openSettingsDialog({ appId: 'anglictina' })}
-      >
-        <span className="text-2xl" aria-hidden="true">🎨</span>
-        <span className="min-w-0 flex-1">
-          <span className="block font-black text-fg">Zvuky, vzhled a jméno</span>
-          <span className="block text-sm text-muted">Stejné jako ⚙ v horní liště — i velikost písma.</span>
-        </span>
-        <span className="text-muted" aria-hidden="true">›</span>
-      </button>
+      <Label>Lekce</Label>
+      <div className="sheet form">
+        <FormRow label="Délka">
+          <Select label="Kolik minut denně" value={String(settings.minutesPerDay)} options={numbers([10, 15, 20, 25, 30, 40, 60], settings.minutesPerDay, ' minut denně')} onChange={(v) => update({ minutesPerDay: Number(v) })} />
+        </FormRow>
+        <FormRow label="Nová slova">
+          <Select label="Nová slova denně" value={String(settings.newCardsPerDay)} options={numbers([0, 5, 8, 10, 12, 15, 20, 30], settings.newCardsPerDay, ' denně')} onChange={(v) => update({ newCardsPerDay: Number(v) })} />
+        </FormRow>
+        <FormRow label="Opakování slov">
+          <Select label="Nejvíc opakování denně" value={String(settings.maxReviewsPerDay)} options={numbers([20, 40, 60, 100, 200], settings.maxReviewsPerDay).map((o) => ({ ...o, label: `nejvíc ${o.label} denně` }))} onChange={(v) => update({ maxReviewsPerDay: Number(v) })} />
+        </FormRow>
+      </div>
 
-      <Section title="Cíle">
-        <Row label="Zobrazovat odpočet do maturity">
-          <input type="checkbox" role="switch" className="g92-toggle" checked={settings.showCountdown} onChange={(e) => update({ showCountdown: e.target.checked })} aria-label="Zobrazovat odpočet do maturity" />
-        </Row>
-        <label className="block">
-          <span className="g92-label">Datum písemné maturity (didaktický test)</span>
-          <input type="date" className="input mt-1" value={settings.examDate} onChange={(e) => e.target.value && update({ examDate: e.target.value })} />
-          <span className="mt-1 block text-xs text-muted">Přesné termíny zveřejňuje CERMAT, didaktické testy bývají začátkem května.</span>
-        </label>
-        <Slider label="Cílové skóre v testu" value={settings.goalScore} min={44} max={100} step={1} suffix=" b" onChange={(v) => update({ goalScore: v })} hint="Hranice úspěšnosti je 44 bodů. Cíl kolem 60 dává bezpečnou rezervu." />
-        <Slider label="Denní cíl" value={settings.minutesPerDay} min={5} max={60} step={5} suffix=" min" onChange={(v) => update({ minutesPerDay: v })} />
-        <Slider label="Nová slovíčka denně" value={settings.newCardsPerDay} min={0} max={30} step={1} onChange={(v) => update({ newCardsPerDay: v })} hint="Méně je víc — 5–10 nových slov denně se dobře drží v paměti." />
-        <Slider label="Nejvíc opakování denně" value={settings.maxReviewsPerDay} min={20} max={300} step={10} onChange={(v) => update({ maxReviewsPerDay: v })} />
-      </Section>
-
-      <Section title="Výslovnost">
-        <div>
-          <Row label={SETTINGS_LABELS.voice}>
-            <input type="checkbox" role="switch" className="g92-toggle" checked={kit.voice} onChange={(e) => setKitSettings({ voice: e.target.checked })} aria-label={SETTINGS_LABELS.voice} />
-          </Row>
-          <span className="g92-hint mt-1 block">Po otočení kartičky se slovo samo přečte. Tlačítka 🔊 fungují vždy.</span>
-        </div>
-        {voices.length > 0 ? (
-          <label className="block">
-            <span className="g92-label">Hlas</span>
-            <div className="mt-1 flex gap-2">
-              <select
-                className="g92-select input flex-1"
-                value={settings.ttsVoice || getCurrentVoiceName()}
-                onChange={(e) => {
-                  setVoiceByName(e.target.value);
-                  update({ ttsVoice: e.target.value });
-                }}
-              >
-                {voices.map((v) => (
-                  <option key={v.name} value={v.name}>{v.name} ({v.lang})</option>
-                ))}
-              </select>
-              <button type="button" className="btn-secondary" onClick={() => void speak('Hello! How are you today?', settings.ttsRate)}>Vyzkoušet</button>
-            </div>
-          </label>
-        ) : (
-          <p className="text-sm text-muted">Prohlížeč zatím nenabízí žádný anglický hlas. Na telefonu ho lze doinstalovat v nastavení systému (Převod textu na řeč).</p>
+      <Label>Výslovnost</Label>
+      <div className="sheet form">
+        <FormRow label="Číst nahlas samo">
+          <input type="checkbox" role="switch" className="g92-toggle" checked={voice} aria-label="Po odpovědi přečíst větu nahlas" onChange={(e) => setKitSettings({ voice: e.target.checked })} />
+        </FormRow>
+        {voices.length > 0 && (
+          <FormRow label="Hlas">
+            <Select
+              label="Hlas"
+              value={voices.some((v) => v.name === settings.ttsVoice) ? settings.ttsVoice : ''}
+              options={[{ value: '', label: 'nejlepší, který tu je' }, ...voices.map((v) => ({ value: v.name, label: voiceLabel(v) }))]}
+              onChange={(name) => {
+                setVoiceByName(name);
+                update({ ttsVoice: name });
+                hear();
+              }}
+            />
+          </FormRow>
         )}
-        <Slider label="Rychlost řeči" value={settings.ttsRate} min={0.6} max={1.2} step={0.05} format={(v) => `${Math.round(v * 100)} %`} onChange={(v) => update({ ttsRate: v })} />
-      </Section>
+        <FormRow label="Rychlost">
+          <Seg
+            label="Rychlost řeči"
+            value={nearestSpeed(settings.ttsRate)}
+            options={SPEEDS}
+            onChange={(v) => {
+              update({ ttsRate: Number(v) });
+              hear(Number(v));
+            }}
+          />
+        </FormRow>
+      </div>
+      {ready && voices.length === 0 && <p className="note mt-1.5 px-1">Tenhle prohlížeč nemá anglický hlas. V telefonu se dá stáhnout v nastavení systému u převodu textu na řeč.</p>}
 
-      <Section title="Záloha a data" note="Vše se ukládá jen v tomto zařízení. Záloha se hodí při přechodu na jiný telefon nebo počítač.">
-        <div className="grid gap-2 sm:grid-cols-2">
-          <button type="button" className="btn-secondary" onClick={() => void handleExport()}>⬇️ Stáhnout zálohu</button>
-          <button type="button" className="btn-secondary" onClick={() => fileRef.current?.click()}>⬆️ Obnovit ze zálohy</button>
-          <button type="button" className="btn-secondary sm:col-span-2" onClick={handleAnkiExport}>📑 Exportovat slovíčka pro Anki</button>
-        </div>
-        <input ref={fileRef} type="file" accept=".json,application/json" className="hidden" onChange={(e) => void handleImport(e)} aria-label="Soubor se zálohou" />
-        <button type="button" className="btn-ghost btn-sm !text-danger" onClick={() => void handleReset()}>Smazat všechna data…</button>
-      </Section>
+      <Label>Aplikace a data</Label>
+      <ul className="sheet rows">
+        <li><Row onClick={() => openSettingsDialog({ appId: 'anglictina' })} mark={{ icon: 'settings' }} name="Vzhled a zvuk" desc="tmavý režim, velikost písma, hlasitost, jméno" /></li>
+        {canInstall && <li><Row onClick={() => void install()} mark={{ icon: 'plus' }} name="Přidat na plochu" desc="funguje i bez internetu" /></li>}
+        <li><Row onClick={() => void saveBackup()} mark={{ icon: 'own' }} name="Stáhnout zálohu" desc="celý pokrok v jednom souboru" /></li>
+        <li><Row onClick={() => file.current?.click()} mark={{ icon: 'undo' }} name="Obnovit ze zálohy" desc="načte soubor stažený dřív" /></li>
+        <li><Row onClick={exportForAnki} mark={{ icon: 'cards' }} name="Slovíčka pro Anki" desc="celý slovník jako soubor k importu" /></li>
+        <li><Row onClick={() => void deleteEverything()} mark={{ icon: 'trash' }} name={<span className="bad">Smazat všechna data</span>} desc="začít úplně od začátku" /></li>
+      </ul>
+      <input
+        ref={file}
+        type="file"
+        accept=".json,application/json"
+        className="hidden"
+        aria-label="Soubor se zálohou"
+        onChange={(e) => {
+          const f = e.target.files?.[0];
+          e.target.value = '';
+          if (f) void restoreBackup(f).then((s) => s && updateSettings({ ...s, onboardingDone: true }));
+        }}
+      />
+      <p className="note mt-1.5 px-1">Všechno zůstává jen v tomhle zařízení, nic se nikam neposílá.</p>
 
-      {canInstall && (
-        <section className="card g92-card--accent mb-4 flex items-center gap-4 !p-5">
-          <span className="text-3xl" aria-hidden="true">📲</span>
-          <div className="min-w-0 flex-1">
-            <h2 className="font-black text-fg">Nainstalovat aplikaci</h2>
-            <p className="text-sm text-muted">Spustíš ji z plochy a funguje i bez internetu.</p>
-          </div>
-          <button type="button" className="btn-primary" onClick={() => void install()}>Instalovat</button>
-        </section>
-      )}
-
-      <Section title="Zdroje">
-        <ul className="divide-y divide-border text-sm">
-          <li><Link to="/grammar-ref" className="flex min-h-[44px] items-center justify-between py-2 font-bold">📋 Přehled gramatiky <span aria-hidden="true">›</span></Link></li>
-          <li><Link to="/study-plan" className="flex min-h-[44px] items-center justify-between py-2 font-bold">📅 Studijní plán <span aria-hidden="true">›</span></Link></li>
-          <li><a href="https://maturita.cermat.cz/menu/testy-a-zadani-z-predchozich-obdobi" target="_blank" rel="noopener noreferrer" className="flex min-h-[44px] items-center justify-between py-2 font-bold">🎯 Oficiální testy CERMAT <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://www.newgeneralservicelist.com/" target="_blank" rel="noopener noreferrer" className="flex min-h-[44px] items-center justify-between py-2 font-bold">📚 New General Service List <span aria-hidden="true">↗</span></a></li>
-        </ul>
-      </Section>
-
-      <p className="mt-6 text-center text-xs text-muted">
-        Angličtina 2.0 · g92 kit {KIT_VERSION} · slovní zásoba z NGSL (CC BY-SA 4.0) · cvičné testy jsou původní materiály ve formátu CERMAT
+      <p className="note mt-6 px-1">
+        Cvičné testy jsou vlastní, jen stavbou podobné skutečným. Ty najdeš na{' '}
+        <a href="https://maturita.cermat.cz/menu/testy-a-zadani-z-predchozich-obdobi" target="_blank" rel="noopener noreferrer">stránkách CERMATu</a>. Výběr slov vychází z{' '}
+        <a href="https://www.newgeneralservicelist.com/" target="_blank" rel="noopener noreferrer">New General Service List</a> (CC BY-SA 4.0).
       </p>
     </div>
-  );
-}
-
-function Section({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
-  return (
-    <section className="card mb-4 !p-5">
-      <h2 className="section-title !mb-1">{title}</h2>
-      {note && <p className="mb-3 text-xs text-muted">{note}</p>}
-      <div className="mt-3 space-y-4">{children}</div>
-    </section>
-  );
-}
-
-function Row({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="flex items-center justify-between gap-4">
-      <span className="text-sm font-bold text-fg">{label}</span>
-      {children}
-    </div>
-  );
-}
-
-function Slider({ label, value, min, max, step, onChange, suffix = '', hint, format }: {
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  step: number;
-  onChange: (v: number) => void;
-  suffix?: string;
-  hint?: string;
-  format?: (v: number) => string;
-}) {
-  return (
-    <label className="block">
-      <span className="flex justify-between gap-2">
-        <span className="g92-label">{label}</span>
-        <span className="text-sm font-black tabular-nums text-accent-text">{format ? format(value) : `${value}${suffix}`}</span>
-      </span>
-      <input
-        type="range"
-        className="g92-range mt-2 w-full"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
-        style={{ '--_pct': `${((value - min) / (max - min || 1)) * 100}%` } as React.CSSProperties}
-      />
-      {hint && <span className="mt-1 block text-xs text-muted">{hint}</span>}
-    </label>
   );
 }

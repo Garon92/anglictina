@@ -7,7 +7,7 @@ export interface ArticleExercise {
   level: 'A1' | 'A2' | 'B1';
 }
 
-export interface ArticleGap {
+interface ArticleGap {
   answer: 'a' | 'an' | 'the' | '-';
   position: number;
 }
@@ -43,12 +43,12 @@ export const ARTICLE_EXERCISES: ArticleExercise[] = [
   },
   {
     id: 'art_04',
-    sentence: 'She found ___ key in ___ garden.',
+    sentence: 'There was ___ small key at ___ bottom of her bag.',
     gaps: [
       { answer: 'a', position: 0 },
       { answer: 'the', position: 1 },
     ],
-    explanationCs: 'Klíč je zmíněn poprvé → „a“. Zahrada je známá z kontextu (její zahrada) → „the“.',
+    explanationCs: 'Klíč zmiňujeme poprvé → „a“. Dno tašky je jen jedno, takže je jasné, které to je → „the“.',
     rule: 'first_mention',
     level: 'A2',
   },
@@ -87,25 +87,25 @@ export const ARTICLE_EXERCISES: ArticleExercise[] = [
   },
   {
     id: 'art_08',
-    sentence: 'I spoke to ___ woman at ___ reception desk. ___ woman told me to wait.',
+    sentence: 'There was ___ woman at ___ reception desk of our hotel. ___ woman told me to wait.',
     gaps: [
       { answer: 'a', position: 0 },
       { answer: 'the', position: 1 },
       { answer: 'the', position: 2 },
     ],
-    explanationCs: 'Ženu zmiňujeme poprvé → „a“. Recepční pult je známý z kontextu (ten v dané budově) → „the“. Ve třetí mezeře ženu již známe → „the“.',
+    explanationCs: 'Ženu zmiňujeme poprvé → „a“. Recepce je jasně určená (ta v našem hotelu) → „the“. Ve třetí mezeře ženu již známe → „the“.',
     rule: 'first_mention',
     level: 'B1',
   },
   {
     id: 'art_09',
-    sentence: 'She adopted ___ dog from ___ shelter. ___ dog is very friendly.',
+    sentence: 'She adopted ___ dog from ___ shelter I had never heard of. ___ dog is very friendly.',
     gaps: [
       { answer: 'a', position: 0 },
       { answer: 'a', position: 1 },
       { answer: 'the', position: 2 },
     ],
-    explanationCs: 'Pes i útulek jsou zmíněny poprvé → „a“, „a“. Ve třetí mezeře psa již známe → „the“.',
+    explanationCs: 'Psa i útulek zmiňujeme poprvé → „a“, „a“. Ve třetí mezeře psa již známe → „the“.',
     rule: 'first_mention',
     level: 'B1',
   },
@@ -148,7 +148,7 @@ export const ARTICLE_EXERCISES: ArticleExercise[] = [
   },
   {
     id: 'art_14',
-    sentence: 'She is ___ tallest girl in ___ class.',
+    sentence: 'She is ___ tallest girl in ___ whole class.',
     gaps: [
       { answer: 'the', position: 0 },
       { answer: 'the', position: 1 },
@@ -170,7 +170,7 @@ export const ARTICLE_EXERCISES: ArticleExercise[] = [
   },
   {
     id: 'art_16',
-    sentence: '___ president will give ___ speech tonight.',
+    sentence: '___ president will give ___ short speech tonight.',
     gaps: [
       { answer: 'the', position: 0 },
       { answer: 'a', position: 1 },
@@ -211,7 +211,7 @@ export const ARTICLE_EXERCISES: ArticleExercise[] = [
   },
   {
     id: 'art_20',
-    sentence: '___ government announced ___ new policy on ___ environment.',
+    sentence: '___ government announced ___ completely new policy on ___ environment.',
     gaps: [
       { answer: 'the', position: 0 },
       { answer: 'a', position: 1 },
@@ -225,7 +225,7 @@ export const ARTICLE_EXERCISES: ArticleExercise[] = [
   // ===== zero_general (art_21 – art_30) =====
   {
     id: 'art_21',
-    sentence: 'I like ___ music.',
+    sentence: 'My hobbies are sport and ___ music.',
     gaps: [{ answer: '-', position: 0 }],
     explanationCs: 'Mluvíme o hudbě obecně, ne o konkrétní skladbě → nulový člen.',
     rule: 'zero_general',
@@ -271,12 +271,12 @@ export const ARTICLE_EXERCISES: ArticleExercise[] = [
   },
   {
     id: 'art_26',
-    sentence: '___ children need ___ education.',
+    sentence: 'All over the world, ___ children need ___ love.',
     gaps: [
       { answer: '-', position: 0 },
       { answer: '-', position: 1 },
     ],
-    explanationCs: 'Děti obecně a vzdělání jako obecný pojem → nulový člen u obou.',
+    explanationCs: 'Děti obecně (na celém světě) a láska jako obecný pojem → nulový člen u obou.',
     rule: 'zero_general',
     level: 'A2',
   },
@@ -301,7 +301,7 @@ export const ARTICLE_EXERCISES: ArticleExercise[] = [
   },
   {
     id: 'art_29',
-    sentence: '___ life without ___ friends would be boring.',
+    sentence: '___ life is boring without ___ friends.',
     gaps: [
       { answer: '-', position: 0 },
       { answer: '-', position: 1 },
@@ -447,12 +447,12 @@ export const ARTICLE_EXERCISES: ArticleExercise[] = [
   },
   {
     id: 'art_44',
-    sentence: 'He has ___ luggage in ___ car.',
+    sentence: 'There is ___ luggage in ___ back of our car.',
     gaps: [
       { answer: '-', position: 0 },
       { answer: 'the', position: 1 },
     ],
-    explanationCs: '„Luggage“ je nepočitatelné → nulový člen. Auto je známé z kontextu → „the“.',
+    explanationCs: '„Luggage“ je nepočitatelné → nulový člen. „The back of our car“ je konkrétní místo (zadní část našeho auta) → „the“.',
     rule: 'countable',
     level: 'A2',
   },
@@ -474,23 +474,23 @@ export const ARTICLE_EXERCISES: ArticleExercise[] = [
   },
   {
     id: 'art_47',
-    sentence: 'We need ___ new equipment for ___ lab.',
+    sentence: 'We need ___ new equipment for ___ gym at our school.',
     gaps: [
       { answer: '-', position: 0 },
       { answer: 'the', position: 1 },
     ],
-    explanationCs: '„Equipment“ je nepočitatelné → nulový člen. Laboratoř je známá → „the“.',
+    explanationCs: '„Equipment“ je nepočitatelné → nulový člen. Tělocvična je jasně určená (ta v naší škole) → „the“.',
     rule: 'countable',
     level: 'A2',
   },
   {
     id: 'art_48',
-    sentence: 'He made ___ progress on ___ project.',
+    sentence: 'He made ___ good progress on ___ project you gave him.',
     gaps: [
       { answer: '-', position: 0 },
       { answer: 'the', position: 1 },
     ],
-    explanationCs: '„Progress“ je nepočitatelné → nulový člen. Projekt je z kontextu známý → „the“.',
+    explanationCs: '„Progress“ je nepočitatelné → nulový člen. Projekt je jasně určený (ten, který dostal od tebe) → „the“.',
     rule: 'countable',
     level: 'B1',
   },
@@ -619,7 +619,7 @@ export const ARTICLE_EXERCISES: ArticleExercise[] = [
   },
   {
     id: 'art_62',
-    sentence: 'He is in ___ hospital.',
+    sentence: 'He is in ___ hospital with a broken leg. (britská angličtina)',
     gaps: [{ answer: '-', position: 0 }],
     explanationCs: '„Be in hospital“ = být hospitalizován → bez členu (účel instituce). Platí pro britskou angličtinu; americká říká „in the hospital“.',
     rule: 'institutions',
@@ -662,7 +662,7 @@ export const ARTICLE_EXERCISES: ArticleExercise[] = [
   },
   {
     id: 'art_67',
-    sentence: 'She went to ___ university to study medicine.',
+    sentence: 'After secondary school, she went to ___ university to study medicine.',
     gaps: [{ answer: '-', position: 0 }],
     explanationCs: '„Go to university“ = studovat na univerzitě → bez členu (účel instituce).',
     rule: 'institutions',
@@ -670,23 +670,23 @@ export const ARTICLE_EXERCISES: ArticleExercise[] = [
   },
   {
     id: 'art_68',
-    sentence: 'I visited my friend in ___ hospital on Oak Street.',
+    sentence: 'My mum works in ___ hospital where I was born.',
     gaps: [{ answer: 'the', position: 0 }],
-    explanationCs: 'Navštěvuji kamaráda – nejdu tam jako pacient, mluvím o konkrétní budově → „the“.',
+    explanationCs: 'Máma tam neleží jako pacientka. Mluvíme o jedné konkrétní nemocnici („where I was born“) → „the“.',
     rule: 'institutions',
     level: 'B1',
   },
   {
     id: 'art_69',
-    sentence: '___ school near our house was built in 1990.',
+    sentence: '___ school I go to was built in 1990.',
     gaps: [{ answer: 'the', position: 0 }],
-    explanationCs: 'Mluvíme o konkrétní budově školy (ta u našeho domu) → „the“.',
+    explanationCs: 'Mluvíme o konkrétní škole (ta, do které chodím) → „the“.',
     rule: 'institutions',
     level: 'B1',
   },
   {
     id: 'art_70',
-    sentence: 'He was sent to ___ prison. ___ prison is in ___ north of the country.',
+    sentence: 'He was sent to ___ prison for three years. ___ prison is in ___ north of the country.',
     gaps: [
       { answer: '-', position: 0 },
       { answer: 'the', position: 1 },
@@ -702,7 +702,7 @@ export const ARTICLE_EXERCISES: ArticleExercise[] = [
     id: 'art_71',
     sentence: 'She is ___ best student in the class.',
     gaps: [{ answer: 'the', position: 0 }],
-    explanationCs: 'Před superlativem „best“ je vždy „the“.',
+    explanationCs: 'Před superlativem „best“ je člen „the“.',
     rule: 'superlatives',
     level: 'A1',
   },
@@ -710,7 +710,7 @@ export const ARTICLE_EXERCISES: ArticleExercise[] = [
     id: 'art_72',
     sentence: 'This is ___ first time I have been here.',
     gaps: [{ answer: 'the', position: 0 }],
-    explanationCs: 'Před řadovou číslovkou „first“ je vždy „the“. Pozor: po „the first time“ následuje předpřítomný čas (I have been), ne „I am“.',
+    explanationCs: 'Před řadovou číslovkou „first“ je člen „the“. Pozor: po „This is the first time“ následuje předpřítomný čas (I have been), ne „I am“.',
     rule: 'superlatives',
     level: 'A1',
   },
@@ -718,7 +718,7 @@ export const ARTICLE_EXERCISES: ArticleExercise[] = [
     id: 'art_73',
     sentence: 'It is ___ biggest city in the country.',
     gaps: [{ answer: 'the', position: 0 }],
-    explanationCs: 'Před superlativem „biggest“ je vždy „the“.',
+    explanationCs: 'Před superlativem „biggest“ je člen „the“.',
     rule: 'superlatives',
     level: 'A1',
   },
@@ -726,7 +726,7 @@ export const ARTICLE_EXERCISES: ArticleExercise[] = [
     id: 'art_74',
     sentence: 'He is ___ most intelligent boy I know.',
     gaps: [{ answer: 'the', position: 0 }],
-    explanationCs: 'Před superlativem „most intelligent“ je vždy „the“.',
+    explanationCs: 'Před superlativem „most intelligent“ je člen „the“.',
     rule: 'superlatives',
     level: 'A2',
   },
@@ -734,7 +734,7 @@ export const ARTICLE_EXERCISES: ArticleExercise[] = [
     id: 'art_75',
     sentence: 'This is ___ second time you have been late.',
     gaps: [{ answer: 'the', position: 0 }],
-    explanationCs: 'Před řadovou číslovkou „second“ je vždy „the“.',
+    explanationCs: 'Před řadovou číslovkou „second“ je člen „the“.',
     rule: 'superlatives',
     level: 'A2',
   },
@@ -742,7 +742,7 @@ export const ARTICLE_EXERCISES: ArticleExercise[] = [
     id: 'art_76',
     sentence: 'She is ___ only one who understands me.',
     gaps: [{ answer: 'the', position: 0 }],
-    explanationCs: 'Před „only“ ve smyslu „jediný“ je vždy „the“.',
+    explanationCs: 'Před „only“ ve smyslu „jediný“ je člen „the“.',
     rule: 'superlatives',
     level: 'A2',
   },
@@ -750,7 +750,7 @@ export const ARTICLE_EXERCISES: ArticleExercise[] = [
     id: 'art_77',
     sentence: 'It was ___ worst experience of my life.',
     gaps: [{ answer: 'the', position: 0 }],
-    explanationCs: 'Před superlativem „worst“ je vždy „the“.',
+    explanationCs: 'Před superlativem „worst“ je člen „the“.',
     rule: 'superlatives',
     level: 'B1',
   },
@@ -758,19 +758,19 @@ export const ARTICLE_EXERCISES: ArticleExercise[] = [
     id: 'art_78',
     sentence: 'This is ___ most beautiful place I have ever seen.',
     gaps: [{ answer: 'the', position: 0 }],
-    explanationCs: 'Před superlativem „most beautiful“ je vždy „the“.',
+    explanationCs: 'Před superlativem „most beautiful“ je člen „the“.',
     rule: 'superlatives',
     level: 'B1',
   },
   {
     id: 'art_79',
-    sentence: '___ last time we met, you were ___ happiest person in ___ room.',
+    sentence: 'On ___ last day of school, you were ___ happiest person in ___ room.',
     gaps: [
       { answer: 'the', position: 0 },
       { answer: 'the', position: 1 },
       { answer: 'the', position: 2 },
     ],
-    explanationCs: '„Last“ jako řadové → „the“. Superlativ „happiest“ → „the“. Místnost z kontextu → „the“.',
+    explanationCs: '„Last“ (poslední) označuje jediný den → „the“. Superlativ „happiest“ → „the“. Místnost je známá z kontextu → „the“.',
     rule: 'superlatives',
     level: 'B1',
   },
@@ -793,13 +793,13 @@ export const ARTICLE_RULES: Record<
   { titleCs: string; explanationCs: string; examples: string[] }
 > = {
   first_mention: {
-    titleCs: 'První zmínka vs. známý kontext',
+    titleCs: 'Poprvé, nebo už známé',
     explanationCs:
       'Když něco zmiňujeme poprvé, použijeme neurčitý člen „a“ (nebo „an“ před samohláskou). ' +
       'Když se k témuž vrátíme nebo je z kontextu jasné, o čem mluvíme, použijeme určitý člen „the“. ' +
       'Čeština členy nemá, proto je to pro české mluvčí nejtěžší pravidlo. ' +
-      'Představte si „a/an“ jako „nějaký“ a „the“ jako „ten konkrétní“. ' +
-      'Pokud o osobě nebo věci (počitatelné, v jednotném čísle) mluvíte poprvé a posluchač ji nezná, vždy „a/an“.',
+      'Představ si „a/an“ jako „nějaký“ a „the“ jako „ten konkrétní“. ' +
+      'Pokud o osobě nebo věci (počitatelné, v jednotném čísle) mluvíš poprvé a posluchač ji nezná, dej vždy „a/an“.',
     examples: [
       'I saw a dog in the park. The dog was very big.',
       'She bought a book. The book was interesting.',
@@ -813,22 +813,22 @@ export const ARTICLE_RULES: Record<
       'Patří sem nebeská tělesa (the sun, the moon), instituce známé všem (the government, the president) ' +
       'a situace, kdy je z kontextu jasné, že jde o jedinou věc svého druhu. ' +
       'Také „the“ používáme u superlativů (the best, the tallest), protože superlativ označuje jedinou věc. ' +
-      'Vždy se ptejte: „Je to jedinečné? Může toho být víc?“ Pokud je to unikát, dejte „the“.',
+      'Vždy se ptej: „Je to jedinečné? Může toho být víc?“ Pokud je to unikát, dej „the“.',
     examples: [
       'The sun rises in the east.',
       'The president gave a speech.',
       'The Internet changed our lives.',
-      'She is the best player on the team.',
+      'She is the best player in the team.',
     ],
   },
   zero_general: {
-    titleCs: 'Nulový člen u obecných pojmů',
+    titleCs: 'Když mluvíš obecně',
     explanationCs:
       'Když mluvíme obecně o celé kategorii věcí, nepoužíváme žádný člen. ' +
       'Platí to pro nepočitatelná podstatná jména (music, water, love) ' +
       'a pro počitatelná podstatná jména v množném čísle (dogs, cars, people), pokud jsou míněna obecně. ' +
       'Pozor: jakmile mluvíme o konkrétní věci, člen se vrací. ' +
-      'Srovnejte: „I like music“ (obecně) vs. „I like the music in this film“ (konkrétní).',
+      'Srovnej: „I like music“ (obecně) vs. „I like the music in this film“ (konkrétní).',
     examples: [
       'Music makes me happy.',
       'Dogs are loyal animals.',
@@ -837,7 +837,7 @@ export const ARTICLE_RULES: Record<
     ],
   },
   zero_meals: {
-    titleCs: 'Nulový člen u jídel, denních dob a sportů',
+    titleCs: 'Jídla, sporty, doby dne',
     explanationCs:
       'Názvy jídel (breakfast, lunch, dinner), sporty (football, tennis, chess) ' +
       'a některé denní doby (at night, at noon) se používají bez členu. ' +
@@ -853,13 +853,13 @@ export const ARTICLE_RULES: Record<
     ],
   },
   countable: {
-    titleCs: 'Počitatelná vs. nepočitatelná podstatná jména',
+    titleCs: 'Nepočitatelná slova',
     explanationCs:
-      'Počitatelná podstatná jména v jednotném čísle vyžadují člen: „a book“, „an apple“. ' +
+      'Počitatelná podstatná jména v jednotném čísle vyžadují člen (nebo jiné určení, třeba „my“, „this“): „a book“, „an apple“. ' +
       'Nepočitatelná podstatná jména nemají neurčitý člen: „advice“ (nikoliv „an advice“), ' +
       '„information“, „furniture“, „luggage“, „equipment“, „homework“, „research“. ' +
       'Určitý člen „the“ s nimi použít lze, když jde o konkrétní věc: „the advice you gave me“. ' +
-      'Pokud chcete vyjádřit množství u nepočitatelných, použijte „a piece of“: „a piece of advice“. ' +
+      'Když chceš vyjádřit množství u nepočitatelných, použij „some“ nebo „a piece of“: „some advice“, „a piece of advice“. ' +
       'Mnoho chyb českých studentů pochází z toho, že v češtině se tyto rozdíly neprojevují.',
     examples: [
       'Can I give you a piece of advice?',
@@ -874,7 +874,7 @@ export const ARTICLE_RULES: Record<
       'jezera s „Lake“ (Lake Garda), ostrovy (Cyprus), kontinenty (Europe). ' +
       'S členem „the“: státy s obecným slovem v názvu (the Czech Republic, the United States), ' +
       'pohoří (the Alps), řeky (the Thames), oceány (the Atlantic), pouště (the Sahara). ' +
-      'Hlavní pomůcka: skupiny (pohoří, souostroví) mají „the“, jednotliviny ne.',
+      'Pomůcka pro hory a ostrovy: skupiny (pohoří, souostroví) mají „the“, jednotlivé hory a ostrovy ne.',
     examples: [
       'Prague is the capital of the Czech Republic.',
       'The Alps are in Europe.',
@@ -883,12 +883,12 @@ export const ARTICLE_RULES: Record<
     ],
   },
   institutions: {
-    titleCs: 'Instituce (škola, nemocnice, kostel…)',
+    titleCs: 'Škola a nemocnice',
     explanationCs:
       'Když mluvíme o účelu instituce, nepoužíváme člen: „go to school“ (= chodit do školy jako žák), ' +
       '„go to hospital“ (= být hospitalizován), „go to church“ (= jít na bohoslužbu). ' +
       'Pokud ale mluvíme o konkrétní budově, člen použijeme: „The school on the corner is old.“ ' +
-      'Srovnejte: „He is in prison“ (= je ve vězení jako vězeň) vs. „I visited the prison“ (= budova). ' +
+      'Srovnej: „He is in prison“ (= je ve vězení jako vězeň) vs. „I visited the prison“ (= budova). ' +
       'Toto rozlišení je pro Čechy obtížné, protože v češtině vždy říkáme „jít do školy“.',
     examples: [
       'Children go to school at eight.',
@@ -898,13 +898,13 @@ export const ARTICLE_RULES: Record<
     ],
   },
   superlatives: {
-    titleCs: 'Superlativy a řadové číslovky',
+    titleCs: 'The best, the first',
     explanationCs:
       'Před superlativy (the best, the most beautiful, the worst) a řadovými číslovkami ' +
-      '(the first, the second, the last) vždy používáme „the“. ' +
+      '(the first, the second, the last) používáme „the“, pokud tam není přivlastňovací zájmeno (my best friend, my first car). ' +
       'Je to proto, že superlativ i řadová číslovka označují něco jedinečného – to nejlepší, první, poslední. ' +
       'Totéž platí pro „the only“ (jediný) a „the same“ (stejný). ' +
-      'V češtině se člen v těchto případech nepoužívá, proto na něj Češi často zapomínají.',
+      'Čeština členy nemá, proto na „the“ Češi v těchto případech často zapomínají.',
     examples: [
       'She is the best singer I know.',
       'This is the first day of school.',

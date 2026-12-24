@@ -1,4 +1,4 @@
-export interface PassiveRule {
+interface PassiveRule {
   id: string;
   tense: string;
   tenseCs: string;
@@ -42,7 +42,7 @@ export const PASSIVE_RULES: PassiveRule[] = [
     activeExample: 'Shakespeare wrote Hamlet.',
     passiveExample: 'Hamlet was written by Shakespeare.',
     explanationCs:
-      'V trpném rodě minulého prostého času používáme „was/were“ + příčestí minulé. U nepravidelných sloves si pamatujte třetí tvar (write → written). V češtině: „Hamlet byl napsán Shakespearem.“',
+      'V trpném rodě minulého prostého času používáme „was/were“ + příčestí minulé. U nepravidelných sloves si pamatuj třetí tvar (write → written). V češtině: „Hamlet byl napsán Shakespearem.“',
   },
   {
     id: 'pv_rule_03',
@@ -53,7 +53,7 @@ export const PASSIVE_RULES: PassiveRule[] = [
     activeExample: 'Someone has stolen my bike.',
     passiveExample: 'My bike has been stolen.',
     explanationCs:
-      'Trpný rod předpřítomného času: „have/has been“ + příčestí minulé. Důraz se přesouvá na předmět (oběť děje). V češtině: „Moje kolo bylo ukradeno.“',
+      'Trpný rod předpřítomného času: „have/has been“ + příčestí minulé. Důraz se přesouvá na předmět (příjemce děje). V češtině: „Moje kolo bylo ukradeno.“',
   },
   {
     id: 'pv_rule_04',
@@ -125,8 +125,8 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     level: 'A2',
     activeSentence: 'They clean the classrooms every day.',
     prompt: 'Přepiš do trpného rodu: They clean the classrooms every day.',
-    answer: 'The classrooms are cleaned every day.',
-    explanationCs: 'Podmět „they“ se vynechá (není důležitý). „Clean“ → „are cleaned“ (am/is/are + příčestí minulé).',
+    answer: 'The classrooms are cleaned every day.|The classrooms are cleaned by them every day.|The classrooms are cleaned every day by them.',
+    explanationCs: 'Podmět „they“ se obvykle vynechá (není důležitý). „Clean“ → „are cleaned“ (am/is/are + příčestí minulé).',
   },
   {
     id: 'pv_tr_02',
@@ -135,7 +135,7 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     level: 'A2',
     activeSentence: 'She teaches English at the school.',
     prompt: 'Přepiš do trpného rodu: She teaches English at the school.',
-    answer: 'English is taught at the school.',
+    answer: 'English is taught at the school.|English is taught by her at the school.|English is taught at the school by her.',
     explanationCs: '„Teaches“ → „is taught“ (teach–taught–taught). Podmět „she“ se může vynechat nebo přidat „by her“.',
   },
   {
@@ -155,7 +155,7 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     level: 'B1',
     activeSentence: 'The company produces cars in Germany.',
     prompt: 'Přepiš do trpného rodu: The company produces cars in Germany.',
-    answer: 'Cars are produced in Germany.',
+    answer: 'Cars are produced in Germany.|Cars are produced by the company in Germany.|Cars are produced in Germany by the company.',
     explanationCs: '„Produces“ → „are produced“. Předmět „cars“ je množné číslo → „are“. Činitel se může vynechat.',
   },
 
@@ -167,8 +167,8 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     level: 'A2',
     activeSentence: 'They built this bridge in 1990.',
     prompt: 'Přepiš do trpného rodu: They built this bridge in 1990.',
-    answer: 'This bridge was built in 1990.',
-    explanationCs: '„Built“ → „was built“ (build–built–built). „They“ se vynechá.',
+    answer: 'This bridge was built in 1990.|This bridge was built by them in 1990.|This bridge was built in 1990 by them.',
+    explanationCs: '„Built“ → „was built“ (build–built–built). „They“ se obvykle vynechá.',
   },
   {
     id: 'pv_tr_06',
@@ -177,8 +177,8 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     level: 'A2',
     activeSentence: 'Someone broke the window last night.',
     prompt: 'Přepiš do trpného rodu: Someone broke the window last night.',
-    answer: 'The window was broken last night.',
-    explanationCs: '„Broke“ → „was broken“ (break–broke–broken). Neznámý činitel „someone“ se vynechá.',
+    answer: 'The window was broken last night.|The window was broken by someone last night.|The window was broken last night by someone.',
+    explanationCs: '„Broke“ → „was broken“ (break–broke–broken). Neznámý činitel „someone“ se obvykle vynechá.',
   },
   {
     id: 'pv_tr_07',
@@ -187,7 +187,7 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     level: 'B1',
     activeSentence: 'Alexander Fleming discovered penicillin in 1928.',
     prompt: 'Přepiš do trpného rodu: Alexander Fleming discovered penicillin in 1928.',
-    answer: 'Penicillin was discovered by Alexander Fleming in 1928.',
+    answer: 'Penicillin was discovered by Alexander Fleming in 1928.|Penicillin was discovered in 1928 by Alexander Fleming.',
     explanationCs: '„Discovered“ → „was discovered“. Činitel je důležitý → „by Alexander Fleming“.',
   },
   {
@@ -197,8 +197,8 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     level: 'B1',
     activeSentence: 'The police arrested the thief yesterday.',
     prompt: 'Přepiš do trpného rodu: The police arrested the thief yesterday.',
-    answer: 'The thief was arrested yesterday.',
-    explanationCs: '„Arrested“ → „was arrested“. „The police“ se může vynechat (je zřejmý z kontextu).',
+    answer: 'The thief was arrested yesterday.|The thief was arrested by the police yesterday.|The thief was arrested yesterday by the police.',
+    explanationCs: '„Arrested“ → „was arrested“. „The police“ se může vynechat (činitel je jasný z kontextu).',
   },
 
   // --- Present Perfect (4) ---
@@ -209,7 +209,7 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     level: 'B1',
     activeSentence: 'They have cancelled the flight.',
     prompt: 'Přepiš do trpného rodu: They have cancelled the flight.',
-    answer: 'The flight has been cancelled.',
+    answer: 'The flight has been cancelled.|The flight has been canceled.|The flight has been cancelled by them.',
     explanationCs: '„Have cancelled“ → „has been cancelled“. Předmět „the flight“ je jednotné číslo → „has“.',
   },
   {
@@ -219,8 +219,8 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     level: 'B1',
     activeSentence: 'Someone has eaten my sandwich.',
     prompt: 'Přepiš do trpného rodu: Someone has eaten my sandwich.',
-    answer: 'My sandwich has been eaten.',
-    explanationCs: '„Has eaten“ → „has been eaten“ (eat–ate–eaten). „Someone“ se vynechá.',
+    answer: 'My sandwich has been eaten.|My sandwich has been eaten by someone.',
+    explanationCs: '„Has eaten“ → „has been eaten“ (eat–ate–eaten). „Someone“ se obvykle vynechá.',
   },
   {
     id: 'pv_tr_11',
@@ -229,7 +229,7 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     level: 'B1',
     activeSentence: 'The government has raised taxes.',
     prompt: 'Přepiš do trpného rodu: The government has raised taxes.',
-    answer: 'Taxes have been raised.',
+    answer: 'Taxes have been raised.|Taxes have been raised by the government.',
     explanationCs: '„Has raised“ → „have been raised“. „Taxes“ je množné číslo → „have“.',
   },
 
@@ -241,7 +241,7 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     level: 'A2',
     activeSentence: 'They will open a new shop next week.',
     prompt: 'Přepiš do trpného rodu: They will open a new shop next week.',
-    answer: 'A new shop will be opened next week.',
+    answer: 'A new shop will be opened next week.|A new shop will be opened by them next week.|A new shop will be opened next week by them.',
     explanationCs: '„Will open“ → „will be opened“. Struktura: will + be + příčestí minulé.',
   },
   {
@@ -251,7 +251,7 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     level: 'B1',
     activeSentence: 'The teacher will announce the results tomorrow.',
     prompt: 'Přepiš do trpného rodu: The teacher will announce the results tomorrow.',
-    answer: 'The results will be announced tomorrow.',
+    answer: 'The results will be announced tomorrow.|The results will be announced by the teacher tomorrow.|The results will be announced tomorrow by the teacher.',
     explanationCs: '„Will announce“ → „will be announced“. Činitel se může vynechat.',
   },
 
@@ -263,7 +263,7 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     level: 'B1',
     activeSentence: 'They are renovating the museum right now.',
     prompt: 'Přepiš do trpného rodu: They are renovating the museum right now.',
-    answer: 'The museum is being renovated right now.',
+    answer: 'The museum is being renovated right now.|The museum is being renovated by them right now.|The museum is being renovated right now by them.',
     explanationCs: '„Are renovating“ → „is being renovated“. Přítomný průběhový trpný rod: am/is/are + being + příčestí minulé.',
   },
   {
@@ -273,8 +273,8 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     level: 'B1',
     activeSentence: 'Workers are repairing the road.',
     prompt: 'Přepiš do trpného rodu: Workers are repairing the road.',
-    answer: 'The road is being repaired.',
-    explanationCs: '„Are repairing“ → „is being repaired“. „Workers“ se vynechá.',
+    answer: 'The road is being repaired.|The road is being repaired by workers.',
+    explanationCs: '„Are repairing“ → „is being repaired“. „Workers“ se může vynechat.',
   },
 
   // --- Past Continuous (2) ---
@@ -285,7 +285,7 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     level: 'B1',
     activeSentence: 'They were interviewing the candidates all morning.',
     prompt: 'Přepiš do trpného rodu: They were interviewing the candidates all morning.',
-    answer: 'The candidates were being interviewed all morning.',
+    answer: 'The candidates were being interviewed all morning.|The candidates were being interviewed by them all morning.|The candidates were being interviewed all morning by them.',
     explanationCs: '„Were interviewing“ → „were being interviewed“. Minulý průběhový trpný rod: was/were + being + příčestí minulé.',
   },
   {
@@ -295,8 +295,8 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     level: 'B1',
     activeSentence: 'Someone was following us.',
     prompt: 'Přepiš do trpného rodu: Someone was following us.',
-    answer: 'We were being followed.',
-    explanationCs: '„Was following“ → „were being followed“. „Us“ se mění na „we“ (podmět). „Someone“ se vynechá.',
+    answer: 'We were being followed.|We were being followed by someone.',
+    explanationCs: '„Was following“ → „were being followed“. „Us“ se mění na „we“ (podmět). „Someone“ se obvykle vynechá.',
   },
 
   // --- Modals (3) ---
@@ -308,7 +308,7 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     activeSentence: 'You must wear a helmet.',
     prompt: 'Přepiš do trpného rodu: You must wear a helmet.',
     answer: 'A helmet must be worn.',
-    explanationCs: '„Must wear“ → „must be worn“ (wear–wore–worn). Modal + be + příčestí minulé.',
+    explanationCs: '„Must wear“ → „must be worn“ (wear–wore–worn). Modal + be + příčestí minulé. „You“ (= kdokoli) se vynechá.',
   },
   {
     id: 'pv_tr_19',
@@ -317,7 +317,7 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     level: 'B1',
     activeSentence: 'They should inform all the students.',
     prompt: 'Přepiš do trpného rodu: They should inform all the students.',
-    answer: 'All the students should be informed.',
+    answer: 'All the students should be informed.|All the students should be informed by them.',
     explanationCs: '„Should inform“ → „should be informed“. Modal + be + příčestí minulé.',
   },
   {
@@ -339,8 +339,8 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     level: 'B1',
     activeSentence: 'People grow coffee in Brazil.',
     prompt: 'Přepiš do trpného rodu: People grow coffee in Brazil.',
-    answer: 'Coffee is grown in Brazil.',
-    explanationCs: 'Present simple: „grow“ → „is grown“ (grow–grew–grown). „People“ se vynechá (obecný činitel).',
+    answer: 'Coffee is grown in Brazil.|Coffee is grown by people in Brazil.|Coffee is grown in Brazil by people.',
+    explanationCs: 'Present simple: „grow“ → „is grown“ (grow–grew–grown). „People“ se obvykle vynechá (obecný činitel).',
   },
   {
     id: 'pv_tr_22',
@@ -349,8 +349,8 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     level: 'B1',
     activeSentence: 'They had already sold all the tickets when we arrived.',
     prompt: 'Přepiš do trpného rodu: They had already sold all the tickets when we arrived.',
-    answer: 'All the tickets had already been sold when we arrived.',
-    explanationCs: 'Past perfect trpný rod: „had sold“ → „had been sold“. Méně běžný, ale důležité ho znát.',
+    answer: 'All the tickets had already been sold when we arrived.|All the tickets had been sold already when we arrived.|When we arrived, all the tickets had already been sold.|All the tickets had already been sold by them when we arrived.',
+    explanationCs: 'Past perfect trpný rod: „had sold“ → „had been sold“. Je méně běžný, ale je dobré ho znát.',
   },
   {
     id: 'pv_tr_23',
@@ -369,7 +369,7 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     level: 'B1',
     activeSentence: 'Nobody has watered the plants.',
     prompt: 'Přepiš do trpného rodu: Nobody has watered the plants.',
-    answer: 'The plants haven\'t been watered.',
+    answer: 'The plants haven\'t been watered.|The plants haven\'t been watered by anybody.|The plants haven\'t been watered by anyone.',
     explanationCs: '„Nobody has watered“ → záporný trpný rod „haven\'t been watered“. „Nobody“ mění větu na zápornou.',
   },
   {
@@ -415,7 +415,7 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     level: 'A2',
     prompt: 'The museum ___ by a security guard at 9 a.m. every day.',
     answer: 'is opened',
-    options: ['opens', 'is opened', 'is opening', 'was opened'],
+    options: ['opens', 'is opened', 'is opening', 'has opened'],
     explanationCs: 'Muzeum někdo otevírá („by a security guard“) → trpný rod „is opened“. Pozor: bez činitele by bylo přirozenější činné „The museum opens at 9 a.m.“ (otevírá se).',
   },
   {
@@ -487,7 +487,7 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     type: 'mcq',
     tense: 'present_perfect',
     level: 'B1',
-    prompt: 'So far this year, three new hospitals ___ .',
+    prompt: 'So far this year, three new hospitals ___.',
     answer: 'have been built',
     options: ['were built', 'have been built', 'are built', 'had been built'],
     explanationCs: '„So far this year“ (zatím letos) signalizuje present perfect → „have been built“. Množné číslo → „have“.',
@@ -497,7 +497,7 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     type: 'mcq',
     tense: 'present_perfect',
     level: 'B1',
-    prompt: 'My car ___ . I need to call the police.',
+    prompt: 'My car ___. I need to call the police.',
     answer: 'has been stolen',
     options: ['has stolen', 'has been stolen', 'is stealing', 'stole'],
     explanationCs: 'Výsledek v přítomnosti → present perfect passive „has been stolen“. Auto nekradlo, bylo ukradeno → trpný rod.',
@@ -521,7 +521,7 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     level: 'B1',
     prompt: 'Tomorrow, all passengers ___ twice before boarding.',
     answer: 'will be checked',
-    options: ['will check', 'will be checked', 'are checked', 'were checked'],
+    options: ['will be check', 'will be checked', 'will checked', 'were checked'],
     explanationCs: '„Cestující budou zkontrolováni“ → „will be checked“. Future simple passive.',
   },
   {
@@ -561,7 +561,7 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     type: 'mcq',
     tense: 'present_continuous',
     level: 'B1',
-    prompt: 'Dinner ___ . It will be ready soon.',
+    prompt: 'Dinner ___. It will be ready soon.',
     answer: 'is being prepared',
     options: ['is prepared', 'is being prepared', 'was prepared', 'prepares'],
     explanationCs: '„It will be ready soon“ naznačuje, že příprava právě probíhá → „is being prepared“.',
@@ -583,10 +583,10 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     type: 'mcq',
     tense: 'past_continuous',
     level: 'B1',
-    prompt: 'The road ___ when the accident happened.',
+    prompt: 'The road ___ when our bus got there, so we had to go another way.',
     answer: 'was being repaired',
     options: ['repaired', 'was repaired', 'was being repaired', 'has been repaired'],
-    explanationCs: 'Dva současné děje v minulosti → průběhový trpný rod „was being repaired“.',
+    explanationCs: 'Oprava ve chvíli příjezdu ještě probíhala (so we had to go another way) → průběhový trpný rod „was being repaired“.',
   },
 
   // --- Modals (3) ---
@@ -605,10 +605,10 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     type: 'mcq',
     tense: 'modals',
     level: 'B1',
-    prompt: 'The window ___ . It\'s really hot in here.',
-    answer: 'should be opened',
-    options: ['should open', 'should be opened', 'should be opening', 'should have opened'],
-    explanationCs: '„Okno by mělo být otevřeno“ → „should be opened“. Modal + be + past participle.',
+    prompt: 'The window ___. It\'s really dirty.',
+    answer: 'should be cleaned',
+    options: ['should clean', 'should be cleaned', 'should be cleaning', 'should have cleaned'],
+    explanationCs: '„Okno by se mělo umýt“ → „should be cleaned“. Modal + be + past participle.',
   },
   {
     id: 'pv_mcq_22',
@@ -627,7 +627,7 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     type: 'mcq',
     tense: 'mixed',
     level: 'B1',
-    prompt: 'The Mona Lisa ___ by Leonardo da Vinci.',
+    prompt: 'The Mona Lisa ___ by Leonardo da Vinci in the 16th century.',
     answer: 'was painted',
     options: ['painted', 'was painted', 'is painted', 'has been painted'],
     explanationCs: 'Historický fakt → past simple passive „was painted“.',
@@ -663,7 +663,7 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     type: 'fill',
     tense: 'present_simple',
     level: 'A2',
-    prompt: 'Rice _____ in many Asian countries. (grow)',
+    prompt: 'A lot of rice _____ in Asia every year. (grow)',
     answer: 'is grown',
     explanationCs: 'Present simple passive: „is grown“ (grow–grew–grown). Rýže se pěstuje → trpný rod.',
   },
@@ -681,7 +681,7 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     type: 'fill',
     tense: 'present_simple',
     level: 'A2',
-    prompt: 'The park gates _____ by the guard at 8 p.m. (close)',
+    prompt: 'The park gates _____ by the guard at 8 p.m. every day. (close)',
     answer: 'are closed',
     explanationCs: '„Gates“ je množné číslo → „are closed“. Present simple passive (brány zavírá hlídač).',
   },
@@ -692,16 +692,16 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     type: 'fill',
     tense: 'past_simple',
     level: 'A2',
-    prompt: 'The movie _____ in 2019. (release)',
+    prompt: 'The film _____ in 2019. (release)',
     answer: 'was released',
-    explanationCs: '„Movie“ je jednotné číslo + minulost → „was released“. Past simple passive.',
+    explanationCs: '„Film“ je jednotné číslo + minulost → „was released“. Past simple passive.',
   },
   {
     id: 'pv_fill_05',
     type: 'fill',
     tense: 'past_simple',
     level: 'A2',
-    prompt: 'These photos _____ in Prague. (take)',
+    prompt: 'These photos _____ in Prague last year. (take)',
     answer: 'were taken',
     explanationCs: '„Photos“ je množné číslo + minulost → „were taken“ (take–took–taken).',
   },
@@ -730,18 +730,18 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     type: 'fill',
     tense: 'present_perfect',
     level: 'B1',
-    prompt: 'All the cookies _____. There are none left. (eat)',
+    prompt: 'Only two biscuits _____ so far. There are ten left. (eat)',
     answer: 'have been eaten',
-    explanationCs: '„Cookies“ je množné číslo → „have been eaten“ (eat–ate–eaten). Výsledek je vidět teď.',
+    explanationCs: '„Biscuits“ je množné číslo → „have been eaten“ (eat–ate–eaten). „So far“ (zatím) signalizuje předpřítomný čas.',
   },
   {
     id: 'pv_fill_09',
     type: 'fill',
     tense: 'present_perfect',
     level: 'B1',
-    prompt: 'The roof _____ recently. It looks great. (repair)',
-    answer: 'has been repaired',
-    explanationCs: '„Recently“ + výsledek v přítomnosti → present perfect passive „has been repaired“.',
+    prompt: 'The roof _____. It looks great now. (just / repair)',
+    answer: 'has just been repaired',
+    explanationCs: '„Just“ (právě) + výsledek v přítomnosti → present perfect passive „has just been repaired“. „Just“ stojí mezi „has“ a „been“.',
   },
 
   // --- Future Simple (2) ---
@@ -751,7 +751,7 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     tense: 'future_simple',
     level: 'A2',
     prompt: 'The homework _____ tomorrow. (check)',
-    answer: 'will be checked|is going to be checked',
+    answer: 'will be checked|is going to be checked|is being checked',
     explanationCs: 'Future simple passive: „will be checked“ (lze i „is going to be checked“). „Tomorrow“ = budoucnost.',
   },
   {
@@ -760,8 +760,8 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     tense: 'future_simple',
     level: 'B1',
     prompt: 'The exam results _____ next week. (publish)',
-    answer: 'will be published|are going to be published',
-    explanationCs: '„Will be published“ — budoucí trpný rod. Výsledky budou zveřejněny příští týden.',
+    answer: 'will be published|are going to be published|are being published',
+    explanationCs: '„Will be published“ – budoucí trpný rod. Výsledky budou zveřejněny příští týden.',
   },
 
   // --- Present Continuous (2) ---
@@ -779,7 +779,7 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     type: 'fill',
     tense: 'present_continuous',
     level: 'B1',
-    prompt: 'New software _____ right now by the team. (develop)',
+    prompt: 'New software _____ by the team right now. (develop)',
     answer: 'is being developed',
     explanationCs: '„Right now“ → přítomný průběhový trpný rod → „is being developed“.',
   },
@@ -790,18 +790,18 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     type: 'fill',
     tense: 'past_continuous',
     level: 'B1',
-    prompt: 'The building _____ when the earthquake struck. (demolish)',
-    answer: 'was being demolished',
-    explanationCs: 'Probíhající děj v minulosti přerušený jinou událostí → „was being demolished“.',
+    prompt: 'The match _____ on TV when the power went out. (show)',
+    answer: 'was being shown',
+    explanationCs: 'Probíhající děj v minulosti přerušený jinou událostí → „was being shown“ (show–showed–shown).',
   },
   {
     id: 'pv_fill_15',
     type: 'fill',
     tense: 'past_continuous',
     level: 'B1',
-    prompt: 'The patients _____ when the doctor arrived. (examine)',
+    prompt: 'Two patients _____ when I came in, so I had to wait. (examine)',
     answer: 'were being examined',
-    explanationCs: '„Patients“ je množné číslo + probíhající děj v minulosti → „were being examined“.',
+    explanationCs: '„Two patients“ je množné číslo + děj, který v tu chvíli ještě probíhal (so I had to wait) → „were being examined“.',
   },
 
   // --- Modals (3) ---
@@ -829,7 +829,7 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     tense: 'modals',
     level: 'B1',
     prompt: 'Dogs _____ in this area. (can / not / walk)',
-    answer: 'cannot be walked|can not be walked',
+    answer: 'cannot be walked',
     explanationCs: '„Psi se tu nesmí venčit“ → „cannot be walked“ (walk a dog = venčit psa). Záporný modální trpný rod.',
   },
 
@@ -848,7 +848,7 @@ export const PASSIVE_EXERCISES: PassiveExercise[] = [
     type: 'fill',
     tense: 'mixed',
     level: 'A2',
-    prompt: 'Spanish _____ in most countries of South America. (speak)',
+    prompt: 'Portuguese _____ in Brazil. (speak)',
     answer: 'is spoken',
     explanationCs: 'Obecný fakt → present simple passive → „is spoken“ (speak–spoke–spoken).',
   },

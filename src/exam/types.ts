@@ -14,21 +14,16 @@
  * (part 10 also uses {{0}} for the worked example).
  */
 
-export type Idx4 = 0 | 1 | 2 | 3;
-export type Idx3 = 0 | 1 | 2;
+type Idx4 = 0 | 1 | 2 | 3;
+type Idx3 = 0 | 1 | 2;
 
-/** A "picture" option for part 1: rendered as a big emoji composition + short caption. */
-export interface PictureOption {
-  emoji: string;
-  caption: string;
-}
-
-export interface ExamPart1Item {
+interface ExamPart1Item {
   /** Question printed in the booklet and read before the recording. */
   question: string;
   /** Short dialogue (usually 2 speakers, 50–90 words). */
   script: string;
-  options: [PictureOption, PictureOption, PictureOption, PictureOption];
+  /** Captions of the drawings in `pictures.tsx`; shown only after checking. */
+  options: [string, string, string, string];
   answer: Idx4;
   explanationCs: string;
 }
@@ -39,7 +34,7 @@ export interface TrueFalseItem {
   explanationCs: string;
 }
 
-export interface OpenAnswerItem {
+interface OpenAnswerItem {
   question: string;
   /** Optional words printed before/after the answer line, e.g. "in ___" or "£ ___". */
   prefix?: string;
@@ -49,26 +44,26 @@ export interface OpenAnswerItem {
   explanationCs: string;
 }
 
-export interface Mcq4Item {
+interface Mcq4Item {
   question: string;
   options: [string, string, string, string];
   answer: Idx4;
   explanationCs: string;
 }
 
-export interface ExamPart4Item extends Mcq4Item {
+interface ExamPart4Item extends Mcq4Item {
   /** Short recording (40–90 words). */
   script: string;
 }
 
-export interface ExamPart5Item extends Mcq4Item {
+interface ExamPart5Item extends Mcq4Item {
   /** Short authentic-style text: notice, message, advert, post… (40–90 words). */
   text: string;
   /** Optional kind label shown above the text, e.g. "Notice", "Text message". */
   kind?: string;
 }
 
-export interface MatchingPerson {
+interface MatchingPerson {
   name: string;
   /** 35–60 words describing requirements. */
   text: string;
@@ -77,19 +72,19 @@ export interface MatchingPerson {
   explanationCs: string;
 }
 
-export interface MatchingOffer {
+interface MatchingOffer {
   title: string;
   /** 50–90 words. */
   text: string;
 }
 
-export interface ClozeMcqGap {
+interface ClozeMcqGap {
   options: [string, string, string];
   answer: Idx3;
   explanationCs: string;
 }
 
-export interface OpenClozeGap {
+interface OpenClozeGap {
   /** Accepted words (usually exactly one form, occasionally alternatives). */
   accept: string[];
   explanationCs: string;

@@ -119,6 +119,11 @@ describe('reading & listening', () => {
         } else {
           expect(q.answerIndex, q.id).toBeGreaterThanOrEqual(0);
           expect(q.answerIndex!, q.id).toBeLessThan(q.options!.length);
+          expect(new Set(q.options).size, q.id).toBe(q.options!.length);
+        }
+        if (ex.type === 'comprehension') {
+          const said = ex.script.replace(/^[MWN]:\s*/gm, '').replace(/\n/g, ' ');
+          expect(q.quote && said.includes(q.quote), `${q.id}: the quote is not in the recording`).toBe(true);
         }
       }
       if (ex.type === 'dictation') {

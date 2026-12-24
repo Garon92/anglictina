@@ -9,19 +9,19 @@ export interface WordFormationExercise {
   hintCs: string;
 }
 
-export interface WordFamily {
+interface WordFamily {
   base: string;
   forms: { word: string; pos: string; posCs: string }[];
 }
 
 export const WF_CATEGORIES: Record<string, string> = {
-  noun_to_adj: 'Podstatné → přídavné jm.',
-  adj_to_noun: 'Přídavné → podstatné jm.',
-  verb_to_noun: 'Sloveso → podstatné jm.',
-  adj_to_adv: 'Přídavné jm. → příslovce',
-  negative_prefix: 'Záporné předpony (un-, in-, dis-)',
-  verb_to_adj: 'Sloveso → přídavné jm.',
-  noun_to_verb: 'Podstatné jm. → sloveso',
+  noun_to_adj: 'Podstatné → přídavné',
+  adj_to_noun: 'Přídavné → podstatné',
+  verb_to_noun: 'Sloveso → podstatné',
+  adj_to_adv: 'Přídavné → příslovce',
+  negative_prefix: 'Předpony un-, in-, dis-',
+  verb_to_adj: 'Sloveso → přídavné',
+  noun_to_verb: 'Podstatné → sloveso',
   mixed: 'Mix',
 };
 
@@ -29,7 +29,7 @@ export const WORD_FORMATION_EXERCISES: WordFormationExercise[] = [
   // ── noun_to_adj (10) ──────────────────────────────────────────────────
   {
     id: 'wf-n2a-01',
-    sentence: 'It was a _____ day — the sun was shining. (BEAUTY)',
+    sentence: 'It was a _____ day – the sun was shining. (BEAUTY)',
     baseWord: 'beauty',
     answer: 'beautiful',
     wordFamily: ['beauty', 'beautiful', 'beautifully', 'beautify'],
@@ -55,7 +55,7 @@ export const WORD_FORMATION_EXERCISES: WordFormationExercise[] = [
     wordFamily: ['wonder', 'wonderful', 'wonderfully'],
     category: 'noun_to_adj',
     level: 'A2',
-    hintCs: 'Přídavné jméno od „wonder“ — úžasný.',
+    hintCs: 'Přídavné jméno od „wonder“ – úžasný.',
   },
   {
     id: 'wf-n2a-04',
@@ -79,9 +79,9 @@ export const WORD_FORMATION_EXERCISES: WordFormationExercise[] = [
   },
   {
     id: 'wf-n2a-06',
-    sentence: 'She is a very _____ person — everyone likes her. (CHEER)',
+    sentence: 'She is a very _____ person – everyone likes her. (CHEER)',
     baseWord: 'cheer',
-    answer: 'cheerful',
+    answer: 'cheerful|cheery',
     wordFamily: ['cheer', 'cheerful', 'cheerfully', 'cheerfulness'],
     category: 'noun_to_adj',
     level: 'B1',
@@ -119,13 +119,13 @@ export const WORD_FORMATION_EXERCISES: WordFormationExercise[] = [
   },
   {
     id: 'wf-n2a-10',
-    sentence: 'He comes from a very _____ family — everyone plays an instrument. (MUSIC)',
+    sentence: 'He comes from a very _____ family – everyone plays an instrument. (MUSIC)',
     baseWord: 'music',
     answer: 'musical',
     wordFamily: ['music', 'musical', 'musically', 'musician'],
     category: 'noun_to_adj',
     level: 'A2',
-    hintCs: 'Přídavné jméno = hudební.',
+    hintCs: 'Přídavné jméno = hudební, muzikální.',
   },
 
   // ── adj_to_noun (10) ──────────────────────────────────────────────────
@@ -211,7 +211,7 @@ export const WORD_FORMATION_EXERCISES: WordFormationExercise[] = [
   },
   {
     id: 'wf-a2n-09',
-    sentence: 'Her _____ was obvious — she kept smiling. (HAPPY)',
+    sentence: 'Her _____ was obvious – she kept smiling. (HAPPY)',
     baseWord: 'happy',
     answer: 'happiness',
     wordFamily: ['happy', 'happiness', 'happily', 'unhappy'],
@@ -263,7 +263,7 @@ export const WORD_FORMATION_EXERCISES: WordFormationExercise[] = [
   },
   {
     id: 'wf-v2n-04',
-    sentence: 'The _____ of the problem requires careful thinking. (SOLVE)',
+    sentence: 'We still haven\'t found a _____ to this problem. (SOLVE)',
     baseWord: 'solve',
     answer: 'solution',
     wordFamily: ['solve', 'solution', 'solvable', 'unsolvable'],
@@ -283,13 +283,13 @@ export const WORD_FORMATION_EXERCISES: WordFormationExercise[] = [
   },
   {
     id: 'wf-v2n-06',
-    sentence: 'The children watched the _____ with excitement. (PERFORM)',
+    sentence: 'The evening _____ starts at seven. (PERFORM)',
     baseWord: 'perform',
     answer: 'performance',
     wordFamily: ['perform', 'performance', 'performer'],
     category: 'verb_to_noun',
     level: 'B1',
-    hintCs: 'Podstatné jméno = představení / výkon.',
+    hintCs: 'Podstatné jméno = představení.',
   },
   {
     id: 'wf-v2n-07',
@@ -325,11 +325,11 @@ export const WORD_FORMATION_EXERCISES: WordFormationExercise[] = [
     id: 'wf-v2n-10',
     sentence: 'The _____ for the party took us all day. (PREPARE)',
     baseWord: 'prepare',
-    answer: 'preparation',
+    answer: 'preparation|preparations',
     wordFamily: ['prepare', 'preparation', 'prepared', 'unprepared'],
     category: 'verb_to_noun',
     level: 'B1',
-    hintCs: 'Podstatné jméno = příprava.',
+    hintCs: 'Podstatné jméno = příprava, přípravy.',
   },
 
   // ── adj_to_adv (10) ────────────────────────────────────────────────────
@@ -405,7 +405,7 @@ export const WORD_FORMATION_EXERCISES: WordFormationExercise[] = [
   },
   {
     id: 'wf-a2adv-08',
-    sentence: 'The soldiers fought _____. (BRAVE)',
+    sentence: 'The firefighters acted _____ and saved everyone. (BRAVE)',
     baseWord: 'brave',
     answer: 'bravely',
     wordFamily: ['brave', 'bravely', 'bravery'],
@@ -437,7 +437,7 @@ export const WORD_FORMATION_EXERCISES: WordFormationExercise[] = [
   // ── negative_prefix (10) ──────────────────────────────────────────────
   {
     id: 'wf-neg-01',
-    sentence: 'It is _____ to park here — you might get a fine. (LEGAL)',
+    sentence: 'It is _____ to park here – you might get a fine. (LEGAL)',
     baseWord: 'legal',
     answer: 'illegal',
     wordFamily: ['legal', 'illegal', 'legally', 'illegally'],
@@ -457,7 +457,7 @@ export const WORD_FORMATION_EXERCISES: WordFormationExercise[] = [
   },
   {
     id: 'wf-neg-03',
-    sentence: 'The weather was _____ — it rained all week. (PLEASANT)',
+    sentence: 'The weather was _____ – it rained all week. (PLEASANT)',
     baseWord: 'pleasant',
     answer: 'unpleasant',
     wordFamily: ['pleasant', 'unpleasant', 'pleasantly', 'unpleasantly'],
@@ -467,7 +467,7 @@ export const WORD_FORMATION_EXERCISES: WordFormationExercise[] = [
   },
   {
     id: 'wf-neg-04',
-    sentence: 'He lied to us again — he is very _____. (HONEST)',
+    sentence: 'He lied to us again – he is very _____. (HONEST)',
     baseWord: 'honest',
     answer: 'dishonest',
     wordFamily: ['honest', 'dishonest', 'honestly', 'honesty', 'dishonesty'],
@@ -517,7 +517,7 @@ export const WORD_FORMATION_EXERCISES: WordFormationExercise[] = [
   },
   {
     id: 'wf-neg-09',
-    sentence: 'I\'m afraid I _____ with you — I think you\'re wrong. (AGREE)',
+    sentence: 'I\'m afraid I _____ with you – I think you\'re wrong. (AGREE)',
     baseWord: 'agree',
     answer: 'disagree',
     wordFamily: ['agree', 'disagree', 'agreement', 'disagreement'],
@@ -579,7 +579,7 @@ export const WORD_FORMATION_EXERCISES: WordFormationExercise[] = [
   },
   {
     id: 'wf-v2a-05',
-    sentence: 'The instructions were _____ — nobody understood them. (CONFUSE)',
+    sentence: 'The instructions were _____ – nobody understood them. (CONFUSE)',
     baseWord: 'confuse',
     answer: 'confusing',
     wordFamily: ['confuse', 'confusing', 'confused', 'confusion'],
@@ -769,11 +769,11 @@ export const WORD_FORMATION_EXERCISES: WordFormationExercise[] = [
     wordFamily: ['manage', 'manager', 'management', 'manageable'],
     category: 'mixed',
     level: 'A2',
-    hintCs: 'Podstatné jméno = manažer / vedoucí.',
+    hintCs: 'Podstatné jméno = manažerka, ředitelka.',
   },
   {
     id: 'wf-mix-04',
-    sentence: 'I will _____ come to your party — I promise! (DEFINE)',
+    sentence: 'I will _____ come to your party – I promise! (DEFINE)',
     baseWord: 'define',
     answer: 'definitely',
     wordFamily: ['define', 'definite', 'definitely', 'definition', 'indefinite'],
@@ -823,7 +823,7 @@ export const WORD_FORMATION_EXERCISES: WordFormationExercise[] = [
   },
   {
     id: 'wf-mix-09',
-    sentence: 'Children need a lot of _____. (ENCOURAGE)',
+    sentence: 'Children need a lot of _____ from their parents. (ENCOURAGE)',
     baseWord: 'encourage',
     answer: 'encouragement',
     wordFamily: ['courage', 'encourage', 'encouragement', 'encouraging', 'discourage'],

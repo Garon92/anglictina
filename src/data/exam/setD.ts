@@ -6,7 +6,7 @@ import type { ExamSet } from '../../exam/types';
  */
 export const SET_D: ExamSet = {
   id: 'set-d',
-  title: 'Cvičný test D',
+  title: 'Test D',
   descriptionCs:
     'Brigáda v kině, nové lezecké centrum, letní tábor na farmě, měsíc bez sociálních sítí, výběr restaurace na oslavu a historie londýnského metra.',
 
@@ -22,12 +22,7 @@ export const SET_D: ExamSet = {
           "W: It does, but the trams aren't running this week because they're repairing the lines. You need the thirty-seven. Not the twenty-seven, that one goes to the airport.",
           'M: The thirty-seven. Thanks a lot!',
         ].join('\n'),
-        options: [
-          { emoji: '🚌1️⃣2️⃣', caption: 'bus number 12' },
-          { emoji: '🚌3️⃣7️⃣', caption: 'bus number 37' },
-          { emoji: '🚌2️⃣7️⃣', caption: 'bus number 27' },
-          { emoji: '🚋9️⃣', caption: 'tram number 9' },
-        ],
+        options: ['bus number 12', 'bus number 37', 'bus number 27', 'tram number 9'],
         answer: 1,
         explanationCs:
           'Žena radí: „You need the thirty-seven.“ Dvanáctka už ke stadionu nejezdí, tramvaje tento týden kvůli opravě trati nejedou a sedmadvacítka jede na letiště.',
@@ -41,12 +36,7 @@ export const SET_D: ExamSet = {
           "M: Hmm. There's a gold ring here and a locker key, but no watch. Oh, wait. Someone brought this to reception an hour ago.",
           "W: Yes, that's my watch! Thank you so much!",
         ].join('\n'),
-        options: [
-          { emoji: '🥽', caption: 'goggles' },
-          { emoji: '💍', caption: 'a ring' },
-          { emoji: '🔑', caption: 'a locker key' },
-          { emoji: '⌚', caption: 'a watch' },
-        ],
+        options: ['goggles', 'a ring', 'a locker key', 'a watch'],
         answer: 3,
         explanationCs:
           'Dívka hledá hodinky: „It\'s a watch, a silver one.“ Brýle na plavání má v tašce a prsten ani klíč od skříňky nejsou její.',
@@ -61,12 +51,7 @@ export const SET_D: ExamSet = {
           "M: Good idea. And it's cheaper than the cinema for four people.",
           "W: Right. The zoo if it's dry, the aquarium if it rains.",
         ].join('\n'),
-        options: [
-          { emoji: '🐠🐙', caption: 'go to the aquarium' },
-          { emoji: '🦒🐘', caption: 'go to the zoo' },
-          { emoji: '🎳', caption: 'go bowling' },
-          { emoji: '🎬🍿', caption: 'go to the cinema' },
-        ],
+        options: ['go to the aquarium', 'go to the zoo', 'go bowling', 'go to the cinema'],
         answer: 0,
         explanationCs:
           'Rodiče se dohodnou: „The zoo if it\'s dry, the aquarium if it rains.“ Na bowlingu byli minulý víkend a kino je pro čtyři lidi dražší.',
@@ -81,12 +66,7 @@ export const SET_D: ExamSet = {
           'M: Lovely. Is there any ice cream to go with them?',
           "W: Yes, there's some vanilla ice cream in the freezer. I bought it this morning.",
         ].join('\n'),
-        options: [
-          { emoji: '🥧🍎', caption: 'apple pie' },
-          { emoji: '🍫🎂', caption: 'chocolate cake' },
-          { emoji: '🥞🍓', caption: 'pancakes with strawberries' },
-          { emoji: '🍨', caption: 'vanilla ice cream' },
-        ],
+        options: ['apple pie', 'chocolate cake', 'pancakes with strawberries', 'vanilla ice cream'],
         answer: 2,
         explanationCs:
           'Babička udělala palačinky: „So she made pancakes with strawberries instead.“ Na jablečný koláč neměla dost jablek, čokoládu dědeček nesmí a zmrzlinu ráno koupila žena.',
@@ -143,7 +123,7 @@ export const SET_D: ExamSet = {
         text: 'Most customers were angry that there was no popcorn.',
         answer: false,
         explanationCs:
-          'Rozčílil se jen jeden muž, ostatní to vzali v klidu: „But most people were fine about it.“',
+          'Rozčílil se jen jeden muž, většina to vzala v klidu: „But most people were fine about it.“',
       },
       {
         text: 'The popcorn machine was repaired before the cinema opened on Sunday.',
@@ -207,7 +187,7 @@ export const SET_D: ExamSet = {
       {
         question: 'How much does a session cost for people under sixteen?',
         prefix: '£',
-        accept: ['9', 'nine', '9 pounds', 'nine pounds', '£9'],
+        accept: ['9', 'nine', '9 pounds', 'nine pounds', '£9', '9.00'],
         explanationCs:
           '„Twelve pounds for adults and nine pounds for anyone under sixteen.“ Dvanáct liber platí dospělí.',
       },
@@ -221,6 +201,9 @@ export const SET_D: ExamSet = {
           'one hundred',
           '100 visitors',
           'hundred visitors',
+          'a hundred visitors',
+          'one hundred visitors',
+          '100 people',
           'first hundred',
           'first 100',
           'the first hundred',
@@ -255,12 +238,16 @@ export const SET_D: ExamSet = {
           'a bottle',
           'their water bottle',
           'water bottles',
+          'bottle',
+          'some water',
+          'their own bottle',
         ],
         explanationCs:
           '„The only thing you should bring is a water bottle.“ Lezecké boty a úvazek jsou v ceně.',
       },
       {
         question: 'What was Megan Price ten years ago?',
+        prefix: 'the',
         accept: [
           'British junior champion',
           'the British champion',
@@ -270,6 +257,9 @@ export const SET_D: ExamSet = {
           'the junior champion',
           'champion',
           'a champion',
+          'a British champion',
+          'climbing champion',
+          'a climbing champion',
         ],
         explanationCs:
           '„Ten years ago, Megan was the British junior champion.“ Dnes je hlavní instruktorkou centra.',
@@ -283,6 +273,8 @@ export const SET_D: ExamSet = {
           'climbing',
           'the climbing',
           'other climbers',
+          'the people climbing',
+          'people who climb',
         ],
         explanationCs:
           'Kavárna má velká okna, „so you can watch the climbers while you eat.“',
@@ -302,6 +294,10 @@ export const SET_D: ExamSet = {
           'bus number 5',
           'the 5',
           'the five',
+          'number five bus',
+          'number 5 bus',
+          'the number five bus',
+          'the number 5 bus',
         ],
         explanationCs:
           'Organizátoři doporučují „the number five bus, which stops right outside the entrance.“ Parkoviště má 60 míst, ale o víkendu bude nejspíš plné.',
@@ -387,7 +383,7 @@ export const SET_D: ExamSet = {
         ],
         answer: 2,
         explanationCs:
-          'Hosté mohou chodit do bazénu ve sportovním centru „free of charge“. Snídaně končí o víkendu později a pozdní uvolnění pokoje stojí 15 £.',
+          'Hosté mohou chodit do bazénu ve sportovním centru „free of charge“. Snídaně končí o víkendu později a pozdní uvolnění pokoje stojí 15 liber.',
       },
       {
         kind: 'Text message',
@@ -409,7 +405,7 @@ export const SET_D: ExamSet = {
       {
         kind: 'App notification',
         text: [
-          'CityBike',
+          'MILLBRIDGE BIKES',
           "Your ride started at 14:05. Remember: as a member, you ride free for the first 30 minutes. After that, it's 50p for every 15 minutes. Please note that the docking station at Park Square is full at the moment, so please leave your bike at Library Street (300 m away). You've ridden 12 km this week – only 3 km more to reach your weekly goal!",
         ].join('\n'),
         question: 'What does the app tell the user?',
@@ -633,7 +629,7 @@ export const SET_D: ExamSet = {
         text: "Our exams finished last week, and eight of us from my class want to celebrate on Friday night. We don't want just a meal – we'd like to do something fun together too, like singing or playing games. We're students, so we can't spend more than about fifteen pounds each.",
         answer: 6,
         explanationCs:
-          'Nabídka G: karaoke pro skupiny 4–12 lidí, jídla do 8 £ a pronájem místnosti 5 £ za osobu, v pátek otevřeno do jedné v noci. V restauraci E je karaoke také, ale hlavní jídla stojí kolem 20 £.',
+          'Nabídka G: karaoke pro skupiny 4–12 lidí, jídla do 8 liber a pronájem místnosti 5 liber za osobu, v pátek otevřeno do jedné v noci. V restauraci E je karaoke také, ale hlavní jídla stojí kolem 20 liber.',
       },
       {
         name: 'George',
@@ -690,7 +686,7 @@ export const SET_D: ExamSet = {
     text: [
       "The London Underground, or 'the Tube', as Londoners {{1}} it, is the oldest underground railway in the world. In the middle of the 19th century, London's streets were {{2}} full of horses, carts and people that it often took hours to cross the city. A lawyer named Charles Pearson had the idea of building a railway under the ground, and after years of planning, the first line {{3}} between Paddington and Farringdon. It opened in January 1863, and on the first day more than 30,000 people travelled on it.",
       "The first trains were pulled by steam engines, so the tunnels were always full {{4}} smoke. Passengers had to {{5}} with the dirty air, but they kept using the new railway because it was much {{6}} than travelling by road. In 1890, the first deep 'tube' line opened. It was one of the first railways in the world {{7}} used electric trains.",
-      'During the Second World War, the Underground played a very different role. Every night, thousands of Londoners slept on the platforms {{8}} bombs were falling on the city above.',
+      'During the Second World War, the Underground played a very different role. Every night, thousands of Londoners slept on the platforms {{8}} the streets above were dark and dangerous.',
       'Today, the network has eleven lines and 272 stations, and around four million journeys are made on it {{9}} day. Since the first line opened, the Tube {{10}} London in many ways, and it is hard to imagine the city without it.',
     ].join('\n\n'),
     gaps: [
@@ -739,7 +735,7 @@ export const SET_D: ExamSet = {
         options: ['while', 'during', 'meanwhile'],
         answer: 0,
         explanationCs:
-          'Před celou větou („bombs were falling“) je potřeba spojka „while“ (zatímco). „During“ je předložka a pojí se jen s podstatným jménem.',
+          'Před celou větou („the streets above were dark…“) je potřeba spojka „while“ (zatímco). „During“ je předložka a pojí se jen s podstatným jménem.',
       },
       {
         options: ['the', 'an', 'a'],

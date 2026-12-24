@@ -1,0 +1,169 @@
+/* ──────────────────────────────────────────────────────────────────────
+   Look of the app: a dictionary page and an exam answer sheet.
+   Interface = system font, everything English = serif, answers = ballpoint
+   blue, corrections = red pen. Overrides the g92 kit tokens.
+   ────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --g92-font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* English text and headwords */
+  --en: ui-serif, 'Iowan Old Style', Charter, 'Noto Serif', Georgia, 'Times New Roman', serif;
+
+  --g92-fs-xs: 0.78125rem; /* 12.5 */
+  --g92-fs-sm: 0.84375rem; /* 13.5 */
+  --g92-fs-md: 0.9375rem; /* 15 */
+  --g92-fs-lg: 1.0625rem; /* 17 */
+  --g92-fs-xl: 1.25rem; /* 20 */
+  --g92-fs-2xl: 1.5rem; /* 24 */
+  --g92-fs-3xl: 1.75rem; /* 28 */
+  --g92-fs-4xl: 2.25rem; /* 36 */
+
+  --g92-fw-regular: 400;
+  --g92-fw-medium: 500;
+  --g92-fw-bold: 600;
+  --g92-fw-black: 700;
+  --g92-lh-body: 1.5;
+
+  --g92-radius-xs: 4px;
+  --g92-radius-sm: 6px;
+  --g92-radius-md: 7px;
+  --g92-radius-lg: 10px;
+  --g92-radius-xl: 12px;
+  --g92-radius-2xl: 14px;
+
+  --g92-appbar-h: 52px;
+  --g92-gutter: clamp(0.875rem, 0.5rem + 1.6vw, 1.75rem);
+  --g92-container: 74rem;
+
+  --tabbar-h: 54px;
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --g92-appbar-h: 46px;
+  }
+}
+
+:root,
+:root[data-theme='light'] {
+  --accent: #1f4fd0; /* ballpoint pen */
+
+  --g92-bg: #f3f3f0; /* desk */
+  --g92-bg-elevated: #fafaf8;
+  --g92-surface: #ffffff; /* paper */
+  --g92-surface-2: #f2f2ee;
+  --g92-surface-3: #e3e3dd;
+  --g92-surface-glass: rgb(250 250 248 / 0.94);
+  --g92-border: #deded7;
+  --g92-border-strong: #b8b8af;
+
+  --g92-text: #1b1d22;
+  --g92-text-muted: #575c67;
+  --g92-text-subtle: #6d727d;
+  --g92-text-inverse: #ffffff;
+
+  --g92-success: #146c3c;
+  --g92-success-soft: #e4f1e8;
+  --g92-warning: #855400;
+  --g92-warning-soft: #fbf0d4;
+  --g92-danger: #c0202b; /* red pen */
+  --g92-danger-soft: #fae7e6;
+  --g92-info: #1f4fd0;
+  --g92-info-soft: #e7ecfa;
+
+  --g92-shadow-color: 60 6% 20%;
+  --g92-shadow-1: none;
+  --g92-shadow-2: 0 1px 2px hsl(var(--g92-shadow-color) / 0.08);
+  --g92-shadow-3: 0 2px 6px hsl(var(--g92-shadow-color) / 0.08), 0 12px 32px -10px hsl(var(--g92-shadow-color) / 0.22);
+  --g92-shadow-4: 0 6px 14px hsl(var(--g92-shadow-color) / 0.1), 0 28px 60px -18px hsl(var(--g92-shadow-color) / 0.34);
+  --g92-scrim: rgb(24 24 20 / 0.42);
+
+  --marker: #ffe879; /* highlighter */
+  --rule: #e6e9f2; /* faint lines on paper */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --accent: #93b2ff;
+
+    --g92-bg: #141517;
+    --g92-bg-elevated: #191a1d;
+    --g92-surface: #1d1f22;
+    --g92-surface-2: #26292d;
+    --g92-surface-3: #353940;
+    --g92-surface-glass: rgb(25 26 29 / 0.94);
+    --g92-border: #33363c;
+    --g92-border-strong: #545963;
+
+    --g92-text: #e9e9e4;
+    --g92-text-muted: #a8acb4;
+    --g92-text-subtle: #9196a0;
+    --g92-text-inverse: #15171c;
+
+    --g92-success: #74d29c;
+    --g92-success-soft: #1d3127;
+    --g92-warning: #e9bd62;
+    --g92-warning-soft: #342b18;
+    --g92-danger: #ff8a8f;
+    --g92-danger-soft: #3a2325;
+    --g92-info: #93b2ff;
+    --g92-info-soft: #232c42;
+
+    --g92-shadow-color: 220 20% 2%;
+    --g92-shadow-1: none;
+    --g92-shadow-2: 0 1px 2px rgb(0 0 0 / 0.4);
+    --g92-shadow-3: 0 2px 6px rgb(0 0 0 / 0.35), 0 14px 34px -8px rgb(0 0 0 / 0.6);
+    --g92-shadow-4: 0 8px 18px rgb(0 0 0 / 0.4), 0 32px 64px -16px rgb(0 0 0 / 0.75);
+    --g92-scrim: rgb(5 6 8 / 0.62);
+
+    --marker: rgb(255 226 92 / 0.3);
+    --rule: #2a2d33;
+  }
+}
+
+:root[data-theme='dark'] {
+  --accent: #93b2ff;
+
+  --g92-bg: #141517;
+  --g92-bg-elevated: #191a1d;
+  --g92-surface: #1d1f22;
+  --g92-surface-2: #26292d;
+  --g92-surface-3: #353940;
+  --g92-surface-glass: rgb(25 26 29 / 0.94);
+  --g92-border: #33363c;
+  --g92-border-strong: #545963;
+
+  --g92-text: #e9e9e4;
+  --g92-text-muted: #a8acb4;
+  --g92-text-subtle: #9196a0;
+  --g92-text-inverse: #15171c;
+
+  --g92-success: #74d29c;
+  --g92-success-soft: #1d3127;
+  --g92-warning: #e9bd62;
+  --g92-warning-soft: #342b18;
+  --g92-danger: #ff8a8f;
+  --g92-danger-soft: #3a2325;
+  --g92-info: #93b2ff;
+  --g92-info-soft: #232c42;
+
+  --g92-shadow-color: 220 20% 2%;
+  --g92-shadow-1: none;
+  --g92-shadow-2: 0 1px 2px rgb(0 0 0 / 0.4);
+  --g92-shadow-3: 0 2px 6px rgb(0 0 0 / 0.35), 0 14px 34px -8px rgb(0 0 0 / 0.6);
+  --g92-shadow-4: 0 8px 18px rgb(0 0 0 / 0.4), 0 32px 64px -16px rgb(0 0 0 / 0.75);
+  --g92-scrim: rgb(5 6 8 / 0.62);
+
+  --marker: rgb(255 226 92 / 0.3);
+  --rule: #2a2d33;
+}
+
+/* The pen: accents mixed for text on paper and for pale fills. */
+:root {
+  --accent-strong: color-mix(in oklab, var(--accent) 84%, var(--g92-text));
+  --accent-soft: var(--g92-info-soft);
+  --accent-softer: color-mix(in oklab, var(--accent) 5%, var(--g92-surface));
+  --accent-text: var(--accent);
+  --accent-ring: color-mix(in oklab, var(--accent) 34%, transparent);
+  --g92-focus: var(--accent);
+}

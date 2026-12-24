@@ -20,7 +20,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
     icon: '👨‍👩‍👧‍👦',
     level: 'A2',
     introduction:
-      'Téma rodiny patří mezi nejčastější u maturity. Měli byste umět popsat svou rodinu, vztahy mezi členy a rodinné tradice. Zkoušející se často ptá na roli rodiny v životě mladých lidí.',
+      'Téma rodiny patří mezi nejčastější u maturity. Nauč se popsat svou rodinu, vztahy mezi jejími členy a rodinné tradice. Zkoušející se často ptá na roli rodiny v životě mladých lidí.',
     keyVocabulary: [
       { en: 'relatives', cs: 'příbuzní' },
       { en: 'siblings', cs: 'sourozenci' },
@@ -68,7 +68,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       'What are the advantages and disadvantages of being an only child?',
     ],
     structureHintCs:
-      'Začněte popisem vlastní rodiny (kolik členů, kde bydlí). Pak popište vztahy a společné aktivity. Na závěr řekněte, co pro vás rodina znamená a jak se rodiny v dnešní době mění.',
+      'Začni popisem vlastní rodiny (kolik má členů, kde bydlí). Pak popiš vztahy a společné aktivity. Na závěr řekni, co pro tebe rodina znamená a jak se rodiny v dnešní době mění.',
     sampleAnswer:
       'I come from a family of four — my parents, my younger sister and me. My father works as an engineer and my mother is a teacher. We live in a flat in Brno. I get along very well with my sister even though we sometimes argue about small things. We usually spend evenings together watching TV or talking. At weekends we often visit our grandparents, who live in a small village. I think family is extremely important because they support you no matter what. In the future I would like to have my own family with two children. I believe that good communication and mutual respect are the keys to a happy family life.',
   },
@@ -79,20 +79,20 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
     icon: '🏠',
     level: 'A2',
     introduction:
-      'U tohoto tématu byste měli popsat, kde a jak bydlíte, jaké jsou výhody a nevýhody různých typů bydlení. Zkoušející se také ptá na ideální bydlení a rozdíl mezi městem a venkovem.',
+      'U tohoto tématu popiš, kde a jak bydlíš a jaké jsou výhody a nevýhody různých typů bydlení. Zkoušející se také ptá na ideální bydlení a rozdíl mezi městem a venkovem.',
     keyVocabulary: [
-      { en: 'detached house', cs: 'rodinný dům' },
+      { en: 'detached house', cs: 'samostatně stojící rodinný dům' },
       { en: 'block of flats', cs: 'bytový dům / panelák' },
       { en: 'terraced house', cs: 'řadový dům' },
       { en: 'cottage', cs: 'chata / chalupa' },
-      { en: 'rent', cs: 'nájem / pronajímat' },
+      { en: 'rent', cs: 'nájem / pronajmout si' },
       { en: 'mortgage', cs: 'hypotéka' },
       { en: 'landlord', cs: 'pronajímatel' },
       { en: 'tenant', cs: 'nájemník' },
-      { en: 'neighbourhood', cs: 'sousedství' },
+      { en: 'neighbourhood', cs: 'čtvrť / sousedství' },
       { en: 'suburb', cs: 'předměstí' },
       { en: 'attic', cs: 'půda' },
-      { en: 'basement', cs: 'sklep' },
+      { en: 'basement', cs: 'sklep / suterén' },
       { en: 'furniture', cs: 'nábytek' },
       { en: 'cosy', cs: 'útulný' },
       { en: 'spacious', cs: 'prostorný' },
@@ -104,12 +104,12 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       { en: 'I live in a block of flats on the third floor.', cs: 'Bydlím v paneláku ve třetím patře.' },
       { en: 'Our flat has three rooms, a kitchen and a bathroom.', cs: 'Náš byt má tři pokoje, kuchyň a koupelnu.' },
       { en: 'I share a room with my brother.', cs: 'Sdílím pokoj s bratrem.' },
-      { en: 'I would prefer to live in a house with a garden.', cs: 'Raději bych bydlel/a v domě se zahradou.' },
+      { en: 'I would prefer to live in a house with a garden.', cs: 'Víc by se mi líbilo bydlet v domě se zahradou.' },
       { en: 'The main advantage of city living is public transport.', cs: 'Hlavní výhodou bydlení ve městě je MHD.' },
-      { en: 'Living in the countryside is quieter but less convenient.', cs: 'Bydlení na venkově je klidnější, ale méně pohodlné.' },
+      { en: 'Living in the countryside is quieter but less convenient.', cs: 'Bydlení na venkově je klidnější, ale méně praktické.' },
       { en: 'We moved to a new flat two years ago.', cs: 'Přestěhovali jsme se do nového bytu před dvěma lety.' },
       { en: 'My room is my private space where I can relax.', cs: 'Můj pokoj je můj soukromý prostor, kde si můžu odpočinout.' },
-      { en: 'Many young people cannot afford their own housing.', cs: 'Mnoho mladých si nemůže dovolit vlastní bydlení.' },
+      { en: 'Many young people cannot afford their own home.', cs: 'Mnoho mladých si nemůže dovolit vlastní bydlení.' },
       { en: 'I dream of having a modern flat in the city centre.', cs: 'Sním o moderním bytě v centru města.' },
     ],
     sampleQuestions: [
@@ -125,7 +125,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       'Is it better to rent or buy a flat?',
     ],
     structureHintCs:
-      'Popište své současné bydlení (typ, poloha, velikost). Pak porovnejte město vs. venkov. Nakonec mluvte o svém ideálním bydlení a o situaci mladých lidí na trhu s bydlením.',
+      'Popiš své současné bydlení (typ, poloha, velikost). Pak porovnej město a venkov. Nakonec mluv o svém ideálním bydlení a o situaci mladých lidí na trhu s bydlením.',
     sampleAnswer:
       'I live with my family in a three-room flat in a block of flats in Prague. Our flat is on the fifth floor and we have a nice view of the park. My favourite room is my bedroom, where I have my desk, computer and bookshelf. I like living in a city because everything is nearby — shops, schools and public transport. However, sometimes it is too noisy. In the future I would like to live in a small house with a garden somewhere on the outskirts of a city. Unfortunately, housing prices in the Czech Republic are very high, so many young people have to rent. I think the government should do more to help young families find affordable homes.',
   },
@@ -136,7 +136,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
     icon: '⏰',
     level: 'A2',
     introduction:
-      'Toto téma se zaměřuje na váš typický den — od rána do večera. Zkoušející chce vědět, jak si organizujete čas, co děláte ve škole a po škole. Porovnávejte také všední den a víkend.',
+      'Toto téma se zaměřuje na tvůj typický den — od rána do večera. Zkoušející chce vědět, jak si organizuješ čas, co děláš ve škole a po škole. Porovnej také všední den a víkend.',
     keyVocabulary: [
       { en: 'alarm clock', cs: 'budík' },
       { en: 'get up', cs: 'vstát' },
@@ -181,9 +181,9 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       'Do you think Czech students have too much homework?',
     ],
     structureHintCs:
-      'Popište svůj typický všední den chronologicky (ráno, škola, odpoledne, večer). Pak porovnejte s víkendem. Zakončete úvahou o time managementu a životní rovnováze.',
+      'Popiš svůj typický všední den chronologicky (ráno, škola, odpoledne, večer). Pak ho porovnej s víkendem. Zakonči úvahou o time managementu a životní rovnováze.',
     sampleAnswer:
-      'On a typical weekday my alarm goes off at six thirty. I take a quick shower, get dressed and have breakfast, usually cereal with milk. I leave home at seven fifteen and take the bus to school. Lessons start at eight and finish around half past one. After school I have lunch in the canteen and then I either go to my English course or head home. In the afternoon I do my homework and practise the guitar. In the evening I usually watch something on Netflix or chat with friends online. I go to bed around eleven. At weekends I sleep in until nine or ten. I spend Saturdays with friends and Sundays are for family. I wish I had more free time during the week.',
+      'On a typical weekday my alarm goes off at six thirty. I have a quick shower, get dressed and have breakfast, usually cereal with milk. I leave home at seven fifteen and take the bus to school. Lessons start at eight and finish around half past one. After school I have lunch in the canteen and then I either go to my English course or head home. In the afternoon I do my homework and practise the guitar. In the evening I usually watch something on Netflix or chat with friends online. I go to bed around eleven. At weekends I sleep in until nine or ten. I spend Saturdays with friends and Sundays are for family. I wish I had more free time during the week.',
   },
   {
     id: 'conv_04',
@@ -192,7 +192,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
     icon: '🍽️',
     level: 'A2',
     introduction:
-      'Téma jídla zahrnuje stravovací návyky, českou kuchyni, zdravé stravování a porovnání s kuchyněmi jiných zemí. Měli byste umět popsat své oblíbené jídlo a hovořit o stravování ve škole.',
+      'Téma jídla zahrnuje stravovací návyky, českou kuchyni, zdravé stravování a porovnání s kuchyněmi jiných zemí. Nauč se popsat své oblíbené jídlo a mluvit o stravování ve škole.',
     keyVocabulary: [
       { en: 'cuisine', cs: 'kuchyně (styl vaření)' },
       { en: 'course (starter, main course, dessert)', cs: 'chod (předkrm, hlavní chod, dezert)' },
@@ -222,9 +222,9 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       { en: 'More and more people are becoming vegetarian.', cs: 'Stále více lidí se stává vegetariány.' },
       { en: 'I think fast food should be avoided.', cs: 'Myslím, že bychom se měli vyhýbat fast foodu.' },
       { en: 'My mother is an excellent cook.', cs: 'Moje maminka výborně vaří.' },
-      { en: 'I can cook simple meals like pasta or omelette.', cs: 'Umím uvařit jednoduchá jídla jako těstoviny nebo omeletu.' },
+      { en: 'I can cook simple meals like pasta or omelettes.', cs: 'Umím uvařit jednoduchá jídla jako těstoviny nebo omeletu.' },
       { en: 'Water is the healthiest drink.', cs: 'Voda je nejzdravější nápoj.' },
-      { en: 'I have a sweet tooth.', cs: 'Mám rád/a sladké. / Jsem mlsný/á.' },
+      { en: 'I have a sweet tooth.', cs: 'Mám slabost pro sladké.' },
     ],
     sampleQuestions: [
       'What is your favourite food and can you describe it?',
@@ -239,7 +239,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       'Do you think schools should teach students how to cook?',
     ],
     structureHintCs:
-      'Začněte svými stravovacími návyky (snídaně, oběd, večeře). Popište českou kuchyni a porovnejte ji s jinou. Zakončete úvahou o zdravém stravování a moderních trendech (veganství, bio).',
+      'Začni svými stravovacími návyky (snídaně, oběd, večeře). Popiš českou kuchyni a porovnej ji s jinou. Zakonči úvahou o zdravém stravování a moderních trendech (veganství, bio).',
     sampleAnswer:
       'I usually have three meals a day. For breakfast I eat toast with butter and jam and drink tea. I have lunch at the school canteen, where the food is quite good and affordable. For dinner my mum usually cooks something warm, like chicken with rice or soup. My favourite Czech dish is svíčková — beef in cream sauce with dumplings. I also love Italian food, especially pizza and pasta. I try to eat fruit and vegetables every day, but I have to admit I sometimes eat too many sweets. I think it is important to have a balanced diet and drink enough water. I can cook basic meals and I enjoy baking cakes. In the future I would like to learn more recipes.',
   },
@@ -250,9 +250,9 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
     icon: '🛒',
     level: 'A2',
     introduction:
-      'U tohoto tématu se mluví o nákupních zvyklostech, typech obchodů, online nakupování a reklamacích. Zkoušející může chtít, abyste porovnali malé obchody a velká nákupní centra.',
+      'U tohoto tématu se mluví o nákupních zvyklostech, typech obchodů, online nakupování a reklamacích. Zkoušející může chtít porovnání malých obchodů a velkých nákupních center.',
     keyVocabulary: [
-      { en: 'shopping mall', cs: 'nákupní centrum' },
+      { en: 'shopping centre', cs: 'nákupní centrum' },
       { en: 'department store', cs: 'obchodní dům' },
       { en: 'groceries', cs: 'potraviny' },
       { en: 'receipt', cs: 'účtenka' },
@@ -276,9 +276,9 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       { en: 'I am not into designer brands.', cs: 'Nejsem na značkové věci.' },
       { en: 'The biggest advantage of online shopping is home delivery.', cs: 'Největší výhodou online nakupování je doručení domů.' },
       { en: 'Small shops offer more personal service.', cs: 'Malé obchody nabízejí osobnější přístup.' },
-      { en: 'I always keep the receipt in case I need to return something.', cs: 'Vždy si nechávám účtenku pro případ reklamace.' },
-      { en: 'I like to look for bargains during sales.', cs: 'Rád/a hledám výhodné koupě ve výprodejích.' },
-      { en: 'I try not to buy things I don\'t really need.', cs: 'Snažím se nekupovat věci, které opravdu nepotřebuji.' },
+      { en: 'I always keep the receipt in case I need to return something.', cs: 'Vždy si nechávám účtenku pro případ, že bude potřeba něco vrátit.' },
+      { en: 'I like to look for bargains during sales.', cs: 'Baví mě hledat ve výprodejích výhodné koupě.' },
+      { en: 'I try not to buy things I don\'t really need.', cs: 'Snažím se nekupovat věci, které vlastně nepotřebuji.' },
       { en: 'Supermarkets are open seven days a week.', cs: 'Supermarkety mají otevřeno sedm dní v týdnu.' },
     ],
     sampleQuestions: [
@@ -294,9 +294,9 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       'How has shopping changed in recent years?',
     ],
     structureHintCs:
-      'Popište, jak a kde nakupujete (obchody vs. internet). Porovnejte malé obchody a nákupní centra. Mluvte o výhodách a nevýhodách online nákupů a zakončete svým názorem na konzumní společnost.',
+      'Popiš, jak a kde nakupuješ (obchody vs. internet). Porovnej malé obchody a nákupní centra. Mluv o výhodách a nevýhodách online nákupů a zakonči svým názorem na konzumní společnost.',
     sampleAnswer:
-      'I go shopping quite regularly. For everyday groceries my family goes to the supermarket once or twice a week. When I need clothes or electronics, I usually shop online because it is convenient and I can compare prices easily. However, I also enjoy visiting shopping centres with friends at weekends — it is a way to spend time together. I think small local shops are important too because they offer personal service and support local businesses. The main problem with online shopping is that you cannot try things on, so sometimes you need to return items. I try to be a responsible consumer and avoid buying unnecessary things. I always look for discounts and never shop without a list.',
+      'I go shopping quite regularly. For everyday groceries my family goes to the supermarket once or twice a week. When I need clothes or electronics, I usually shop online because it is convenient and I can compare prices easily. However, I also enjoy visiting shopping centres with friends at weekends — it is a way to spend time together. I think small local shops are important too because they offer personal service and support the local economy. The main problem with online shopping is that you cannot try things on, so sometimes you need to return items. I try to be a responsible consumer and avoid buying unnecessary things. I always look for discounts and never shop without a list.',
   },
   {
     id: 'conv_06',
@@ -305,7 +305,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
     icon: '🎓',
     level: 'B1',
     introduction:
-      'Téma školy máte nejblíž — mluvíte o tom, co každý den zažíváte. Měli byste umět popsat český vzdělávací systém, svou školu a porovnat ji s jinými zeměmi. Řekněte i svůj názor na vzdělávání.',
+      'Téma školy máš nejblíž — mluvíš o tom, co každý den zažíváš. Nauč se popsat český vzdělávací systém a svou školu a porovnat je s jinými zeměmi. Řekni i svůj názor na vzdělávání.',
     keyVocabulary: [
       { en: 'primary school', cs: 'základní škola' },
       { en: 'secondary school', cs: 'střední škola' },
@@ -320,7 +320,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       { en: 'school-leaving exam', cs: 'maturita (maturitní zkouška)' },
       { en: 'tuition fee', cs: 'školné' },
       { en: 'scholarship', cs: 'stipendium' },
-      { en: 'headmaster / headteacher', cs: 'ředitel/ka školy' },
+      { en: 'headmaster / headteacher', cs: 'ředitel školy' },
       { en: 'subject', cs: 'předmět' },
       { en: 'gap year', cs: 'rok pauzy před VŠ' },
       { en: 'diploma', cs: 'diplom' },
@@ -328,14 +328,14 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
     ],
     usefulPhrases: [
       { en: 'I attend a grammar school in Brno.', cs: 'Navštěvuji gymnázium v Brně.' },
-      { en: 'My favourite subjects are English and History.', cs: 'Mé oblíbené předměty jsou angličtina a dějepis.' },
+      { en: 'My favourite subjects are English and history.', cs: 'Mé oblíbené předměty jsou angličtina a dějepis.' },
       { en: 'In the Czech Republic school attendance is compulsory for nine years.', cs: 'V ČR trvá povinná školní docházka devět let.' },
       { en: 'The school year starts on the first of September.', cs: 'Školní rok začíná prvního září.' },
       { en: 'I think our education system focuses too much on memorising.', cs: 'Myslím, že náš vzdělávací systém se příliš soustředí na memorování.' },
       { en: 'After secondary school I plan to study at university.', cs: 'Po střední škole plánuji studovat na vysoké škole.' },
       { en: 'Public universities in the Czech Republic are free of charge.', cs: 'Veřejné vysoké školy v ČR jsou zdarma.' },
       { en: 'School uniforms are not common in the Czech Republic.', cs: 'Školní uniformy nejsou v ČR běžné.' },
-      { en: 'I wish we had more practical lessons.', cs: 'Přál/a bych si, abychom měli více praktických hodin.' },
+      { en: 'I wish we had more practical lessons.', cs: 'Kéž bychom měli víc praktických hodin.' },
       { en: 'I have been studying at this school for four years.', cs: 'Na této škole studuji už čtyři roky.' },
       { en: 'The maturita exam consists of a written and an oral part.', cs: 'Maturitní zkouška se skládá z písemné a ústní části.' },
     ],
@@ -352,9 +352,9 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       'Is a university degree necessary for a successful career?',
     ],
     structureHintCs:
-      'Popište český vzdělávací systém (ZŠ, SŠ, VŠ). Řekněte o své škole a oblíbených předmětech. Porovnejte s jiným systémem (UK, USA). Na závěr přidejte svůj názor na to, co by se mělo zlepšit.',
+      'Popiš český vzdělávací systém (ZŠ, SŠ, VŠ). Mluv o své škole a oblíbených předmětech. Porovnej náš systém s jiným (UK, USA). Na závěr přidej svůj názor na to, co by se mělo zlepšit.',
     sampleAnswer:
-      'I am a fourth-year student at a grammar school in Olomouc. We study general subjects like maths, Czech, English, science and history. My favourite subject is English because I enjoy communicating in a foreign language. The Czech education system starts with nine years of primary school, then students choose between grammar schools, vocational schools or technical schools. Most four-year secondary courses end with the maturita exam. I think our system is quite good, but it should focus more on critical thinking and practical skills rather than memorising facts. After the maturita I would like to study economics at university. Public universities in the Czech Republic are free, which is a great advantage compared to countries like the UK or the USA.',
+      'I am a fourth-year student at a grammar school in Olomouc. We study general subjects like maths, Czech, English, science and history. My favourite subject is English because I enjoy communicating in a foreign language. The Czech education system starts with nine years of primary school, and then students choose between grammar schools, vocational schools and technical schools. Most four-year secondary courses end with the maturita exam. I think our system is quite good, but it should focus more on critical thinking and practical skills than on memorising facts. After the maturita I would like to study economics at university. Public universities in the Czech Republic are free, which is a great advantage compared to countries like the UK or the USA.',
   },
   {
     id: 'conv_07',
@@ -363,7 +363,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
     icon: '💼',
     level: 'B1',
     introduction:
-      'Toto téma zahrnuje typy povolání, pracovní podmínky, hledání práce a budoucí kariéru. Měli byste umět popsat své vysněné povolání a diskutovat o problémech trhu práce.',
+      'Toto téma zahrnuje typy povolání, pracovní podmínky, hledání práce a budoucí kariéru. Nauč se popsat své vysněné povolání a mluvit o problémech trhu práce.',
     keyVocabulary: [
       { en: 'employer', cs: 'zaměstnavatel' },
       { en: 'employee', cs: 'zaměstnanec' },
@@ -381,10 +381,10 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       { en: 'colleague', cs: 'kolega' },
       { en: 'shift', cs: 'směna' },
       { en: 'freelance', cs: 'na volné noze' },
-      { en: 'work-life balance', cs: 'rovnováha mezi prací a životem' },
+      { en: 'work-life balance', cs: 'rovnováha mezi prací a osobním životem' },
     ],
     usefulPhrases: [
-      { en: 'I would like to become a software developer.', cs: 'Chtěl/a bych se stát vývojářem softwaru.' },
+      { en: 'I would like to become a software developer.', cs: 'Chci se stát vývojářem softwaru.' },
       { en: 'A good salary is important but it is not everything.', cs: 'Dobrý plat je důležitý, ale není to všechno.' },
       { en: 'I have a part-time job at a café.', cs: 'Mám brigádu v kavárně.' },
       { en: 'Teamwork skills are essential in most jobs.', cs: 'Schopnost týmové práce je nezbytná ve většině zaměstnání.' },
@@ -408,7 +408,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       'Is it better to be self-employed or to work for a company?',
     ],
     structureHintCs:
-      'Mluvte o své brigádě nebo pracovní zkušenosti. Popište svou vysněnou práci a důvody. Diskutujte o situaci na trhu práce (nezaměstnanost, home office, AI). Na závěr řekněte, co je pro vás v práci nejdůležitější.',
+      'Mluv o své brigádě nebo pracovní zkušenosti. Popiš svou vysněnou práci a vysvětli, proč tě láká. Zmiň situaci na trhu práce (nezaměstnanost, práce z domova, AI). Na závěr řekni, co je pro tebe v práci nejdůležitější.',
     sampleAnswer:
       'After I finish school I would like to study IT at university and then become a software developer. I am interested in technology and I enjoy solving problems. Currently I have a part-time job at a local bookshop, where I work at weekends. It has taught me a lot about responsibility and dealing with customers. I think the most important things about a job are that you enjoy it and that it gives you a good work-life balance. Money is important too, of course, but it should not be the only motivation. The job market is changing quickly because of technology and artificial intelligence. I believe that people who keep learning new skills will always find good opportunities.',
   },
@@ -419,7 +419,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
     icon: '🎨',
     level: 'A2',
     introduction:
-      'Toto téma se zaměřuje na to, jak trávíte volný čas. Popište své koníčky, záliby a porovnejte aktivní a pasivní odpočinek. Zkoušející se může ptát i na trendy v trávení volného času.',
+      'Toto téma se zaměřuje na to, jak trávíš volný čas. Popiš své koníčky a záliby a porovnej aktivní a pasivní odpočinek. Zkoušející se může ptát i na trendy v trávení volného času.',
     keyVocabulary: [
       { en: 'hobby', cs: 'koníček' },
       { en: 'pastime', cs: 'zábava / kratochvíle' },
@@ -439,13 +439,13 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       { en: 'social media', cs: 'sociální sítě' },
     ],
     usefulPhrases: [
-      { en: 'In my free time I enjoy playing the guitar.', cs: 'Ve volném čase rád/a hraji na kytaru.' },
+      { en: 'In my free time I enjoy playing the guitar.', cs: 'Ve volném čase mě baví hrát na kytaru.' },
       { en: 'I am keen on photography.', cs: 'Baví mě fotografování.' },
-      { en: 'I took up this hobby when I was ten.', cs: 'S tímto koníčkem jsem začal/a v deseti letech.' },
+      { en: 'I took up this hobby when I was ten.', cs: 'Tomuto koníčku se věnuji od deseti let.' },
       { en: 'I spend too much time on social media.', cs: 'Trávím příliš času na sociálních sítích.' },
       { en: 'I prefer outdoor activities to sitting at home.', cs: 'Dávám přednost venkovním aktivitám před sezením doma.' },
       { en: 'Reading helps me relax after a long day.', cs: 'Čtení mi pomáhá relaxovat po náročném dni.' },
-      { en: 'I would like to try rock climbing one day.', cs: 'Jednou bych si chtěl/a zkusit horolezectví.' },
+      { en: 'I would like to try rock climbing one day.', cs: 'Jednou si chci vyzkoušet skalní lezení.' },
       { en: 'Young people today are addicted to their phones.', cs: 'Mladí lidé jsou dnes závislí na svých telefonech.' },
       { en: 'I think everyone should have at least one hobby.', cs: 'Myslím, že každý by měl mít aspoň jeden koníček.' },
       { en: 'My hobby helps me express my creativity.', cs: 'Můj koníček mi pomáhá vyjádřit kreativitu.' },
@@ -463,18 +463,18 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       'Are there any hobbies that can become a career?',
     ],
     structureHintCs:
-      'Popište své hlavní koníčky a vysvětlete, proč vás baví. Porovnejte aktivní a pasivní trávení volného času. Zmiňte vliv technologií na volný čas a řekněte, co byste chtěli zkusit nového.',
+      'Popiš své hlavní koníčky a vysvětli, proč tě baví. Porovnej aktivní a pasivní trávení volného času. Zmiň vliv technologií na volný čas a řekni, co nového chceš zkusit.',
     sampleAnswer:
       'I have several hobbies that I enjoy in my free time. My biggest passion is playing the guitar — I have been playing for about five years and I am in a small band with my friends. I also love reading, especially fantasy novels and science fiction. When the weather is nice, I like going for bike rides or hiking in the mountains near my town. I think it is important to have a balance between active and passive hobbies. Unfortunately, I sometimes spend too much time scrolling through social media, which I am trying to change. I believe hobbies are very important because they help us relax, develop new skills and meet interesting people. In the future I would like to learn to paint.',
   },
   {
     id: 'conv_09',
     titleCs: 'Sport',
-    titleEn: 'Sports',
+    titleEn: 'Sport',
     icon: '⚽',
     level: 'A2',
     introduction:
-      'Téma sportu zahrnuje populární sporty v ČR i ve světě, výhody sportu pro zdraví a diskuzi o profesionálním sportu. Buďte připraveni mluvit o svém oblíbeném sportu i o sportech, které neděláte.',
+      'Téma sportu zahrnuje populární sporty v ČR i ve světě, výhody sportu pro zdraví a diskuzi o profesionálním sportu. Připrav se mluvit o svém oblíbeném sportu i o sportech, které neděláš.',
     keyVocabulary: [
       { en: 'team sport', cs: 'kolektivní sport' },
       { en: 'individual sport', cs: 'individuální sport' },
@@ -497,13 +497,13 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
     ],
     usefulPhrases: [
       { en: 'I have been playing football since I was six.', cs: 'Hraji fotbal od šesti let.' },
-      { en: 'Sport is a great way to stay healthy and meet people.', cs: 'Sport je skvělý způsob, jak zůstat zdravý/á a poznat nové lidi.' },
+      { en: 'Sport is a great way to stay healthy and meet people.', cs: 'Sport je skvělý způsob, jak si udržet zdraví a poznat nové lidi.' },
       { en: 'The most popular sports in the Czech Republic are ice hockey and football.', cs: 'Nejpopulárnější sporty v ČR jsou hokej a fotbal.' },
       { en: 'I work out at the gym three times a week.', cs: 'Chodím do posilovny třikrát týdně.' },
       { en: 'I prefer watching sports to playing them.', cs: 'Raději se na sport dívám, než ho dělám.' },
       { en: 'Professional athletes earn a lot of money.', cs: 'Profesionální sportovci vydělávají hodně peněz.' },
       { en: 'I think PE lessons at school should be more fun.', cs: 'Myslím, že hodiny tělocviku by měly být zábavnější.' },
-      { en: 'Doping is a serious problem in modern sports.', cs: 'Doping je vážný problém moderního sportu.' },
+      { en: 'Doping is a serious problem in modern sport.', cs: 'Doping je vážný problém moderního sportu.' },
       { en: 'I enjoy both team and individual sports.', cs: 'Baví mě kolektivní i individuální sporty.' },
       { en: 'Winter sports are very popular here.', cs: 'Zimní sporty jsou u nás velmi populární.' },
     ],
@@ -520,7 +520,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       'What problems exist in modern professional sport?',
     ],
     structureHintCs:
-      'Popište, jaký sport děláte (jak často, kde, s kým). Zmiňte oblíbené sporty v ČR. Mluvte o přínosech sportu pro zdraví. Na závěr řekněte svůj názor na profesionální sport (platy, doping, olympiáda).',
+      'Popiš, jaký sport děláš (jak často, kde, s kým). Zmiň oblíbené sporty v ČR. Mluv o přínosech sportu pro zdraví. Na závěr řekni svůj názor na profesionální sport (platy, doping, olympiáda).',
     sampleAnswer:
       'I am quite active and I try to do sport at least three times a week. My main sport is basketball — I play in a local team and we train every Tuesday and Thursday. I also enjoy running and swimming in summer. I think sport is extremely important because it keeps you fit, reduces stress and teaches you discipline and teamwork. The most popular sports in the Czech Republic are ice hockey and football. Czechs are very proud of their hockey players. I like watching the Olympic Games on TV because it is exciting to see the best athletes compete. However, I think doping is a big problem that needs to be solved. In my opinion, fair play should always come first.',
   },
@@ -531,7 +531,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
     icon: '✈️',
     level: 'B1',
     introduction:
-      'Cestování je oblíbené maturitní téma. Měli byste umět popsat své cestovatelské zážitky, různé druhy dopravy, typy dovolené a porovnat cestování dříve a dnes.',
+      'Cestování je oblíbené maturitní téma. Nauč se popsat své cestovatelské zážitky, různé druhy dopravy a typy dovolené a porovnat cestování dříve a dnes.',
     keyVocabulary: [
       { en: 'destination', cs: 'cíl cesty' },
       { en: 'accommodation', cs: 'ubytování' },
@@ -555,13 +555,13 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       { en: 'Last summer we went to Croatia by car.', cs: 'Loni v létě jsme jeli do Chorvatska autem.' },
       { en: 'I prefer active holidays to lying on the beach.', cs: 'Dávám přednost aktivní dovolené před ležením na pláži.' },
       { en: 'Travelling broadens your horizons.', cs: 'Cestování rozšiřuje obzory.' },
-      { en: 'I would love to visit Japan one day.', cs: 'Jednou bych rád/a navštívil/a Japonsko.' },
+      { en: 'I would love to visit Japan one day.', cs: 'Jednou se chci podívat do Japonska.' },
       { en: 'We usually book our holiday online.', cs: 'Dovolenou si obvykle rezervujeme přes internet.' },
-      { en: 'I always take a lot of photos when I travel.', cs: 'Při cestování vždy fotím.' },
+      { en: 'I always take a lot of photos when I travel.', cs: 'Při cestování vždycky hodně fotím.' },
       { en: 'Flying is the fastest but not the most eco-friendly way to travel.', cs: 'Letadlo je nejrychlejší, ale ne nejekologičtější způsob cestování.' },
       { en: 'Tourism can have a negative impact on the environment.', cs: 'Turismus může mít negativní dopad na životní prostředí.' },
-      { en: 'I enjoy trying local food when I am abroad.', cs: 'Rád/a ochutnávám místní jídlo, když jsem v zahraničí.' },
-      { en: 'You should always have travel insurance.', cs: 'Vždy byste měli mít cestovní pojištění.' },
+      { en: 'I enjoy trying local food when I am abroad.', cs: 'V zahraničí mě baví ochutnávat místní jídlo.' },
+      { en: 'You should always have travel insurance.', cs: 'Člověk by měl mít vždycky cestovní pojištění.' },
     ],
     sampleQuestions: [
       'Do you like travelling? Where have you been?',
@@ -576,9 +576,9 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       'Do you think travelling is important for young people?',
     ],
     structureHintCs:
-      'Popište svou poslední dovolenou nebo nejlepší cestovatelský zážitek. Porovnejte druhy dopravy a typy dovolených. Zmiňte vliv turismu na prostředí. Na závěr řekněte, kam byste chtěli cestovat.',
+      'Popiš svou poslední dovolenou nebo nejlepší cestovatelský zážitek. Porovnej druhy dopravy a typy dovolených. Zmiň vliv turismu na životní prostředí. Na závěr řekni, kam se chceš podívat.',
     sampleAnswer:
-      'I love travelling and I try to go somewhere new every year. Last summer my family and I drove to Croatia and spent a week by the sea. We stayed in a small apartment near the beach. I enjoyed swimming, snorkelling and trying local seafood. My dream is to visit New Zealand one day because of its beautiful nature. I prefer active holidays where I can explore new places, try local food and learn about different cultures. I usually travel by car or train within Europe, but for longer distances I take a plane. I think travelling is very important because it helps you learn about the world and become more open-minded. However, we should also think about the environmental impact of flying.',
+      'I love travelling and I try to go somewhere new every year. Last summer my family and I drove to Croatia and spent a week by the sea. We stayed in a small apartment near the beach. I enjoyed swimming, snorkelling and trying local seafood. My dream is to visit New Zealand one day because of its beautiful scenery. I prefer active holidays where I can explore new places, try local food and learn about different cultures. I usually travel by car or train within Europe, but for longer distances I take a plane. I think travelling is very important because it helps you learn about the world and become more open-minded. However, we should also think about the environmental impact of flying.',
   },
   {
     id: 'conv_11',
@@ -614,9 +614,9 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       { en: 'In the Czech Republic healthcare is mostly free.', cs: 'V ČR je zdravotní péče většinou zdarma.' },
       { en: 'Smoking is one of the biggest health risks.', cs: 'Kouření je jedno z největších zdravotních rizik.' },
       { en: 'Mental health is just as important as physical health.', cs: 'Duševní zdraví je stejně důležité jako fyzické.' },
-      { en: 'I had the flu last winter and had to stay in bed for a week.', cs: 'Minulou zimu jsem měl/a chřipku a musel/a jsem být týden v posteli.' },
+      { en: 'I had the flu last winter and had to stay in bed for a week.', cs: 'Minulou zimu mě skolila chřipka a týden mě držela v posteli.' },
       { en: 'Regular exercise helps prevent many diseases.', cs: 'Pravidelný pohyb pomáhá předcházet mnoha nemocem.' },
-      { en: 'You should drink at least two litres of water a day.', cs: 'Měli byste pít alespoň dva litry vody denně.' },
+      { en: 'You should drink at least two litres of water a day.', cs: 'Člověk by měl denně vypít alespoň dva litry vody.' },
       { en: 'Stress can cause serious health problems.', cs: 'Stres může způsobit vážné zdravotní problémy.' },
       { en: 'Everyone should know basic first aid.', cs: 'Každý by měl znát základy první pomoci.' },
     ],
@@ -633,9 +633,9 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       'What would you do if someone near you needed first aid?',
     ],
     structureHintCs:
-      'Popište, co děláte pro své zdraví (sport, strava, spánek). Vysvětlete, jak funguje české zdravotnictví. Porovnejte s jinou zemí (USA/UK). Na závěr mluvte o prevenci a duševním zdraví.',
+      'Popiš, co děláš pro své zdraví (sport, strava, spánek). Vysvětli, jak funguje české zdravotnictví. Porovnej ho s jinou zemí (USA/UK). Na závěr mluv o prevenci a duševním zdraví.',
     sampleAnswer:
-      'I try to live a healthy lifestyle. I exercise regularly, eat plenty of fruit and vegetables, and I try to get enough sleep. When I feel ill, I usually go to my GP, who examines me and gives me a prescription if needed. In the Czech Republic healthcare is covered by health insurance, so most services are free. I think this is a great advantage compared to countries like the USA, where medical bills can be extremely high. However, waiting times in Czech hospitals can sometimes be very long. I believe that prevention is the most important thing — eating well, staying active and taking care of your mental health. Stress and lack of sleep are big problems among students, especially during exams.',
+      'I try to lead a healthy lifestyle. I exercise regularly, eat plenty of fruit and vegetables and try to get enough sleep. When I feel ill, I usually go to my GP, who examines me and gives me a prescription if needed. In the Czech Republic healthcare is covered by health insurance, so most services are free. I think this is a great advantage compared to countries like the USA, where medical bills can be extremely high. However, waiting times in Czech hospitals can sometimes be very long. I believe that prevention is the most important thing — eating well, staying active and taking care of your mental health. Stress and lack of sleep are big problems among students, especially during exams.',
   },
   {
     id: 'conv_12',
@@ -644,7 +644,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
     icon: '🌦️',
     level: 'A2',
     introduction:
-      'Téma počasí je jednoduché, ale musíte znát slovní zásobu pro všechna roční období, popsat klima v ČR a umět diskutovat o klimatických změnách.',
+      'Téma počasí je jednoduché, ale potřebuješ slovní zásobu pro všechna roční období. Nauč se popsat klima v ČR a mluvit o klimatických změnách.',
     keyVocabulary: [
       { en: 'forecast', cs: 'předpověď' },
       { en: 'temperature', cs: 'teplota' },
@@ -688,18 +688,18 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       'What can we do to fight global warming?',
     ],
     structureHintCs:
-      'Popište klima v ČR a jednotlivá roční období. Řekněte, co v každém období děláte. Zmiňte klimatické změny a jejich vliv. Na závěr řekněte, jaké roční období máte nejraději a proč.',
+      'Popiš klima v ČR a jednotlivá roční období. Řekni, co v každém období děláš. Zmiň klimatické změny a jejich vliv. Na závěr řekni, jaké roční období máš nejraději a proč.',
     sampleAnswer:
       'The Czech Republic has four distinct seasons. Spring usually starts in March — the days get longer and warmer, flowers start blooming and birds return. Summer can be quite hot, with temperatures sometimes reaching over 35 degrees. It is the time for swimming, hiking and holidays. Autumn is beautiful because of the colourful leaves, and it is also harvest time. Winter brings cold temperatures, snow and frost. I personally love spring because everything comes alive and the weather is pleasant. I think climate change is a serious problem — we have had more floods, droughts and heatwaves in recent years. Everyone should try to reduce their carbon footprint by using public transport and saving energy.',
   },
   {
     id: 'conv_13',
     titleCs: 'Příroda a životní prostředí',
-    titleEn: 'Nature and Environment',
+    titleEn: 'Nature and the Environment',
     icon: '🌍',
     level: 'B1',
     introduction:
-      'Životní prostředí je aktuální téma. Měli byste umět mluvit o problémech, jako je znečištění nebo odlesňování, i o řešeních, jako je recyklace a obnovitelné zdroje energie. Diskutujte o tom, co může každý udělat pro přírodu.',
+      'Životní prostředí je aktuální téma. Nauč se mluvit o problémech, jako je znečištění nebo odlesňování, i o řešeních, jako je recyklace a obnovitelné zdroje energie. Řekni i to, co může pro přírodu udělat každý z nás.',
     keyVocabulary: [
       { en: 'pollution', cs: 'znečištění' },
       { en: 'waste / rubbish', cs: 'odpad / smetí' },
@@ -720,7 +720,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       { en: 'organic', cs: 'ekologický / bio' },
     ],
     usefulPhrases: [
-      { en: 'We should all try to reduce, reuse and recycle.', cs: 'Všichni bychom měli redukovat, znovu používat a recyklovat.' },
+      { en: 'We should all try to reduce, reuse and recycle.', cs: 'Všichni bychom se měli snažit omezovat odpad, věci znovu používat a recyklovat.' },
       { en: 'Air pollution is a serious problem in big cities.', cs: 'Znečištění ovzduší je vážný problém ve velkých městech.' },
       { en: 'Plastic waste is killing marine life.', cs: 'Plastový odpad zabíjí mořské živočichy.' },
       { en: 'I try to use public transport instead of a car.', cs: 'Snažím se používat MHD místo auta.' },
@@ -744,7 +744,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       'Do you think governments are doing enough to protect the environment?',
     ],
     structureHintCs:
-      'Pojmenujte hlavní ekologické problémy (znečištění, odpad, klima). Řekněte, co děláte vy osobně (třídění, MHD). Popište situaci v ČR (národní parky). Zakončete tím, co by měly dělat vlády a firmy.',
+      'Pojmenuj hlavní ekologické problémy (znečištění, odpad, klima). Řekni, co děláš ty osobně (třídění, MHD). Popiš situaci v ČR (národní parky). Zakonči tím, co by měly dělat vlády a firmy.',
     sampleAnswer:
       'I think environmental protection is one of the most important issues today. The biggest problems are air pollution, plastic waste and climate change. In the Czech Republic the air quality in some cities like Ostrava is quite bad. Personally, I try to help by sorting waste, using public transport and avoiding single-use plastics. I also try to save water and electricity at home. I believe that governments should invest more in renewable energy such as solar and wind power. The Czech Republic has beautiful national parks like Krkonoše and Šumava that we need to protect. I think every person can make a small difference, but real change requires action from governments and large companies.',
   },
@@ -755,7 +755,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
     icon: '💻',
     level: 'B1',
     introduction:
-      'Toto téma pokrývá moderní technologie, internet, chytré telefony, umělou inteligenci a vědecký pokrok. Měli byste umět diskutovat o výhodách i rizicích technologického vývoje.',
+      'Toto téma pokrývá moderní technologie, internet, chytré telefony, umělou inteligenci a vědecký pokrok. Nauč se mluvit o výhodách i rizicích technologického vývoje.',
     keyVocabulary: [
       { en: 'invention', cs: 'vynález' },
       { en: 'discovery', cs: 'objev' },
@@ -800,7 +800,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       'Should children be allowed to use smartphones?',
     ],
     structureHintCs:
-      'Popište, jaké technologie používáte denně. Zmiňte výhody (přístup k informacím, komunikace). Pak mluvte o rizicích (závislost, soukromí, kyberšikana). Na závěr řekněte, jak vidíte budoucnost technologií.',
+      'Popiš, jaké technologie používáš denně. Zmiň výhody (přístup k informacím, komunikace). Pak mluv o rizicích (závislost, soukromí, kyberšikana). Na závěr řekni, jak vidíš budoucnost technologií.',
     sampleAnswer:
       'Technology plays a huge role in my daily life. I use my smartphone for everything — communication, studying, entertainment and even navigation. The internet has made it easy to find information and connect with people around the world. However, there are also risks. Many people are addicted to social media and spend hours scrolling instead of doing something productive. Cyberbullying and privacy issues are growing problems too. I think artificial intelligence is the most exciting technology of our time — it can help in medicine, science and education. But we need to be careful about how it is used. I believe that in the future technology will solve many problems, but we must always use it responsibly.',
   },
@@ -811,7 +811,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
     icon: '📱',
     level: 'B1',
     introduction:
-      'Téma médií zahrnuje tradiční média (noviny, TV, rádio) i nová média (internet, sociální sítě, podcasty). Měli byste diskutovat o vlivu médií na společnost a o problému fake news.',
+      'Téma médií zahrnuje tradiční média (noviny, TV, rádio) i nová média (internet, sociální sítě, podcasty). Připrav si, co řekneš o vlivu médií na společnost a o problému fake news.',
     keyVocabulary: [
       { en: 'newspaper', cs: 'noviny' },
       { en: 'broadcast', cs: 'vysílání' },
@@ -819,7 +819,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       { en: 'headline', cs: 'titulek' },
       { en: 'advertising', cs: 'reklama' },
       { en: 'fake news', cs: 'falešné zprávy' },
-      { en: 'tabloid', cs: 'bulvární tisk' },
+      { en: 'tabloid', cs: 'bulvární noviny' },
       { en: 'breaking news', cs: 'mimořádná zpráva' },
       { en: 'podcast', cs: 'podcast' },
       { en: 'streaming', cs: 'streamování' },
@@ -844,7 +844,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
     ],
     sampleQuestions: [
       'How do you usually get your news?',
-      'Do you read newspapers or prefer online news?',
+      'Do you read newspapers or do you prefer online news?',
       'What do you think about social media?',
       'How can you recognise fake news?',
       'Do you think advertising is a positive or negative thing?',
@@ -855,18 +855,18 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       'Should there be limits on freedom of speech on the internet?',
     ],
     structureHintCs:
-      'Popište, jaká média sledujete (TV, internet, sociální sítě). Porovnejte tradiční a nová média. Mluvte o problému fake news a o mediální gramotnosti. Na závěr řekněte, jaký vliv mají média na mládež.',
+      'Popiš, jaká média sleduješ (TV, internet, sociální sítě). Porovnej tradiční a nová média. Mluv o problému fake news a o mediální gramotnosti. Na závěr řekni, jaký vliv mají média na mládež.',
     sampleAnswer:
       'I get most of my news from the internet and social media. I rarely read printed newspapers or watch TV news — I prefer to choose what I read online. I follow several news websites and I also listen to podcasts about technology and current events. I think social media has completely changed communication. It is great for staying in touch with friends, but it also spreads fake news very quickly. I believe that media literacy should be taught at school so that young people learn how to verify information and think critically. Traditional media like newspapers are losing popularity, but they still play an important role in serious journalism. Freedom of the press is essential, but with freedom comes responsibility.',
   },
   {
     id: 'conv_16',
     titleCs: 'Kultura a umění',
-    titleEn: 'Culture and Arts',
+    titleEn: 'Culture and the Arts',
     icon: '🎭',
     level: 'B1',
     introduction:
-      'Téma kultury zahrnuje literaturu, divadlo, výtvarné umění, muzea a kulturní akce. Měli byste umět hovořit o české kultuře, významných umělcích a o svém vztahu ke kultuře.',
+      'Téma kultury zahrnuje literaturu, divadlo, výtvarné umění, muzea a kulturní akce. Nauč se mluvit o české kultuře, významných umělcích a o svém vztahu ke kultuře.',
     keyVocabulary: [
       { en: 'exhibition', cs: 'výstava' },
       { en: 'gallery', cs: 'galerie' },
@@ -887,12 +887,12 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
     ],
     usefulPhrases: [
       { en: 'The Czech Republic has a rich cultural heritage.', cs: 'Česká republika má bohaté kulturní dědictví.' },
-      { en: 'I enjoy visiting museums and galleries.', cs: 'Rád/a navštěvuji muzea a galerie.' },
+      { en: 'I enjoy visiting museums and galleries.', cs: 'Baví mě chodit do muzeí a galerií.' },
       { en: 'Prague is known for its beautiful architecture.', cs: 'Praha je známá svou krásnou architekturou.' },
       { en: 'My favourite Czech writer is Karel Čapek.', cs: 'Můj oblíbený český spisovatel je Karel Čapek.' },
       { en: 'I think culture makes our lives richer.', cs: 'Myslím, že kultura obohacuje naše životy.' },
-      { en: 'I went to the theatre last month and it was amazing.', cs: 'Minulý měsíc jsem byl/a v divadle a bylo to úžasné.' },
-      { en: 'Street art is becoming more popular.', cs: 'Street art se stává stále populárnější.' },
+      { en: 'We went to the theatre last month and it was amazing.', cs: 'Minulý měsíc jsme byli v divadle a bylo to úžasné.' },
+      { en: 'Street art is becoming more popular.', cs: 'Street art je čím dál populárnější.' },
       { en: 'Literature helps us understand different perspectives.', cs: 'Literatura nám pomáhá pochopit různé úhly pohledu.' },
       { en: 'I prefer modern art to classical art.', cs: 'Dávám přednost modernímu umění před klasickým.' },
       { en: 'Culture is an important part of national identity.', cs: 'Kultura je důležitou součástí národní identity.' },
@@ -910,7 +910,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       'What is the difference between high culture and pop culture?',
     ],
     structureHintCs:
-      'Popište, jaký máte vztah ke kultuře (divadlo, knihy, galerie). Zmiňte významné české umělce (Čapek, Dvořák, Mucha). Porovnejte vysokou a populární kulturu. Na závěr řekněte, proč je kultura důležitá.',
+      'Popiš, jaký máš vztah ke kultuře (divadlo, knihy, galerie). Zmiň významné české umělce (Čapek, Dvořák, Mucha). Porovnej vysokou a populární kulturu. Na závěr řekni, proč je kultura důležitá.',
     sampleAnswer:
       'Culture is an important part of my life. I enjoy reading books, going to the cinema and visiting museums. The Czech Republic has a very rich cultural history — we have famous writers like Karel Čapek and the Prague-born Franz Kafka, composers like Antonín Dvořák and Bedřich Smetana, and artists like Alfons Mucha. Prague itself is like an open-air museum with its Gothic, Baroque and Art Nouveau architecture. I go to the cinema about once a month and I try to visit an exhibition or gallery when I travel. I think it is important to support culture because it helps us understand the world and connects people. I prefer modern art because it often makes you think, but I can also appreciate classical masterpieces.',
   },
@@ -921,9 +921,9 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
     icon: '🎄',
     level: 'A2',
     introduction:
-      'Toto téma se zaměřuje na české svátky a tradice (Vánoce, Velikonoce) a na jejich porovnání se zvyky v anglicky mluvících zemích. Měli byste znát specifické české tradice.',
+      'Toto téma se zaměřuje na české svátky a tradice (Vánoce, Velikonoce) a na jejich porovnání se zvyky v anglicky mluvících zemích. Nauč se popsat typické české tradice.',
     keyVocabulary: [
-      { en: 'Christmas Eve', cs: 'Štědrý večer' },
+      { en: 'Christmas Eve', cs: 'Štědrý den / Štědrý večer' },
       { en: 'Easter', cs: 'Velikonoce' },
       { en: 'New Year\'s Eve', cs: 'Silvestr' },
       { en: 'Advent', cs: 'advent' },
@@ -942,7 +942,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
     ],
     usefulPhrases: [
       { en: 'Christmas is the most important holiday in the Czech Republic.', cs: 'Vánoce jsou nejdůležitějším svátkem v ČR.' },
-      { en: 'We celebrate Christmas Eve on the 24th of December.', cs: 'Štědrý večer slavíme 24. prosince.' },
+      { en: 'We celebrate Christmas on the 24th of December.', cs: 'Vánoce slavíme 24. prosince.' },
       { en: 'The traditional Czech Christmas dinner is carp and potato salad.', cs: 'Tradiční česká vánoční večeře je kapr s bramborovým salátem.' },
       { en: 'In the Czech Republic presents are brought by Baby Jesus.', cs: 'V ČR nosí dárky Ježíšek.' },
       { en: 'Easter in the Czech Republic is different from Easter in England.', cs: 'Velikonoce v ČR se liší od Velikonoc v Anglii.' },
@@ -965,9 +965,9 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       'How do you think Czech traditions have changed?',
     ],
     structureHintCs:
-      'Popište hlavní české svátky (Vánoce, Velikonoce, Silvestr). Vysvětlete typické tradice (kapr, pomlázka, Ježíšek). Porovnejte s anglosaským světem (Santa, Thanksgiving). Řekněte, co tradice znamenají pro vás.',
+      'Popiš hlavní české svátky (Vánoce, Velikonoce, Silvestr). Vysvětli typické tradice (kapr, pomlázka, Ježíšek). Porovnej je s anglosaským světem (Santa, Thanksgiving). Řekni, co tradice znamenají pro tebe.',
     sampleAnswer:
-      'The most important Czech holiday is Christmas. We celebrate Christmas Eve on 24th December. The traditional dinner is fried carp with potato salad. After dinner we open presents, which are brought by Baby Jesus — not Santa Claus like in the UK or the USA. We also have interesting traditions like cutting an apple in half to predict the future. Czech Easter is quite unique too — on Easter Monday boys go from house to house and gently whip girls with a decorated willow stick called pomlázka. The girls give them painted eggs and sweets in return. I also enjoy New Year\'s Eve, when people have parties and watch fireworks at midnight. I think traditions are important because they bring families together and keep our cultural identity alive.',
+      'The most important Czech holiday is Christmas. We celebrate it on Christmas Eve, 24th December. The traditional dinner is fried carp with potato salad. After dinner we open presents, which are brought by Baby Jesus — not by Santa Claus as in the UK or the USA. We also have interesting traditions like cutting an apple in half to predict the future. Czech Easter is quite unique too — on Easter Monday boys go from house to house and gently whip girls with a decorated willow stick called a pomlázka. The girls give them painted eggs and sweets in return. I also enjoy New Year\'s Eve, when people have parties and watch fireworks at midnight. I think traditions are important because they bring families together and keep our cultural identity alive.',
   },
   {
     id: 'conv_18',
@@ -976,7 +976,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
     icon: '🇨🇿',
     level: 'B1',
     introduction:
-      'Měli byste umět představit svou zemi — geografii, historii, politiku, ekonomiku, významná města a slavné osobnosti. Toto je jedno z náročnějších témat, protože vyžaduje hodně faktů.',
+      'Nauč se představit svou zemi — geografii, historii, politiku, ekonomiku, významná města a slavné osobnosti. Je to jedno z náročnějších témat, protože vyžaduje hodně faktů.',
     keyVocabulary: [
       { en: 'landlocked', cs: 'vnitrozemský' },
       { en: 'capital city', cs: 'hlavní město' },
@@ -1021,7 +1021,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       'Would you recommend the Czech Republic to a foreign visitor?',
     ],
     structureHintCs:
-      'Začněte základními fakty (poloha, rozloha, obyvatelstvo, hlavní město). Pak stručně zmiňte historii (Československo, sametová revoluce). Popište zajímavá místa a slavné osobnosti. Na závěr řekněte, na co jste jako Čech/Češka hrdý/á.',
+      'Začni základními fakty (poloha, rozloha, obyvatelstvo, hlavní město). Pak stručně zmiň historii (Československo, sametová revoluce). Popiš zajímavá místa a slavné osobnosti. Na závěr řekni, čeho si na své zemi nejvíc vážíš.',
     sampleAnswer:
       'The Czech Republic is a small landlocked country in Central Europe. It borders Germany, Poland, Slovakia and Austria. The capital city is Prague, which is one of the most beautiful cities in Europe with its famous Charles Bridge, Prague Castle and Old Town Square. The country has almost eleven million people and our currency is the Czech crown. The Czech Republic became independent in 1993 after the peaceful split of Czechoslovakia. Before that, the Velvet Revolution in 1989 ended over forty years of communist rule. Our country is famous for its beer, castles, and cultural heritage. We have many UNESCO World Heritage Sites. I am proud of famous Czechs like the writer Karel Čapek and the former president Václav Havel, who fought for democracy and freedom.',
   },
@@ -1032,7 +1032,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
     icon: '🇬🇧',
     level: 'B1',
     introduction:
-      'Měli byste znát základní fakta o Velké Británii, USA, Austrálii, Kanadě a případně dalších anglicky mluvících zemích. Zaměřte se na geografii, kulturu a zajímavosti.',
+      'Nauč se základní fakta o Velké Británii, USA, Austrálii, Kanadě a případně dalších anglicky mluvících zemích. Zaměř se na geografii, kulturu a zajímavosti.',
     keyVocabulary: [
       { en: 'the United Kingdom', cs: 'Spojené království' },
       { en: 'the United States', cs: 'Spojené státy' },
@@ -1058,8 +1058,8 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       { en: 'English is spoken as a first language in many countries.', cs: 'Angličtinou se jako mateřským jazykem mluví v mnoha zemích.' },
       { en: 'The USA has fifty states and the capital is Washington, D.C.', cs: 'USA mají padesát států a hlavním městem je Washington, D.C.' },
       { en: 'Australia is both a continent and a country.', cs: 'Austrálie je zároveň kontinent i země.' },
-      { en: 'Canada is known for its beautiful nature and friendly people.', cs: 'Kanada je známá krásnou přírodou a přátelskými lidmi.' },
-      { en: 'I would love to visit New York one day.', cs: 'Jednou bych rád/a navštívil/a New York.' },
+      { en: 'Canada is known for its beautiful scenery and friendly people.', cs: 'Kanada je známá krásnou přírodou a přátelskými lidmi.' },
+      { en: 'I would love to visit New York one day.', cs: 'Jednou se chci podívat do New Yorku.' },
       { en: 'British and American English have some differences.', cs: 'Britská a americká angličtina se v některých věcech liší.' },
       { en: 'The UK is a constitutional monarchy.', cs: 'Spojené království je konstituční monarchie.' },
     ],
@@ -1076,7 +1076,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       'Can you compare the UK and the Czech Republic?',
     ],
     structureHintCs:
-      'Vyberte si dvě až tři země a popište je (poloha, hlavní město, zajímavosti). Porovnejte britskou a americkou angličtinu. Řekněte, kterou zemi byste chtěli navštívit a proč. Na závěr zmiňte, proč je angličtina důležitá.',
+      'Vyber si dvě až tři země a popiš je (poloha, hlavní město, zajímavosti). Porovnej britskou a americkou angličtinu. Řekni, kterou zemi chceš navštívit a proč. Na závěr zmiň, proč je angličtina důležitá.',
     sampleAnswer:
       'English is spoken in many countries around the world. The most important English-speaking countries are the United Kingdom, the United States, Canada, Australia and New Zealand. The UK is made up of four parts — England, Scotland, Wales and Northern Ireland. London is the capital and it is famous for landmarks like Big Ben, the Tower of London and Buckingham Palace. The UK is a constitutional monarchy. The USA is a much larger country with 50 states. It is known for Hollywood, Silicon Valley, and cities like New York and Los Angeles. I would love to visit the USA because of its diversity and national parks. I think English is incredibly important as a global language — it is used in business, science, technology and travel.',
   },
@@ -1087,7 +1087,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
     icon: '🏘️',
     level: 'A2',
     introduction:
-      'Připravte si popis svého města nebo regionu. Měli byste umět mluvit o poloze, historii, zajímavostech, kulturním životě a o tom, co se vám na vašem městě líbí a nelíbí.',
+      'Připrav si popis svého města nebo regionu. Nauč se mluvit o poloze, historii, zajímavostech, kulturním životě a o tom, co se ti na tvém městě líbí a nelíbí.',
     keyVocabulary: [
       { en: 'be located', cs: 'nacházet se' },
       { en: 'inhabitants / population', cs: 'obyvatelé / populace' },
@@ -1110,12 +1110,12 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       { en: 'I live in a small town in South Moravia.', cs: 'Bydlím v malém městě na jižní Moravě.' },
       { en: 'My town has about fifty thousand inhabitants.', cs: 'Moje město má asi padesát tisíc obyvatel.' },
       { en: 'The town square is the centre of social life.', cs: 'Městské náměstí je centrem společenského života.' },
-      { en: 'There are many historical buildings in my town.', cs: 'V mém městě je mnoho historických budov.' },
+      { en: 'There are many historic buildings in my town.', cs: 'V mém městě je mnoho historických budov.' },
       { en: 'I like my town because it is quiet and safe.', cs: 'Líbí se mi moje město, protože je klidné a bezpečné.' },
       { en: 'The main problem is the lack of job opportunities.', cs: 'Hlavním problémem je nedostatek pracovních příležitostí.' },
       { en: 'My region is famous for its wine production.', cs: 'Můj kraj je známý produkcí vína.' },
-      { en: 'I would like to move to a bigger city after I finish school.', cs: 'Po maturitě bych se chtěl/a přestěhovat do většího města.' },
-      { en: 'There is not much to do for young people here.', cs: 'Pro mladé tu není moc co dělat.' },
+      { en: 'I would like to move to a bigger city after I finish school.', cs: 'Až dokončím školu, chci se přestěhovat do většího města.' },
+      { en: 'There is not much for young people to do here.', cs: 'Pro mladé tu není moc co dělat.' },
       { en: 'My town has a rich history dating back to the Middle Ages.', cs: 'Moje město má bohatou historii sahající do středověku.' },
     ],
     sampleQuestions: [
@@ -1131,9 +1131,9 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       'Can you compare your town with Prague?',
     ],
     structureHintCs:
-      'Začněte základními údaji (poloha, velikost, počet obyvatel). Popište zajímavá místa a historii. Řekněte, co se vám líbí a co ne. Na závěr řekněte, jestli tam chcete zůstat nebo se přestěhovat.',
+      'Začni základními údaji (poloha, velikost, počet obyvatel). Popiš zajímavá místa a historii. Řekni, co se ti líbí a co ne. Na závěr řekni, jestli tam chceš zůstat, nebo se přestěhovat.',
     sampleAnswer:
-      'I live in Olomouc, a beautiful city in central Moravia. It has about one hundred thousand inhabitants and it is the sixth largest city in the Czech Republic. Olomouc has a rich history — the Holy Trinity Column in the main square is a UNESCO World Heritage Site. The city has a lovely old town with Baroque architecture, many churches and a large university. I like living here because it is big enough to have everything I need — shops, cinemas, restaurants and good public transport — but it is also calm and safe. The main disadvantage is that there are fewer job opportunities compared to Prague. In my free time I like walking along the river or visiting the local parks. I would recommend Olomouc to any visitor.',
+      'I live in Olomouc, a beautiful city in central Moravia. It has about one hundred thousand inhabitants and it is the sixth largest city in the Czech Republic. Olomouc has a rich history — the Holy Trinity Column in the main square is a UNESCO World Heritage Site. The city has a lovely old town with Baroque architecture, many churches and a large university. I like living here because it is big enough to have everything I need — shops, cinemas, restaurants and good public transport — but it is also calm and safe. The main disadvantage is that there are fewer job opportunities than in Prague. In my free time I like walking along the river or visiting the local parks. I would recommend Olomouc to any visitor.',
   },
   {
     id: 'conv_21',
@@ -1142,7 +1142,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
     icon: '👗',
     level: 'A2',
     introduction:
-      'Téma módy zahrnuje oblékání, osobní styl, módní trendy a pohled na vzhled v dnešní společnosti. Buďte připraveni diskutovat o vlivu médií na to, jak vnímáme krásu.',
+      'Téma módy zahrnuje oblékání, osobní styl, módní trendy a pohled na vzhled v dnešní společnosti. Připrav se mluvit o vlivu médií na to, jak vnímáme krásu.',
     keyVocabulary: [
       { en: 'outfit', cs: 'oblečení / outfit' },
       { en: 'casual', cs: 'neformální' },
@@ -1165,13 +1165,13 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       { en: 'I prefer comfortable clothes to fashionable ones.', cs: 'Dávám přednost pohodlnému oblečení před módním.' },
       { en: 'I usually wear jeans and a T-shirt.', cs: 'Obvykle nosím džíny a tričko.' },
       { en: 'Fashion changes very quickly.', cs: 'Móda se mění velmi rychle.' },
-      { en: 'I don\'t think clothes define who you are.', cs: 'Nemyslím, že oblečení definuje, kdo jste.' },
+      { en: 'I don\'t think clothes define who you are.', cs: 'Nemyslím si, že oblečení určuje, kdo jsi.' },
       { en: 'Many young people are influenced by social media and celebrities.', cs: 'Mnoho mladých lidí je ovlivněno sociálními sítěmi a celebritami.' },
       { en: 'I think inner beauty is more important than appearance.', cs: 'Myslím, že vnitřní krása je důležitější než vzhled.' },
       { en: 'School uniforms have both advantages and disadvantages.', cs: 'Školní uniformy mají výhody i nevýhody.' },
       { en: 'Fast fashion is bad for the environment.', cs: 'Rychlá móda škodí životnímu prostředí.' },
       { en: 'I sometimes buy clothes from second-hand shops.', cs: 'Někdy si kupuji oblečení v second-handech.' },
-      { en: 'People should be accepted for who they are, not for how they look.', cs: 'Lidé by měli být přijímáni za to, jací jsou, ne jak vypadají.' },
+      { en: 'People should be accepted for who they are, not for how they look.', cs: 'Lidé by měli být přijímáni takoví, jací jsou, ne podle toho, jak vypadají.' },
     ],
     sampleQuestions: [
       'How would you describe your style?',
@@ -1186,9 +1186,9 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       'What is sustainable fashion and why does it matter?',
     ],
     structureHintCs:
-      'Popište svůj osobní styl oblékání. Řekněte, jestli sledujete módní trendy. Diskutujte o vlivu médií na vnímání krásy. Na závěr zmiňte problém fast fashion a téma udržitelné módy.',
+      'Popiš svůj osobní styl oblékání. Řekni, jestli sleduješ módní trendy. Mluv o vlivu médií na vnímání krásy. Na závěr zmiň problém fast fashion a téma udržitelné módy.',
     sampleAnswer:
-      'I would describe my style as casual and comfortable. I usually wear jeans, a T-shirt and trainers. I do not follow fashion trends closely, but I like to look neat and presentable. I think fashion is a form of self-expression, but it should not define who you are. Unfortunately, social media and celebrities set unrealistic beauty standards that can make young people feel insecure about their appearance. I believe that inner beauty and personality matter much more than looks. I also think we should pay attention to sustainable fashion — fast fashion produces a lot of waste and harms the environment. Buying second-hand clothes or choosing quality over quantity are simple ways to be more responsible. In my opinion, everyone should dress in whatever makes them feel confident.',
+      'I would describe my style as casual and comfortable. I usually wear jeans, a T-shirt and trainers. I do not follow fashion trends closely, but I like to look neat and presentable. I think fashion is a form of self-expression, but it should not define who you are. Unfortunately, social media and celebrities set unrealistic beauty standards that can make young people feel insecure about their appearance. I believe that inner beauty and personality matter much more than looks. I also think we should pay attention to sustainable fashion — fast fashion produces a lot of waste and harms the environment. Buying second-hand clothes and choosing quality over quantity are simple ways to be more responsible. In my opinion, everyone should dress in whatever makes them feel confident.',
   },
   {
     id: 'conv_22',
@@ -1197,10 +1197,10 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
     icon: '🤝',
     level: 'A2',
     introduction:
-      'Téma přátelství je velmi osobní. Měli byste umět mluvit o svých přátelích, o tom, co tvoří dobré přátelství, a porovnat přátelství s rodinnými vztahy. Zmiňte i vliv sociálních sítí na přátelství.',
+      'Téma přátelství je velmi osobní. Nauč se mluvit o svých přátelích a o tom, co tvoří dobré přátelství, a porovnat přátelství s rodinnými vztahy. Zmiň i vliv sociálních sítí na přátelství.',
     keyVocabulary: [
-      { en: 'best friend', cs: 'nejlepší přítel/přítelkyně' },
-      { en: 'acquaintance', cs: 'známý / známá' },
+      { en: 'best friend', cs: 'nejlepší kamarád' },
+      { en: 'acquaintance', cs: 'známý (člověk)' },
       { en: 'loyal', cs: 'věrný / loajální' },
       { en: 'honest', cs: 'upřímný' },
       { en: 'trustworthy', cs: 'důvěryhodný' },
@@ -1209,7 +1209,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       { en: 'jealousy', cs: 'žárlivost' },
       { en: 'gossip', cs: 'pomluvy / drby' },
       { en: 'forgive', cs: 'odpustit' },
-      { en: 'have in common', cs: 'mít společného' },
+      { en: 'have in common', cs: 'mít (něco) společného' },
       { en: 'sense of humour', cs: 'smysl pro humor' },
       { en: 'socialise', cs: 'stýkat se s lidmi' },
       { en: 'loneliness', cs: 'osamělost' },
@@ -1217,15 +1217,15 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       { en: 'childhood friend', cs: 'přítel z dětství' },
     ],
     usefulPhrases: [
-      { en: 'A true friend is always there for you.', cs: 'Pravý přítel je tu pro vás vždy.' },
+      { en: 'A true friend is always there for you.', cs: 'Pravý přítel je tu pro tebe vždycky.' },
       { en: 'I have known my best friend since primary school.', cs: 'Svého nejlepšího přítele znám od základní školy.' },
       { en: 'We have a lot in common.', cs: 'Máme hodně společného.' },
-      { en: 'Good friends accept you the way you are.', cs: 'Dobří přátelé vás přijímají takové, jací jste.' },
+      { en: 'Good friends accept you the way you are.', cs: 'Dobří přátelé nás přijímají takové, jací jsme.' },
       { en: 'Friendship requires trust and honesty.', cs: 'Přátelství vyžaduje důvěru a upřímnost.' },
       { en: 'Social media friends are not the same as real friends.', cs: 'Přátelé na sociálních sítích nejsou totéž co skuteční přátelé.' },
       { en: 'I can always count on my closest friends.', cs: 'Na své nejbližší přátele se mohu vždy spolehnout.' },
       { en: 'It is normal for friends to sometimes disagree.', cs: 'Je normální, že se přátelé někdy neshodnou.' },
-      { en: 'Quality of friendships matters more than quantity.', cs: 'Kvalita přátelství je důležitější než počet přátel.' },
+      { en: 'The quality of friendships matters more than the quantity.', cs: 'Kvalita přátelství je důležitější než počet přátel.' },
       { en: 'Making friends as an adult can be harder.', cs: 'Navazovat přátelství v dospělosti může být těžší.' },
     ],
     sampleQuestions: [
@@ -1241,9 +1241,9 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       'Is it easy or difficult for you to make new friends?',
     ],
     structureHintCs:
-      'Popište svého nejlepšího přítele (jak jste se poznali, co máte společného). Vysvětlete, co je důležité pro dobré přátelství. Zmiňte rozdíl mezi online a reálnými přáteli. Na závěr řekněte, co přátelství znamená pro vás.',
+      'Popiš svého nejlepšího kamaráda nebo kamarádku (jak jste se poznali, co máte společného). Vysvětli, co je důležité pro dobré přátelství. Zmiň rozdíl mezi online a skutečnými přáteli. Na závěr řekni, co přátelství znamená pro tebe.',
     sampleAnswer:
-      'My best friend is Tomáš. We have known each other since we were six years old. We met on the first day of primary school and we have been friends ever since. We have a lot in common — we both love football, video games and the same type of music. What I appreciate most about Tomáš is that he is honest, reliable and always makes me laugh. I think the most important qualities in a friend are loyalty, trust and a good sense of humour. Of course, friends sometimes disagree, but a true friendship can survive small conflicts. I believe real friendships are different from online connections — you can have hundreds of followers on social media, but only a few people who truly know you and care about you.',
+      'My best friend is Tomáš. We have known each other since we were six years old. We met on the first day of primary school and we have been friends ever since. We have a lot in common — we both love football, video games and the same type of music. What I appreciate most about Tomáš is that he is honest and reliable and always makes me laugh. I think the most important qualities in a friend are loyalty, trust and a good sense of humour. Of course, friends sometimes disagree, but a true friendship can survive small conflicts. I believe real friendships are different from online connections — you can have hundreds of followers on social media, but only a few people who truly know you and care about you.',
   },
   {
     id: 'conv_23',
@@ -1252,7 +1252,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
     icon: '🎬',
     level: 'A2',
     introduction:
-      'Toto téma kombinuje dvě oblíbené formy zábavy. Měli byste umět popsat své oblíbené žánry, interprety a filmy. Porovnejte kino a streaming, živé koncerty a poslech doma.',
+      'Toto téma kombinuje dvě oblíbené formy zábavy. Nauč se popsat své oblíbené žánry, interprety a filmy. Porovnej kino a streaming, živé koncerty a poslech doma.',
     keyVocabulary: [
       { en: 'genre', cs: 'žánr' },
       { en: 'director', cs: 'režisér' },
@@ -1274,9 +1274,9 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
     usefulPhrases: [
       { en: 'My favourite film genre is science fiction.', cs: 'Můj oblíbený filmový žánr je sci-fi.' },
       { en: 'I listen to music every day.', cs: 'Poslouchám hudbu každý den.' },
-      { en: 'I prefer watching films with subtitles rather than dubbed.', cs: 'Raději sleduji filmy s titulky než dabované.' },
+      { en: 'I prefer films with subtitles to dubbed ones.', cs: 'Raději sleduji filmy s titulky než dabované.' },
       { en: 'Music helps me relax and concentrate.', cs: 'Hudba mi pomáhá relaxovat a soustředit se.' },
-      { en: 'I went to an amazing concert last month.', cs: 'Minulý měsíc jsem byl/a na úžasném koncertě.' },
+      { en: 'We went to an amazing concert last month.', cs: 'Minulý měsíc jsme byli na úžasném koncertě.' },
       { en: 'Czech cinema has produced many excellent films.', cs: 'Česká kinematografie dala vzniknout mnoha vynikajícím filmům.' },
       { en: 'I watch films on Netflix almost every evening.', cs: 'Filmy na Netflixu sleduji skoro každý večer.' },
       { en: 'Live music has a completely different atmosphere.', cs: 'Živá hudba má úplně jinou atmosféru.' },
@@ -1293,10 +1293,10 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       'How has the music industry changed because of the internet?',
       'Who is your favourite musician or band?',
       'Do you watch films in English?',
-      'What is the last film you saw and did you like it?',
+      'What was the last film you saw and did you like it?',
     ],
     structureHintCs:
-      'Popište své hudební preference (žánry, interpreti, jak často posloucháte). Pak mluvte o filmech (oblíbený žánr, film). Porovnejte kino a streaming, živý koncert a poslech. Na závěr zmiňte českou hudbu/film.',
+      'Popiš své hudební preference (žánry, interpreti, jak často posloucháš). Pak mluv o filmech (oblíbený žánr, film). Porovnej kino a streaming, živý koncert a poslech doma. Na závěr zmiň českou hudbu nebo film.',
     sampleAnswer:
       'Music and film are a big part of my life. I listen to music every day — mostly rock and indie, but I also enjoy pop and electronic music. My favourite band is Imagine Dragons. I play the guitar and I hope to form a band with my friends. As for films, I love science fiction and thrillers. My favourite film is Interstellar because of its amazing story and music. I usually watch films on Netflix, but I also enjoy going to the cinema with friends. I prefer watching films in English with Czech subtitles because it helps me improve my English. Czech cinema also has a lot to offer — I recommend the films of Jan Svěrák, especially Kolya, which won an Oscar. I think streaming platforms have completely changed how we consume entertainment.',
   },
@@ -1307,7 +1307,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
     icon: '🌐',
     level: 'B1',
     introduction:
-      'Toto náročnější téma vyžaduje diskuzi o globálních problémech — chudoba, války, rasismus, terorismus, drogy, kriminalita. Měli byste umět vyjádřit svůj názor a navrhnout řešení.',
+      'Toto náročnější téma vyžaduje diskuzi o globálních problémech — chudoba, války, rasismus, terorismus, drogy, kriminalita. Nauč se vyjádřit svůj názor a navrhnout řešení.',
     keyVocabulary: [
       { en: 'poverty', cs: 'chudoba' },
       { en: 'inequality', cs: 'nerovnost' },
@@ -1315,7 +1315,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       { en: 'racism', cs: 'rasismus' },
       { en: 'discrimination', cs: 'diskriminace' },
       { en: 'refugee', cs: 'uprchlík' },
-      { en: 'crime', cs: 'zločin' },
+      { en: 'crime', cs: 'zločin / kriminalita' },
       { en: 'violence', cs: 'násilí' },
       { en: 'drug abuse', cs: 'zneužívání drog' },
       { en: 'homelessness', cs: 'bezdomovectví' },
@@ -1332,7 +1332,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       { en: 'Wars and conflicts force millions of people to leave their homes.', cs: 'Války a konflikty nutí miliony lidí opustit své domovy.' },
       { en: 'I think education is the best way to fight poverty.', cs: 'Myslím, že vzdělání je nejlepší zbraň proti chudobě.' },
       { en: 'Drug addiction is a growing problem among young people.', cs: 'Drogová závislost je rostoucí problém mezi mladými.' },
-      { en: 'We should all be more tolerant of different cultures.', cs: 'Měli bychom být tolerantnější k jiným kulturám.' },
+      { en: 'We should all be more tolerant of different cultures.', cs: 'Všichni bychom měli být tolerantnější k jiným kulturám.' },
       { en: 'Cyberbullying has become a serious issue.', cs: 'Kyberšikana se stala vážným problémem.' },
       { en: 'Governments need to do more to help homeless people.', cs: 'Vlády musí udělat více pro pomoc bezdomovcům.' },
       { en: 'Climate change affects the whole planet.', cs: 'Změna klimatu ovlivňuje celou planetu.' },
@@ -1352,7 +1352,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       'What problems do young people in the Czech Republic face?',
     ],
     structureHintCs:
-      'Vyjmenujte hlavní globální problémy (chudoba, války, klima, rasismus). Vyberte jeden a rozveďte ho podrobněji. Rozeberte příčiny a možná řešení. Na závěr řekněte, co může udělat každý jednotlivec.',
+      'Vyjmenuj hlavní globální problémy (chudoba, války, klima, rasismus). Vyber si jeden a rozveď ho podrobněji. Rozeber příčiny a možná řešení. Na závěr řekni, co může udělat každý jednotlivec.',
     sampleAnswer:
       'There are many serious problems in the world today. I think the biggest ones are climate change, poverty and armed conflicts. Millions of people live in extreme poverty without access to clean water, food or education. Wars in different parts of the world force people to become refugees. Racism and discrimination are still present in many societies. In the Czech Republic, issues like drug abuse, cyberbullying and corruption are also concerning. I believe that education is the key to solving many of these problems. When people are educated, they are more tolerant, more aware and more able to improve their lives. Everyone can contribute by being kind, volunteering, supporting charities, and speaking up against injustice. We cannot solve everything, but every small action counts.',
   },
@@ -1363,7 +1363,7 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
     icon: '🚀',
     level: 'A2',
     introduction:
-      'Toto téma je osobní a zaměřuje se na vaše plány po maturitě — studium, práce, cestování, rodina. Zkoušející chce slyšet vaše konkrétní plány i obecnější úvahy o budoucnosti.',
+      'Toto téma je osobní a zaměřuje se na tvé plány po maturitě — studium, práce, cestování, rodina. Zkoušející chce slyšet tvé konkrétní plány i obecnější úvahy o budoucnosti.',
     keyVocabulary: [
       { en: 'ambition', cs: 'ambice' },
       { en: 'goal', cs: 'cíl' },
@@ -1379,21 +1379,21 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       { en: 'decision', cs: 'rozhodnutí' },
       { en: 'gap year', cs: 'rok pauzy' },
       { en: 'settle down', cs: 'usadit se' },
-      { en: 'earn a living', cs: 'vydělávat na živobytí' },
-      { en: 'bucket list', cs: 'seznam přání / věcí k zažití' },
+      { en: 'earn a living', cs: 'vydělávat si na živobytí' },
+      { en: 'bucket list', cs: 'seznam věcí, které chce člověk v životě zažít' },
     ],
     usefulPhrases: [
       { en: 'After the maturita I plan to study at university.', cs: 'Po maturitě plánuji studovat na vysoké škole.' },
       { en: 'My biggest dream is to travel around the world.', cs: 'Můj největší sen je cestovat kolem světa.' },
-      { en: 'I would like to find a job that I really enjoy.', cs: 'Rád/a bych našel/našla práci, která mě bude bavit.' },
+      { en: 'I would like to find a job that I really enjoy.', cs: 'Chci si najít práci, která mě bude opravdu bavit.' },
       { en: 'In five years I see myself working in IT.', cs: 'Za pět let se vidím, jak pracuji v IT.' },
-      { en: 'I want to be financially independent.', cs: 'Chci být finančně nezávislý/á.' },
-      { en: 'I am considering taking a gap year.', cs: 'Uvažuji o tom, že si vezmu rok pauzy.' },
+      { en: 'I want to be financially independent.', cs: 'Chci dosáhnout finanční nezávislosti.' },
+      { en: 'I am considering taking a gap year.', cs: 'Uvažuji o tom, že si dám rok pauzu.' },
       { en: 'I hope to have my own flat by the time I am thirty.', cs: 'Doufám, že do třiceti budu mít vlastní byt.' },
-      { en: 'I am not sure yet what I want to do.', cs: 'Zatím si nejsem jistý/á, co chci dělat.' },
+      { en: 'I am not sure yet what I want to do.', cs: 'Zatím nevím jistě, co chci dělat.' },
       { en: 'I think it is important to set goals and work towards them.', cs: 'Myslím, že je důležité si stanovit cíle a pracovat na nich.' },
-      { en: 'The future is uncertain but I am optimistic.', cs: 'Budoucnost je nejistá, ale jsem optimista.' },
-      { en: 'I would like to live abroad for a few years.', cs: 'Chtěl/a bych několik let žít v zahraničí.' },
+      { en: 'The future is uncertain but I am optimistic.', cs: 'Budoucnost je nejistá, ale dívám se na ni s optimismem.' },
+      { en: 'I would like to live abroad for a few years.', cs: 'Chci několik let žít v zahraničí.' },
     ],
     sampleQuestions: [
       'What are your plans after the maturita exam?',
@@ -1408,8 +1408,8 @@ export const CONVERSATION_TOPICS: ConversationTopic[] = [
       'Do you think young people today have more opportunities than their parents?',
     ],
     structureHintCs:
-      'Řekněte, co chcete dělat hned po maturitě (VŠ, práce, gap year). Popište své dlouhodobé cíle (kariéra, rodina, cestování). Zmiňte případné obavy o budoucnost. Na závěr řekněte, co je pro vás v životě nejdůležitější.',
+      'Řekni, co chceš dělat hned po maturitě (VŠ, práce, gap year). Popiš své dlouhodobé cíle (kariéra, rodina, cestování). Zmiň případné obavy z budoucnosti. Na závěr řekni, co je pro tebe v životě nejdůležitější.',
     sampleAnswer:
-      'After the maturita exam I plan to study computer science at university, hopefully in Brno or Prague. I am very interested in programming and I would like to work as a software developer in the future. Before university I am thinking about taking a gap year to travel and gain some work experience. My long-term goals are to find a job that I love, become financially independent and eventually start a family. I would also like to live abroad for a year or two — maybe in the UK or Germany — to improve my languages and experience a different culture. Of course, the future is unpredictable and plans can change. But I try to stay optimistic and work hard every day. I believe that if you set clear goals and never give up, you can achieve anything.',
+      'After the maturita exam I plan to study computer science at university, hopefully in Brno or Prague. I am very interested in programming and I would like to work as a software developer in the future. Before university I am thinking about taking a gap year to travel and gain some work experience. My long-term goals are to find a job that I love, become financially independent and eventually start a family. I would also like to live abroad for a year or two — maybe in the UK or Germany — to improve my language skills and experience a different culture. Of course, the future is unpredictable and plans can change. But I try to stay optimistic and work hard every day. I believe that if you set clear goals and never give up, you can achieve anything.',
   },
 ];

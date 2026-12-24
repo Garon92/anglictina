@@ -15,7 +15,7 @@ export const TRANSFORM_CATEGORIES: Record<string, string> = {
   passive: 'Trpný rod',
   conditionals: 'Podmínkové věty',
   reported: 'Nepřímá řeč',
-  comparisons: 'Stupňování / srovnání',
+  comparisons: 'Stupňování',
   modals: 'Modální slovesa',
   relative: 'Vztažné věty',
   purpose: 'Účelové věty',
@@ -33,7 +33,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: 'This house _____ in 1990.',
     category: 'passive',
     level: 'B1',
-    hintCs: 'Převeďte do trpného rodu.',
+    hintCs: 'Převeď do trpného rodu.',
   },
   {
     id: 'st02',
@@ -44,7 +44,8 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: 'My bike _____ yesterday.',
     category: 'passive',
     level: 'B1',
-    hintCs: 'Převeďte do trpného rodu v minulém čase.',
+    hintCs: 'Převeď do trpného rodu v minulém čase.',
+    alternatives: ['got stolen'],
   },
   {
     id: 'st03',
@@ -55,7 +56,8 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: 'English _____ all over the world.',
     category: 'passive',
     level: 'B1',
-    hintCs: 'Použijte trpný rod v přítomném čase.',
+    hintCs: 'Použij trpný rod v přítomném čase.',
+    alternatives: ['is spoken by people'],
   },
   {
     id: 'st04',
@@ -86,7 +88,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     keyWord: 'BEEN',
     answer: 'The project has already been finished.',
     gapAnswer: 'has already been finished',
-    prompt: 'The project _____ .',
+    prompt: 'The project _____.',
     category: 'passive',
     level: 'B1',
     hintCs: 'Trpný rod v předpřítomném čase.',
@@ -113,6 +115,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     category: 'passive',
     level: 'B1',
     hintCs: 'Trpný rod s modálním slovesem must.',
+    alternatives: ['has to be kept'],
   },
   {
     id: 'st09',
@@ -147,11 +150,11 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: '_____ a car, I wouldn\'t take the bus.',
     category: 'conditionals',
     level: 'B1',
-    hintCs: 'Druhá podmínková věta — nereálná podmínka v přítomnosti.',
+    hintCs: 'Druhá podmínková věta – nereálná podmínka v přítomnosti.',
   },
   {
     id: 'st12',
-    original: 'It\'s raining, so we can\'t go out.',
+    original: 'It\'s raining, so we won\'t go out.',
     keyWord: 'WOULD',
     answer: 'If it weren\'t raining, we would go out.',
     gapAnswer: 'we would go',
@@ -169,7 +172,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: '_____ hard, you will fail the exam.',
     category: 'conditionals',
     level: 'B1',
-    hintCs: 'První podmínková věta — reálná podmínka.',
+    hintCs: 'První podmínková věta – reálná podmínka.',
     alternatives: ['If you do not study'],
   },
   {
@@ -193,7 +196,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: 'If you didn\'t eat so much fast food, _____ sick.',
     category: 'conditionals',
     level: 'B1',
-    hintCs: 'Druhý kondicionál — wouldn\'t + infinitiv.',
+    hintCs: 'Druhý kondicionál – wouldn\'t + infinitiv.',
   },
   {
     id: 'st16',
@@ -204,7 +207,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: '_____ an umbrella, you will get wet.',
     category: 'conditionals',
     level: 'B1',
-    hintCs: 'Použijte unless místo if … not.',
+    hintCs: 'Použij unless místo if … not.',
   },
   {
     id: 'st17',
@@ -215,7 +218,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: '_____ water to 100°C, it boils.',
     category: 'conditionals',
     level: 'A2',
-    hintCs: 'Nultý kondicionál — obecná pravda.',
+    hintCs: 'Nultý kondicionál – obecná pravda.',
   },
   {
     id: 'st18',
@@ -238,7 +241,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: '_____ the answer, I could help you.',
     category: 'conditionals',
     level: 'B1',
-    hintCs: 'Druhý kondicionál — nereálná podmínka.',
+    hintCs: 'Druhý kondicionál – nereálná podmínka.',
   },
   {
     id: 'st20',
@@ -249,8 +252,8 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: '_____, we will miss the train.',
     category: 'conditionals',
     level: 'A2',
-    hintCs: 'První podmínková věta — přeuspořádejte větu.',
-    alternatives: ['If we do not hurry'],
+    hintCs: 'První podmínková věta – jen prohoď obě části věty.',
+    alternatives: ['Unless we hurry', 'If we don\'t hurry up'],
   },
 
   // ===== reported (8) =====
@@ -263,8 +266,8 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: 'She _____ tired.',
     category: 'reported',
     level: 'B1',
-    hintCs: 'Nepřímá řeč — posuňte čas dozadu.',
-    alternatives: ['said that she was'],
+    hintCs: 'Nepřímá řeč – posuň čas do minulosti.',
+    alternatives: ['said that she was', 'said she is', 'said that she is'],
   },
   {
     id: 'st22',
@@ -275,7 +278,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: 'He said _____ me the next day.',
     category: 'reported',
     level: 'B1',
-    hintCs: 'Nepřímá řeč — will → would.',
+    hintCs: 'Nepřímá řeč – will → would.',
     alternatives: ['that he would call'],
   },
   {
@@ -288,6 +291,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     category: 'reported',
     level: 'B1',
     hintCs: 'Nepřímá otázka s whether.',
+    alternatives: ['whether I like'],
   },
   {
     id: 'st24',
@@ -298,7 +302,8 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: 'Mum _____ touch the stove.',
     category: 'reported',
     level: 'B1',
-    hintCs: 'Nepřímý rozkaz — told + osoba + not to.',
+    hintCs: 'Nepřímý rozkaz – told + osoba + not to.',
+    alternatives: ["told me I mustn't", "told me that I mustn't"],
   },
   {
     id: 'st25',
@@ -309,8 +314,8 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: 'He said _____ to London.',
     category: 'reported',
     level: 'B1',
-    hintCs: 'Nepřímá řeč — present perfect → past perfect.',
-    alternatives: ['that he had never been'],
+    hintCs: 'Nepřímá řeč – present perfect → past perfect.',
+    alternatives: ['that he had never been', 'he has never been', 'that he has never been'],
   },
   {
     id: 'st26',
@@ -318,10 +323,11 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     keyWord: 'WHERE',
     answer: 'She asked him where he lived.',
     gapAnswer: 'where he lived',
-    prompt: 'She asked him _____ .',
+    prompt: 'She asked him _____.',
     category: 'reported',
     level: 'B1',
-    hintCs: 'Nepřímá otázka — přímý slovosled, posun času.',
+    hintCs: 'Nepřímá otázka – oznamovací slovosled, posun času.',
+    alternatives: ['where he lives'],
   },
   {
     id: 'st27',
@@ -332,7 +338,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: 'The boy said _____ very well.',
     category: 'reported',
     level: 'B1',
-    hintCs: 'Nepřímá řeč — can → could.',
+    hintCs: 'Nepřímá řeč – can → could.',
     alternatives: ['that he could swim'],
   },
   {
@@ -344,7 +350,8 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: 'She _____ her with her homework.',
     category: 'reported',
     level: 'B1',
-    hintCs: 'Nepřímá žádost — asked + osoba + to-infinitiv.',
+    hintCs: 'Nepřímá žádost – asked + osoba + to + infinitiv.',
+    alternatives: ['asked if I could help', 'asked me if I could help'],
   },
 
   // ===== comparisons (10) =====
@@ -357,7 +364,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: 'Peter _____ Tom.',
     category: 'comparisons',
     level: 'A2',
-    hintCs: 'Obrácené srovnání — použijte opačné přídavné jméno.',
+    hintCs: 'Obrácené srovnání – použij opačné přídavné jméno.',
   },
   {
     id: 'st30',
@@ -368,7 +375,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: 'Emma _____ student in the class.',
     category: 'comparisons',
     level: 'A2',
-    hintCs: 'Přeformulujte na superlativ.',
+    hintCs: 'Použij superlativ (3. stupeň).',
   },
   {
     id: 'st31',
@@ -390,7 +397,8 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: 'Driving is _____ flying.',
     category: 'comparisons',
     level: 'B1',
-    hintCs: 'Použijte vazbu not as … as.',
+    hintCs: 'Použij vazbu not as … as.',
+    alternatives: ['not so fast as'],
   },
   {
     id: 'st33',
@@ -401,7 +409,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: 'It is _____ sunset I have ever seen.',
     category: 'comparisons',
     level: 'B1',
-    hintCs: 'Superlativ — the most + přídavné jméno.',
+    hintCs: 'Superlativ – the most + přídavné jméno.',
   },
   {
     id: 'st34',
@@ -423,7 +431,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: 'John is _____ in the team.',
     category: 'comparisons',
     level: 'B1',
-    hintCs: 'Superlativ — the + -est.',
+    hintCs: 'Superlativ – the + -est.',
     alternatives: ['the fastest'],
   },
   {
@@ -446,7 +454,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: 'If _____, you will get better.',
     category: 'comparisons',
     level: 'B1',
-    hintCs: 'Přeformulujte „the more … the better“ jako podmínku.',
+    hintCs: 'Přeformuluj „the more … the better“ jako podmínku.',
   },
   {
     id: 'st38',
@@ -457,7 +465,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: 'He _____ he looks.',
     category: 'comparisons',
     level: 'A2',
-    hintCs: 'Přeformulujte pomocí komparativu.',
+    hintCs: 'Použij komparativ (2. stupeň).',
   },
 
   // ===== modals (8) =====
@@ -493,7 +501,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: 'He _____ the bus.',
     category: 'modals',
     level: 'B1',
-    hintCs: 'Might have + 3. tvar — možnost v minulosti.',
+    hintCs: 'Might have + 3. tvar – možnost v minulosti.',
   },
   {
     id: 'st42',
@@ -548,7 +556,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     gapAnswer: 'should see',
     prompt: 'You _____ a doctor.',
     category: 'modals',
-    level: 'A2',
+    level: 'B1',
     hintCs: 'Should = doporučení.',
   },
 
@@ -581,7 +589,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     keyWord: 'WHERE',
     answer: 'That is the café where we first met.',
     gapAnswer: 'where we first met',
-    prompt: 'That is the café _____ .',
+    prompt: 'That is the café _____.',
     category: 'relative',
     level: 'B1',
     hintCs: 'Vztažná věta s where pro místa.',
@@ -592,7 +600,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     keyWord: 'WHEN',
     answer: 'I remember the day when I started school.',
     gapAnswer: 'when I started school',
-    prompt: 'I remember the day _____ .',
+    prompt: 'I remember the day _____.',
     category: 'relative',
     level: 'B1',
     hintCs: 'Vztažná věta s when pro čas.',
@@ -617,7 +625,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: 'She is the girl _____ about.',
     category: 'relative',
     level: 'B1',
-    hintCs: 'Vztažná věta s who — předložka na konci.',
+    hintCs: 'Vztažná věta s who – předložka na konci.',
   },
   {
     id: 'st53',
@@ -625,7 +633,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     keyWord: 'WHY',
     answer: 'This is the reason why I left early.',
     gapAnswer: 'why I left early',
-    prompt: 'This is the reason _____ .',
+    prompt: 'This is the reason _____.',
     category: 'relative',
     level: 'B1',
     hintCs: 'Vztažná věta s why pro důvod.',
@@ -639,8 +647,8 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: 'The hotel _____ was very nice.',
     category: 'relative',
     level: 'B1',
-    hintCs: 'Vztažná věta s which — předložka na konci.',
-    alternatives: ['at which we stayed'],
+    hintCs: 'Vztažná věta s which – předložka na konci.',
+    alternatives: ['at which we stayed', 'which we stayed in', 'in which we stayed'],
   },
 
   // ===== purpose (8) =====
@@ -653,7 +661,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: 'She went to the shop _____ milk.',
     category: 'purpose',
     level: 'A2',
-    hintCs: 'Účelový infinitiv — to + sloveso.',
+    hintCs: 'Účelový infinitiv – to + sloveso.',
     alternatives: ['in order to buy', 'so as to buy'],
   },
   {
@@ -676,8 +684,8 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: 'I turned off my phone _____ be disturbed.',
     category: 'purpose',
     level: 'B1',
-    hintCs: 'Záporný účel — so as not to.',
-    alternatives: ['so that I wouldn\'t', 'so that I would not', 'so I wouldn\'t'],
+    hintCs: 'Záporný účel – so as not to.',
+    alternatives: ['so that I wouldn\'t', 'so that I couldn\'t', 'so I wouldn\'t'],
   },
   {
     id: 'st58',
@@ -713,7 +721,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     category: 'purpose',
     level: 'B1',
     hintCs: 'Účelová vedlejší věta se so that + can.',
-    alternatives: ['so she can', 'so that she could', 'so as to'],
+    alternatives: ['so she can', 'so as to', 'so that she will be able to', 'so she will be able to'],
   },
   {
     id: 'st61',
@@ -736,7 +744,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: 'They whispered _____ wake the baby.',
     category: 'purpose',
     level: 'B1',
-    hintCs: 'Záporný účel — in order not to.',
+    hintCs: 'Záporný účel – in order not to.',
   },
 
   // ===== mixed (8) =====
@@ -749,7 +757,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: 'She is _____ to drive.',
     category: 'mixed',
     level: 'B1',
-    hintCs: 'Přeformulujte too + adj na not + adj + enough.',
+    hintCs: 'Přeformuluj too + přídavné jméno na not + opačné přídavné jméno + enough.',
   },
   {
     id: 'st64',
@@ -760,7 +768,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: 'I _____ English for five years.',
     category: 'mixed',
     level: 'B1',
-    hintCs: 'Přeformulujte ago → for s předpřítomným průběhovým.',
+    hintCs: 'Místo ago použij for a předpřítomný průběhový čas.',
     alternatives: ['have been studying'],
   },
   {
@@ -772,7 +780,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: 'I _____ June.',
     category: 'mixed',
     level: 'B1',
-    hintCs: 'Přeformulujte „the last time“ na předpřítomný čas se since.',
+    hintCs: 'Přeformuluj „the last time“ na předpřítomný čas se since.',
     alternatives: ['have not seen her since'],
   },
   {
@@ -830,6 +838,7 @@ export const SENTENCE_TRANSFORMS: SentenceTransformExercise[] = [
     prompt: '_____, she finished the race.',
     category: 'mixed',
     level: 'B1',
-    hintCs: 'Přeformulujte despite + -ing na although + věta.',
+    hintCs: 'Přeformuluj despite + -ing na although + celou větu.',
+    alternatives: ['Although tired'],
   },
 ];

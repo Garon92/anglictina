@@ -1,4 +1,5 @@
 import { createStore } from '../kit';
+import type { VocabMode } from '../vocab/ask';
 
 /** Small per-device preferences for this app (localStorage `g92:anglictina:*`). */
 export const appStore = createStore('anglictina', {
@@ -8,12 +9,10 @@ export const appStore = createStore('anglictina', {
     appearanceMigrated: false,
     /** The old "read words aloud" switch was copied into the shared g92 "Předčítání" (voice). */
     voiceMigrated: false,
-    /** Vocabulary session direction. */
-    vocabDirection: 'en-cs' as 'en-cs' | 'cs-en' | 'mix',
-    /** Collapsed state of practice hub groups. */
-    collapsedGroups: [] as string[],
-    /** Last help dialog version seen. */
-    helpSeen: 0,
+    /** How word cards are asked. */
+    vocabDirection: 'en-cs' as VocabMode,
+    /** Last choice on each practice page (topic, level, kind of exercise, number of tasks). */
+    drills: {} as Record<string, { level?: string; topic?: string; mode?: string; count?: number }>,
     /** Exam: allow unlimited replays of recordings in practice mode. */
     examPracticeReplays: true,
   },

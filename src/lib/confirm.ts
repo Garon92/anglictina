@@ -1,6 +1,6 @@
 import { confirmDialog } from '../kit';
 
-export interface SafeConfirmOptions {
+interface SafeConfirmOptions {
   title: string;
   message?: string;
   confirmLabel?: string;

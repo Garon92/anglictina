@@ -8,10 +8,10 @@ type KeyMap = Record<string, () => void>;
  * (except for keys listed in `allowInInputs`, e.g. Enter).
  */
 export function useKeyboard(keyMap: KeyMap, enabled = true, allowInInputs: string[] = []) {
-  const mapRef = useRef(keyMap);
-  mapRef.current = keyMap;
-  const allowRef = useRef(allowInInputs);
-  allowRef.current = allowInInputs;
+  const latest = useRef({ keyMap, allowInInputs });
+  useEffect(() => {
+    latest.current = { keyMap, allowInInputs };
+  });
 
   useEffect(() => {
     if (!enabled) return;
@@ -21,10 +21,10 @@ export function useKeyboard(keyMap: KeyMap, enabled = true, allowInInputs: strin
       if (document.querySelector('dialog[open]')) return;
       const t = e.target as HTMLElement | null;
       const inField = !!t && (t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || t instanceof HTMLSelectElement || t.isContentEditable);
-      if (inField && !allowRef.current.includes(e.key)) return;
+      if (inField && !latest.current.allowInInputs.includes(e.key)) return;
       // Let buttons/links handle their own Enter/Space activation.
       if (!inField && (e.key === 'Enter' || e.key === ' ') && t && (t.tagName === 'BUTTON' || t.tagName === 'A')) return;
-      const action = mapRef.current[e.key] || mapRef.current[e.code];
+      const action = latest.current.keyMap[e.key] ?? latest.current.keyMap[e.code];
       if (action) {
         e.preventDefault();
         action();

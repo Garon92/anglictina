@@ -5,10 +5,10 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
   {
     id: 'wrt_01',
     type: 'email',
-    titleCs: 'Neformální email kamarádovi',
+    titleCs: 'Neformální e-mail kamarádovi',
     level: 'A2',
     structureCs:
-      'Struktura neformálního emailu:\n' +
+      'Struktura neformálního e-mailu:\n' +
       '1. Oslovení – neformální pozdrav (Hi, Hey, Dear + jméno)\n' +
       '2. Úvod – důvod psaní, reakce na předchozí zprávu\n' +
       '3. Hlavní část – 1–2 odstavce s informacemi, otázkami\n' +
@@ -17,10 +17,10 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
       'Délka: cca 100–150 slov (vždy dodrž rozsah uvedený v zadání). Používej zkrácené tvary (I\'m, don\'t) a neformální jazyk.',
     usefulPhrases: [
       { en: 'Hi / Hey [name],', cs: 'Ahoj [jméno],' },
-      { en: 'Thanks for your email.', cs: 'Díky za tvůj email.' },
+      { en: 'Thanks for your email.', cs: 'Díky za tvůj e-mail.' },
       { en: 'How are you doing?', cs: 'Jak se máš?' },
-      { en: 'I\'m writing to tell you about…', cs: 'Píšu ti, abych ti řekl/a o…' },
-      { en: 'Guess what!', cs: 'Hádej co!' },
+      { en: 'I\'m writing to tell you about…', cs: 'Píšu ti, protože ti chci říct o…' },
+      { en: 'Guess what!', cs: 'Představ si!' },
       { en: 'By the way,…', cs: 'Mimochodem…' },
       { en: 'Let me know what you think.', cs: 'Dej mi vědět, co si myslíš.' },
       { en: 'I can\'t wait to hear from you.', cs: 'Nemůžu se dočkat tvé odpovědi.' },
@@ -41,10 +41,10 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
   {
     id: 'wrt_02',
     type: 'email',
-    titleCs: 'Formální email škole',
+    titleCs: 'Formální e-mail škole',
     level: 'B1',
     structureCs:
-      'Struktura formálního emailu:\n' +
+      'Struktura formálního e-mailu:\n' +
       '1. Oslovení – formální (Dear Mr/Mrs/Ms + příjmení nebo Dear Sir/Madam)\n' +
       '2. Úvod – jasně uveď důvod psaní (I am writing to…)\n' +
       '3. Hlavní část – 1–2 odstavce s podrobnostmi, žádostí nebo dotazem\n' +
@@ -53,11 +53,11 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
       'Délka: cca 120–180 slov (vždy dodrž rozsah uvedený v zadání). Nepoužívej zkrácené tvary (piš I am, do not místo I\'m, don\'t).',
     usefulPhrases: [
       { en: 'Dear Mr/Mrs [surname],', cs: 'Vážený pane / Vážená paní [příjmení],' },
-      { en: 'I am writing to enquire about…', cs: 'Píšu, abych se informoval/a o…' },
-      { en: 'I would like to ask for information regarding…', cs: 'Rád/a bych požádal/a o informace ohledně…' },
-      { en: 'I am a student at… and I am interested in…', cs: 'Jsem student/ka na… a zajímá mě…' },
-      { en: 'Could you please let me know…', cs: 'Mohl/a byste mi prosím sdělit…' },
-      { en: 'I would be grateful if you could…', cs: 'Byl/a bych vděčný/á, kdybyste mohl/a…' },
+      { en: 'I am writing to enquire about…', cs: 'Píšu vám s dotazem ohledně…' },
+      { en: 'I would like to ask for information regarding…', cs: 'Dovoluji si vás požádat o informace ohledně…' },
+      { en: 'I am a student at… and I am interested in…', cs: 'Studuji na… a zajímá mě…' },
+      { en: 'Could you please let me know…', cs: 'Můžete mi prosím sdělit…' },
+      { en: 'I would be grateful if you could…', cs: 'Velmi by mi pomohlo, kdybyste…' },
       { en: 'I am looking forward to your reply.', cs: 'Těším se na vaši odpověď.' },
       { en: 'Thank you in advance for your help.', cs: 'Předem děkuji za vaši pomoc.' },
       { en: 'Yours sincerely,', cs: 'S pozdravem (když adresáta oslovuješ jménem, např. Dear Mrs Johnson)' },
@@ -78,24 +78,24 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
   {
     id: 'wrt_03',
     type: 'email',
-    titleCs: 'Email se stížností',
+    titleCs: 'E-mail se stížností',
     level: 'B1',
     structureCs:
-      'Struktura emailu se stížností:\n' +
+      'Struktura e-mailu se stížností:\n' +
       '1. Oslovení – formální (Dear Sir/Madam nebo Dear + jméno)\n' +
       '2. Úvod – uveď důvod stížnosti a kdy/kde se problém stal\n' +
       '3. Hlavní část – popiš problém podrobně, uveď konkrétní fakta\n' +
       '4. Požadavek – jasně řekni, co očekáváš (vrácení peněz, výměna, omluva)\n' +
       '5. Závěr – zdvořilý, ale důrazný tón\n' +
-      'Délka: cca 120–180 slov (vždy dodrž rozsah uvedený v zadání). Buď zdvořilý/á, ale jasný/á. Nepoužívej zkrácené tvary. Dear Sir/Madam → Yours faithfully, Dear Mr/Ms + příjmení → Yours sincerely.',
+      'Délka: cca 120–180 slov (vždy dodrž rozsah uvedený v zadání). Piš zdvořile, ale jasně. Nepoužívej zkrácené tvary. Dear Sir/Madam → Yours faithfully, Dear Mr/Ms + příjmení → Yours sincerely.',
     usefulPhrases: [
-      { en: 'I am writing to complain about…', cs: 'Píšu, abych si stěžoval/a na…' },
-      { en: 'I am writing to express my dissatisfaction with…', cs: 'Píšu, abych vyjádřil/a svou nespokojenost s…' },
-      { en: 'I purchased/ordered… on [date].', cs: 'Zakoupil/a / Objednal/a jsem… dne [datum].' },
+      { en: 'I am writing to complain about…', cs: 'Obracím se na vás se stížností na…' },
+      { en: 'I am writing to express my dissatisfaction with…', cs: 'Chci tímto vyjádřit svou nespokojenost s…' },
+      { en: 'I purchased/ordered… on [date].', cs: 'Zboží… bylo zakoupeno/objednáno dne [datum].' },
       { en: 'Unfortunately, the product was…', cs: 'Produkt byl bohužel…' },
-      { en: 'This is not what I expected.', cs: 'To jsem nečekal/a.' },
-      { en: 'I would like to request a full refund.', cs: 'Rád/a bych požádal/a o plné vrácení peněz.' },
-      { en: 'I would appreciate it if you could resolve this matter.', cs: 'Ocenil/a bych, kdybyste tuto záležitost vyřešili.' },
+      { en: 'This is not what I expected.', cs: 'Neodpovídá to mému očekávání.' },
+      { en: 'I would like to request a full refund.', cs: 'Žádám o vrácení celé částky.' },
+      { en: 'I would appreciate it if you could resolve this matter.', cs: 'Ocením, když tuto záležitost vyřešíte.' },
       { en: 'I expect to hear from you within…', cs: 'Očekávám vaši odpověď do…' },
       { en: 'If the problem is not resolved, I will…', cs: 'Pokud nebude problém vyřešen, budu…' },
       { en: 'I look forward to your prompt response.', cs: 'Těším se na vaši brzkou odpověď.' },
@@ -105,7 +105,7 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
       'I am writing to complain about a pair of headphones I ordered from your online shop on 5th January. ' +
       'The order number is 4821.\n\n' +
       'When I received the package, I noticed that the headphones were damaged. The left earpiece does not ' +
-      'work at all, and there is a visible crack on the headband. Furthermore, the headphones I received were black, ' +
+      'work at all, and there is a visible crack in the headband. Furthermore, the headphones I received were black, ' +
       'but I had ordered white ones. This is not what I expected from your company.\n\n' +
       'I would like to request either a replacement or a full refund. I have attached photos of the damaged ' +
       'product for your reference. I would appreciate it if you could resolve this matter as soon as possible.\n\n' +
@@ -116,10 +116,10 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
   {
     id: 'wrt_04',
     type: 'email',
-    titleCs: 'Email s pozvánkou',
+    titleCs: 'E-mail s pozvánkou',
     level: 'A2',
     structureCs:
-      'Struktura emailu s pozvánkou:\n' +
+      'Struktura e-mailu s pozvánkou:\n' +
       '1. Oslovení – neformální (Hi, Hey)\n' +
       '2. Úvod – řekni, proč píšeš a na co zveš\n' +
       '3. Hlavní část – uveď podrobnosti: datum, čas, místo, co dělat, co vzít s sebou\n' +
@@ -127,14 +127,14 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
       '5. Podpis – křestní jméno\n' +
       'Délka: cca 100–150 slov (vždy dodrž rozsah uvedený v zadání). Piš přátelsky a nadšeně.',
     usefulPhrases: [
-      { en: 'I\'m writing to invite you to…', cs: 'Píšu ti, abych tě pozval/a na…' },
-      { en: 'Would you like to come to…?', cs: 'Chtěl/a bys přijít na…?' },
+      { en: 'I\'m writing to invite you to…', cs: 'Píšu ti, protože tě chci pozvat na…' },
+      { en: 'Would you like to come to…?', cs: 'Nechceš přijít na…?' },
       { en: 'We\'re having a party / get-together…', cs: 'Pořádáme párty / sraz…' },
       { en: 'It\'s going to be on [date] at [time].', cs: 'Bude to [datum] v [čas].' },
       { en: 'The party will be at my place / at…', cs: 'Párty bude u mě / v…' },
       { en: 'There will be music, food, and games.', cs: 'Bude tam hudba, jídlo a hry.' },
       { en: 'You don\'t need to bring anything.', cs: 'Nemusíš nic přinášet.' },
-      { en: 'It would be great if you could come!', cs: 'Bylo by super, kdybys mohl/a přijít!' },
+      { en: 'It would be great if you could come!', cs: 'Bylo by super, kdyby ti to vyšlo!' },
       { en: 'Let me know if you can make it.', cs: 'Dej mi vědět, jestli dorazíš.' },
       { en: 'Hope to see you there!', cs: 'Doufám, že se tam uvidíme!' },
     ],
@@ -154,36 +154,36 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
   {
     id: 'wrt_05',
     type: 'email',
-    titleCs: 'Děkovný email',
+    titleCs: 'Děkovný e-mail',
     level: 'A2',
     structureCs:
-      'Struktura děkovného emailu:\n' +
+      'Struktura děkovného e-mailu:\n' +
       '1. Oslovení – formální nebo neformální podle příjemce\n' +
       '2. Úvod – okamžitě poděkuj a řekni za co\n' +
       '3. Hlavní část – vysvětli, proč si toho vážíš, jak ti to pomohlo\n' +
       '4. Závěr – znovu poděkuj, nabídni pomoc do budoucna\n' +
       '5. Podpis\n' +
-      'Délka: cca 100–150 slov (vždy dodrž rozsah uvedený v zadání). Buď upřímný/á a konkrétní. Učiteli nebo cizímu člověku piš spíše formálně (Dear Mrs…).',
+      'Délka: cca 100–150 slov (vždy dodrž rozsah uvedený v zadání). Piš upřímně a konkrétně. Učiteli nebo cizímu člověku piš spíše formálně (Dear Mrs…).',
     usefulPhrases: [
-      { en: 'I\'m writing to thank you for…', cs: 'Píšu, abych ti/vám poděkoval/a za…' },
+      { en: 'I\'m writing to thank you for…', cs: 'Píšu, protože ti/vám chci poděkovat za…' },
       { en: 'Thank you so much for…', cs: 'Moc děkuji za…' },
       { en: 'I really appreciate your help with…', cs: 'Opravdu si vážím tvé/vaší pomoci s…' },
       { en: 'It was very kind of you to…', cs: 'Bylo od tebe/vás velmi milé, že…' },
-      { en: 'I couldn\'t have done it without you.', cs: 'Bez tebe/vás bych to nezvládl/a.' },
+      { en: 'I couldn\'t have done it without you.', cs: 'Bez tebe/vás by se mi to nepovedlo.' },
       { en: 'It meant a lot to me.', cs: 'Moc to pro mě znamenalo.' },
-      { en: 'I had a wonderful time.', cs: 'Skvěle jsem si to užil/a.' },
+      { en: 'I had a wonderful time.', cs: 'Bylo mi tam skvěle.' },
       { en: 'If there\'s anything I can do for you…', cs: 'Pokud pro tebe/vás mohu něco udělat…' },
       { en: 'Thanks again!', cs: 'Ještě jednou díky!' },
       { en: 'You\'re the best!', cs: 'Jsi nejlepší!' },
     ],
     example:
       'Dear Mrs Taylor,\n\n' +
-      'I\'m writing to thank you for helping me with my university application. I really appreciate all the time ' +
+      'I am writing to thank you for helping me with my university application. I really appreciate all the time ' +
       'you spent reading my personal statement and giving me feedback.\n\n' +
-      'Your suggestions were incredibly helpful. You helped me make my essay much stronger, and I feel much more ' +
-      'confident about my application now. I also want to thank you for the recommendation letter you wrote for ' +
+      'Your suggestions were incredibly helpful. You helped me make my essay much stronger, and I felt much more ' +
+      'confident when I sent my application. I also want to thank you for the recommendation letter you wrote for ' +
       'me. It was very kind of you.\n\n' +
-      'I have just found out that I have been accepted to my first-choice university! I couldn\'t have done it without your ' +
+      'I have just found out that I have been accepted by my first-choice university! I could not have done it without your ' +
       'support. It really meant a lot to me.\n\n' +
       'Thank you again for everything. I hope I can make you proud!\n\n' +
       'Best wishes,\n' +
@@ -209,12 +209,12 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
       'Délka: cca 150–200 slov (vždy dodrž rozsah uvedený v zadání). Formální jazyk, žádné zkrácené tvary. České adresy nepřekládej (Lipová 23, Praha).',
     usefulPhrases: [
       { en: 'I am writing with regard to…', cs: 'Píšu ohledně…' },
-      { en: 'I am writing to apply for the position of…', cs: 'Píšu, abych se přihlásil/a na pozici…' },
-      { en: 'I would like to bring to your attention…', cs: 'Rád/a bych upozornil/a na…' },
+      { en: 'I am writing to apply for the position of…', cs: 'Ucházím se o pozici…' },
+      { en: 'I would like to bring to your attention…', cs: 'Dovoluji si vás upozornit na…' },
       { en: 'As you may be aware,…', cs: 'Jak možná víte,…' },
       { en: 'I have experience in…', cs: 'Mám zkušenosti s…' },
-      { en: 'I believe I am a suitable candidate because…', cs: 'Věřím, že jsem vhodný/á kandidát/ka, protože…' },
-      { en: 'I would be available for an interview at your convenience.', cs: 'Jsem k dispozici na pohovor dle vašich možností.' },
+      { en: 'I believe I am a suitable candidate because…', cs: 'Myslím, že se na tuto pozici hodím, protože…' },
+      { en: 'I would be available for an interview at your convenience.', cs: 'Na pohovor se mohu dostavit, kdykoli se vám to bude hodit.' },
       { en: 'Please do not hesitate to contact me.', cs: 'Neváhejte mě kontaktovat.' },
       { en: 'I enclose my CV for your consideration.', cs: 'Přikládám svůj životopis k posouzení.' },
       { en: 'Yours sincerely,', cs: 'S pozdravem (adresáta oslovuješ jménem)' },
@@ -231,10 +231,10 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
       '15 March 2026\n\n' +
       'Dear Mr Brown,\n\n' +
       'I am writing to apply for the position of junior camp assistant, which I saw advertised on your website.\n\n' +
-      'I am a seventeen-year-old student from the Czech Republic. I am currently in my final year of secondary ' +
+      'I am an eighteen-year-old student from the Czech Republic. I am currently in my final year of secondary ' +
       'school and I have a B1 level of English. I have experience working with children as I volunteer at a local ' +
-      'youth club every weekend. I am also a keen sportsman and can help organise outdoor activities.\n\n' +
-      'I believe I would be a suitable candidate because I am responsible, enthusiastic, and I work well in a team. ' +
+      'youth club every weekend, where I run games for children aged six to twelve. I am also a keen sportsman and can help organise outdoor activities.\n\n' +
+      'I believe I would be a suitable candidate because I am responsible and enthusiastic, and I work well in a team. ' +
       'I would be available from 1st July to 31st August.\n\n' +
       'I enclose my CV for your consideration. Please do not hesitate to contact me if you require any further ' +
       'information. I would be available for an online interview at your convenience.\n\n' +
@@ -250,7 +250,7 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
       'Struktura pohlednice:\n' +
       '1. Oslovení – neformální (Dear/Hi + jméno)\n' +
       '2. Úvod – kde jsi, jak se máš\n' +
-      '3. Hlavní část – co děláš, co jsi viděl/a, jaké je počasí, jídlo\n' +
+      '3. Hlavní část – co děláš, co stálo za vidění, jaké je počasí a jídlo\n' +
       '4. Závěr – pozdravy, přání, kdy se vrátíš\n' +
       '5. Podpis – křestní jméno\n' +
       'Délka: cca 80–120 slov (vždy dodrž rozsah uvedený v zadání). Krátké věty, přítomný a minulý čas, neformální jazyk.',
@@ -260,7 +260,7 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
       { en: 'The weather is beautiful / hot / sunny.', cs: 'Počasí je krásné / horké / slunečné.' },
       { en: 'Yesterday we visited…', cs: 'Včera jsme navštívili…' },
       { en: 'The food here is delicious!', cs: 'Jídlo tady je výborné!' },
-      { en: 'I wish you were here!', cs: 'Kéž bys tu byl/a!' },
+      { en: 'I wish you were here!', cs: 'Škoda, že tu nejsi!' },
       { en: 'We\'re staying at a lovely hotel near the beach.', cs: 'Bydlíme v krásném hotelu u pláže.' },
       { en: 'Tomorrow we\'re going to…', cs: 'Zítra se chystáme na…' },
       { en: 'See you when I get back!', cs: 'Uvidíme se, až se vrátím!' },
@@ -282,7 +282,7 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
   {
     id: 'wrt_08',
     type: 'letter',
-    titleCs: 'Dopis zahraničnímu kamarádovi (pen pal)',
+    titleCs: 'Dopis kamarádovi do zahraničí',
     level: 'A2',
     structureCs:
       'Struktura dopisu zahraničnímu kamarádovi:\n' +
@@ -294,14 +294,14 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
       '6. Podpis – křestní jméno\n' +
       'Délka: cca 120–160 slov (vždy dodrž rozsah uvedený v zadání). Neformální, přátelský tón.',
     usefulPhrases: [
-      { en: 'I\'d like to tell you a bit about myself.', cs: 'Rád/a bych ti o sobě něco řekl/a.' },
+      { en: 'I\'d like to tell you a bit about myself.', cs: 'Chci ti o sobě něco říct.' },
       { en: 'I live in… with my family.', cs: 'Bydlím v… s rodinou.' },
       { en: 'In my free time, I enjoy…', cs: 'Ve volném čase mě baví…' },
       { en: 'My favourite subject at school is…', cs: 'Můj oblíbený předmět ve škole je…' },
       { en: 'What about you?', cs: 'A co ty?' },
       { en: 'Do you have any hobbies?', cs: 'Máš nějaké koníčky?' },
       { en: 'What\'s your school like?', cs: 'Jaká je tvoje škola?' },
-      { en: 'I\'d love to hear more about your country.', cs: 'Rád/a bych se dozvěděl/a víc o tvé zemi.' },
+      { en: 'I\'d love to hear more about your country.', cs: 'Chci se dozvědět víc o tvé zemi.' },
       { en: 'I hope we can meet one day!', cs: 'Doufám, že se jednou setkáme!' },
       { en: 'Write back soon!', cs: 'Brzy napiš!' },
     ],
@@ -325,7 +325,7 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
   {
     id: 'wrt_09',
     type: 'essay',
-    titleCs: 'Názorová esej (Opinion essay)',
+    titleCs: 'Vlastní názor na téma',
     level: 'B1',
     structureCs:
       'Struktura názorové eseje:\n' +
@@ -345,8 +345,8 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
       { en: 'Some people may argue that…', cs: 'Někteří lidé mohou namítat, že…' },
       { en: 'However, I disagree because…', cs: 'Nicméně nesouhlasím, protože…' },
       { en: 'All things considered,', cs: 'Když zvážíme všechny okolnosti,' },
-      { en: 'In conclusion, I believe that…', cs: 'Na závěr bych řekl/a, že…' },
-      { en: 'To sum up,', cs: 'Abych to shrnul/a,' },
+      { en: 'In conclusion, I believe that…', cs: 'Na závěr chci říct, že…' },
+      { en: 'To sum up,', cs: 'Když to shrnu,' },
     ],
     example:
       'Some people think that teenagers spend too much time on social media. In my opinion, this is true, and ' +
@@ -364,7 +364,7 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
   {
     id: 'wrt_10',
     type: 'essay',
-    titleCs: 'Esej – výhody a nevýhody',
+    titleCs: 'Výhody a nevýhody',
     level: 'B1',
     structureCs:
       'Struktura eseje o výhodách a nevýhodách:\n' +
@@ -400,7 +400,7 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
   {
     id: 'wrt_11',
     type: 'article',
-    titleCs: 'Článek o zajímavém místě (Article)',
+    titleCs: 'Článek o zajímavém místě',
     level: 'B1',
     structureCs:
       'Struktura článku (např. do školního časopisu nebo na web):\n' +
@@ -411,15 +411,15 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
       '5. Závěr – tvůj osobní vztah k místu, doporučení čtenářům\n' +
       'Délka: cca 150–200 slov (vždy dodrž rozsah uvedený v zadání). Oslovuj čtenáře (you), používej přídavná jména a příslovce pro živý popis.',
     usefulPhrases: [
-      { en: 'Have you ever wanted to…?', cs: 'Chtěli jste někdy…?' },
+      { en: 'Have you ever wanted to…?', cs: 'Lákalo tě někdy…?' },
       { en: 'It is located in / near…', cs: 'Nachází se v / blízko…' },
       { en: 'It is a small / large / modern / historic…', cs: 'Je to malé / velké / moderní / historické…' },
       { en: 'The atmosphere is…', cs: 'Atmosféra je…' },
       { en: 'What I like most about this place is…', cs: 'Co se mi na tomto místě líbí nejvíc, je…' },
-      { en: 'You can see / visit / enjoy…', cs: 'Můžete vidět / navštívit / užít si…' },
-      { en: 'It is famous for…', cs: 'Je známé svým/svou/svými…' },
+      { en: 'You can see / visit / enjoy…', cs: 'Můžeš vidět / navštívit / užít si…' },
+      { en: 'It is famous for…', cs: 'Je známé díky…' },
       { en: 'The best time to visit is…', cs: 'Nejlepší čas k návštěvě je…' },
-      { en: 'I would highly recommend visiting…', cs: 'Vřele bych doporučil/a navštívit…' },
+      { en: 'I would highly recommend visiting…', cs: 'Vřele doporučuji navštívit…' },
       { en: 'It is a place I will never forget.', cs: 'Je to místo, na které nikdy nezapomenu.' },
     ],
     example:
@@ -427,7 +427,7 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
       'Have you ever wanted to travel back in time? Then you should visit Český Krumlov, one of my favourite ' +
       'places in the Czech Republic. It is a small, beautiful town in South Bohemia, located on the banks of the Vltava River.\n\n' +
       'The town is famous for its stunning historic architecture. The most impressive sight is the large castle, ' +
-      'which overlooks the entire town. The narrow cobblestone streets are full of colourful houses, cosy cafés, ' +
+      'which overlooks the entire town. The narrow cobbled streets are full of colourful houses, cosy cafés, ' +
       'and little souvenir shops. In summer, you can see tourists from all over the world walking around and ' +
       'taking photos.\n\n' +
       'What I like most about Český Krumlov is its magical atmosphere. When you walk through the old streets in ' +
@@ -438,27 +438,27 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
   },
   {
     id: 'wrt_12',
-    type: 'essay',
-    titleCs: 'Vyprávění / příběh (Narration)',
+    type: 'story',
+    titleCs: 'Příběh',
     level: 'B1',
     structureCs:
       'Struktura vyprávění:\n' +
       '1. Úvod – uveď postavy, místo a čas (kdo, kde, kdy)\n' +
       '2. Rozvinutí – popiš, co se stalo (události v chronologickém pořadí)\n' +
       '3. Vyvrcholení – nejnapínavější / nejdůležitější moment\n' +
-      '4. Závěr – jak příběh skončil, co ses naučil/a, jaký to mělo dopad\n' +
+      '4. Závěr – jak příběh skončil, co ti to dalo, jaký to mělo dopad\n' +
       'Délka: cca 150–200 slov (vždy dodrž rozsah uvedený v zadání). Používej minulé časy (past simple, past continuous, případně past perfect). Přidej přímou řeč a detaily.',
     usefulPhrases: [
       { en: 'It all started when…', cs: 'Všechno to začalo, když…' },
       { en: 'One day, / Last summer, / A few years ago,', cs: 'Jednoho dne… / Loni v létě… / Před pár lety…' },
-      { en: 'I was walking / sitting / studying when…', cs: 'Šel/šla jsem / Seděl/a jsem / Studoval/a jsem, když…' },
+      { en: 'We were walking / sitting / studying when…', cs: 'Šli jsme / Seděli jsme / Učili jsme se, když…' },
       { en: 'Suddenly, / All of a sudden,', cs: 'Najednou…' },
       { en: 'At first, / Then, / After that,', cs: 'Nejdříve… / Potom… / Poté…' },
-      { en: 'I couldn\'t believe my eyes!', cs: 'Nemohl/a jsem uvěřit svým očím!' },
-      { en: 'I felt nervous / excited / scared.', cs: 'Byl/a jsem nervózní / nadšený/á / vyděšený/á.' },
+      { en: 'We couldn\'t believe our eyes!', cs: 'Nemohli jsme uvěřit vlastním očím!' },
+      { en: 'We felt nervous / excited / scared.', cs: 'Byli jsme nervózní / nadšení / vyděšení.' },
       { en: 'In the end,', cs: 'Nakonec…' },
       { en: 'It was an experience I will never forget.', cs: 'Byl to zážitek, na který nikdy nezapomenu.' },
-      { en: 'I learned that…', cs: 'Naučil/a jsem se, že…' },
+      { en: 'I learned that…', cs: 'Odnáším si z toho poučení, že…' },
     ],
     example:
       'Last summer, I went on a school trip to London with my classmates. It was my first time in England and ' +
@@ -467,7 +467,7 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
       'I wasn\'t worried – I thought I would find them easily. But after twenty minutes of walking around, I ' +
       'realised I was completely lost. I felt nervous because my phone battery was dead and I couldn\'t call anyone.\n\n' +
       'Suddenly, I heard someone calling my name. It was my classmate Tomáš! He had noticed I was missing and ' +
-      'came to look for me. "There you are!" he said. "Everyone is waiting outside." I was so relieved!\n\n' +
+      'had come to look for me. "There you are!" he said. "Everyone is waiting outside." I was so relieved!\n\n' +
       'In the end, everything turned out fine. Our teacher wasn\'t angry, and we even laughed about it later. ' +
       'I learned that I should always keep my phone charged and stay close to the group. It was an experience ' +
       'I will never forget.',
@@ -475,7 +475,7 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
   {
     id: 'wrt_13',
     type: 'essay',
-    titleCs: 'Esej – pro a proti (For and Against)',
+    titleCs: 'Pro a proti',
     level: 'B1',
     structureCs:
       'Struktura eseje pro a proti:\n' +
@@ -521,16 +521,16 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
       'Struktura popisu osoby:\n' +
       '1. Úvod – řekni, koho popisuješ a jaký je tvůj vztah k této osobě\n' +
       '2. Vzhled – věk, výška, postava, vlasy, oči, typické oblečení\n' +
-      '3. Povaha – vlastnosti, chování, co tě na něm/ní baví\n' +
+      '3. Povaha – vlastnosti, chování, co se ti na této osobě líbí\n' +
       '4. Závěr – proč je tato osoba pro tebe důležitá\n' +
       'Délka: cca 100–150 slov (vždy dodrž rozsah uvedený v zadání). Používej přídavná jména, přítomný čas.',
     usefulPhrases: [
-      { en: 'I would like to describe…', cs: 'Rád/a bych popsal/a…' },
+      { en: 'I would like to describe…', cs: 'Chci popsat…' },
       { en: 'He/She is … years old.', cs: 'Je mu/jí … let.' },
-      { en: 'He/She is tall / short / of medium height.', cs: 'Je vysoký/á / malý/á / střední postavy.' },
+      { en: 'He/She is tall / short / of medium height.', cs: 'Je vysoké / malé / střední postavy.' },
       { en: 'He/She has long / short / curly hair.', cs: 'Má dlouhé / krátké / kudrnaté vlasy.' },
       { en: 'He/She usually wears…', cs: 'Obvykle nosí…' },
-      { en: 'He/She is friendly / kind / funny / creative.', cs: 'Je přátelský/á / milý/á / vtipný/á / kreativní.' },
+      { en: 'He/She is friendly / kind / funny / creative.', cs: 'Je to přátelský / milý / vtipný / kreativní člověk.' },
       { en: 'What I like most about him/her is…', cs: 'Co se mi na něm/ní líbí nejvíc, je…' },
       { en: 'He/She always makes me laugh.', cs: 'Vždycky mě rozesměje.' },
       { en: 'We have been friends for… years.', cs: 'Jsme kamarádi už… let.' },
@@ -561,9 +561,9 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
     usefulPhrases: [
       { en: 'The place I want to describe is…', cs: 'Místo, které chci popsat, je…' },
       { en: 'It is situated in the centre / on the outskirts of…', cs: 'Nachází se v centru / na okraji…' },
-      { en: 'When you first arrive, you notice…', cs: 'Když poprvé přijdete, všimnete si…' },
+      { en: 'When you first arrive, you notice…', cs: 'Když poprvé přijdeš, všimneš si…' },
       { en: 'The streets are lined with…', cs: 'Ulice jsou lemované…' },
-      { en: 'You can hear the sound of…', cs: 'Můžete slyšet zvuk…' },
+      { en: 'You can hear the sound of…', cs: 'Můžeš slyšet zvuk…' },
       { en: 'There is a wonderful view of…', cs: 'Je tam nádherný výhled na…' },
       { en: 'It has a cosy / lively / peaceful atmosphere.', cs: 'Má útulnou / živou / klidnou atmosféru.' },
       { en: 'What makes this place special is…', cs: 'Co dělá toto místo výjimečným, je…' },
@@ -571,13 +571,13 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
       { en: 'I always feel happy when I am there.', cs: 'Vždycky se tam cítím šťastně.' },
     ],
     example:
-      'The place I want to describe is my grandparents\' cottage in the Šumava mountains. It is situated in ' +
+      'The place I want to describe is my grandparents\' cottage in the Šumava Mountains. It is situated in ' +
       'a small village surrounded by thick forests and green hills.\n\n' +
       'When you first arrive, you notice how quiet and peaceful everything is. The cottage is old but cosy, ' +
       'with a red roof and a beautiful garden full of flowers. Inside, there is a large kitchen with a wooden ' +
       'table where the whole family sits together for meals. You can hear the sound of birds singing outside ' +
       'and smell the fresh pine trees.\n\n' +
-      'What makes this place special is the nature all around. There are wonderful hiking trails nearby, and ' +
+      'What makes this place special is the beautiful countryside all around. There are wonderful hiking trails nearby, and ' +
       'in winter you can go cross-country skiing. In the evening, we often sit by the fireplace and play board ' +
       'games together.\n\n' +
       'I always feel completely relaxed when I am there. It is the perfect place to escape from the busy city ' +
@@ -586,26 +586,26 @@ export const WRITING_TEMPLATES: WritingTemplate[] = [
   {
     id: 'wrt_16',
     type: 'description',
-    titleCs: 'Popis události / zážitku',
+    titleCs: 'Popis zážitku',
     level: 'B1',
     structureCs:
       'Struktura popisu události:\n' +
       '1. Úvod – řekni, o jakou událost jde, kdy a kde se konala\n' +
       '2. Popis – co se dělo, kdo tam byl, jak to vypadalo\n' +
-      '3. Tvé pocity – jak ses cítil/a, co se ti líbilo nejvíc\n' +
+      '3. Tvé pocity – jaké to pro tebe bylo, co se ti líbilo nejvíc\n' +
       '4. Závěr – celkový dojem, doporučení\n' +
       'Délka: cca 120–160 slov (vždy dodrž rozsah uvedený v zadání). Používej minulý čas, přídavná jména pro pocity a dojmy.',
     usefulPhrases: [
       { en: 'I want to tell you about…', cs: 'Chci ti vyprávět o…' },
-      { en: 'It took place on [date] at [place].', cs: 'Konalo se to [datum] v [místo].' },
-      { en: 'I went there with my friends / family.', cs: 'Šel/šla jsem tam s kamarády / rodinou.' },
+      { en: 'It took place on [date] at [place].', cs: 'Konalo se to [datum] v [místě].' },
+      { en: 'I went there with my friends / family.', cs: 'Byli jsme tam s kamarády / s rodinou.' },
       { en: 'There were lots of people.', cs: 'Bylo tam hodně lidí.' },
       { en: 'The best part was…', cs: 'Nejlepší bylo…' },
       { en: 'I really enjoyed…', cs: 'Opravdu se mi líbilo…' },
       { en: 'The atmosphere was amazing / fantastic.', cs: 'Atmosféra byla úžasná / fantastická.' },
-      { en: 'I felt really happy / excited.', cs: 'Cítil/a jsem se opravdu šťastně / nadšeně.' },
+      { en: 'We felt really happy / excited.', cs: 'Byli jsme opravdu šťastní / nadšení.' },
       { en: 'It was one of the best days of my life.', cs: 'Byl to jeden z nejlepších dnů mého života.' },
-      { en: 'I would definitely go again!', cs: 'Určitě bych šel/šla znovu!' },
+      { en: 'I would definitely go again!', cs: 'Určitě tam chci jít znovu!' },
     ],
     example:
       'I want to tell you about a music festival I went to last July. It was called "Summer Beats" and it ' +

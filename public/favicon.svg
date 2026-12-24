@@ -1,6 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 512 512">
-<defs><linearGradient id="g92g-anglictina" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#72a5f9"/><stop offset=".55" stop-color="#3b82f6"/><stop offset="1" stop-color="#306bca"/></linearGradient>
-<radialGradient id="g92h-anglictina" cx=".3" cy=".2" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
-<rect width="512" height="512" rx="116" fill="url(#g92g-anglictina)"/><rect width="512" height="512" rx="116" fill="url(#g92h-anglictina)"/>
-<g transform="translate(97.28 97.28) scale(13.2267)" color="#fff" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".2"/><path d="M3 12h18M12 3c2.4 2.6 3.7 5.6 3.7 9s-1.3 6.4-3.7 9c-2.4-2.6-3.7-5.6-3.7-9S9.6 5.6 12 3Z"/></g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#2f62ea"/><stop offset="1" stop-color="#1a41b4"/></linearGradient><clipPath id="k"><rect width="64" height="64" rx="14.5"/></clipPath></defs>
+<g clip-path="url(#k)"><path fill="url(#g)" d="M0 0h64v64H0z"/><g transform="rotate(-7 32 32)">
+<rect x="5.4" y="10.4" width="80" height="80" rx="3.6" fill="#0a1d5c" opacity=".38"/><rect x="6.8" y="8.6" width="80" height="80" rx="3.6" fill="#fffefa"/>
+<g transform="translate(31.0 34) scale(1.0) translate(-32 -34)">
+<path stroke="#cfcfc7" stroke-width="2.6" stroke-linecap="round" d="M14.5 17h26M14.5 53.5h36"/><path fill="#ffe071" d="M12.2 36.6 32 35.4l1.2 8-20.6 1.4z"/>
+<path fill="#1b1d22" transform="translate(13.4 24.4) scale(.68)" d="M13.6 0h3.5l9.7 25.6q.7 1.7 2.4 1.9l1 .1V30H18.9v-2.4l1.6-.2q1.5-.2 1-1.7l-2-5.6H9.2l-2 5.3q-.6 1.7 1.2 1.9l1.7.3V30H0v-2.4l.9-.1q1.7-.3 2.5-2.2zM10.2 17.3h8.3L14.3 6z"/>
+<rect x="38.6" y="25.7" width="17.8" height="17.8" rx="1.5" fill="#fff" stroke="#1b1d22" stroke-width="2.5"/>
+<path fill="#1f4fd0" transform="translate(38.6 25.7) scale(.8)" d="M-3.1-.9Q-3.6-3.1-1.3-3 8.3 4.6 25.2 24.3q.9 1.9-.9 2.2Q8.4 11.7-3.1-.9zM23.6-3.6q2.5-.2 2.2 2.1Q14 9.6-1.4 25.7q-2 .7-2.2-1.2Q9.4 8.6 23.6-3.6z"/>
+</g></g></g></svg>

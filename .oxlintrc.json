@@ -1,11 +1,13 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["react", "typescript", "unicorn", "oxc"],
+  "ignorePatterns": ["src/kit/**"],
   "rules": {
     "react-hooks/rules-of-hooks": "error",
     "react-hooks/exhaustive-deps": "warn",
     "react/jsx-key": "error",
     "no-unused-vars": "warn",
-    "unicorn/no-new-array": "off"
+    "unicorn/no-new-array": "off",
+    "react/set-state-in-effect": "off"
   }
 }

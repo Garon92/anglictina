@@ -57,8 +57,8 @@ export const READING_TEXTS_EXTRA1: ReadingText[] = [
       'choices. The first is chicken with rice and a salad. The second is pasta with cheese sauce. ' +
       'I choose the pasta because I love cheese. My friend Tomáš takes the chicken. We sit at our ' +
       'favourite table near the window. We also get soup before the main course. Today it is tomato ' +
-      'soup. After lunch, we get a piece of fruit. I take an apple and Tomáš takes a banana. The ' +
-      'lunch costs thirty-five crowns. I think that is very cheap.',
+      'soup. After lunch, we get a piece of fruit. I take an apple and Tomáš takes a banana. ' +
+      'Lunch costs thirty-five crowns. I think that is very cheap.',
     questions: [
       {
         id: 'read_extra1_02_q1',
@@ -175,7 +175,7 @@ export const READING_TEXTS_EXTRA1: ReadingText[] = [
         id: 'read_extra1_04_q4',
         type: 'mcq',
         question: 'What does Klára do with her friend Petra after school?',
-        options: ['They practise speaking English', 'They play sports', 'They watch films', 'They do maths homework'],
+        options: ['They practise speaking English', 'They do sport', 'They watch films', 'They do maths homework'],
         answerIndex: 0,
       },
     ],
@@ -234,7 +234,7 @@ export const READING_TEXTS_EXTRA1: ReadingText[] = [
     topic: 'shopping',
     text:
       'Yesterday I went to the shopping centre with my mum. We needed new shoes for me because my ' +
-      'old ones are too small. We looked at three shops. In the first shop, the shoes were too ' +
+      'old ones are too small. We looked in three shops. In the first shop, the shoes were too ' +
       'expensive. In the second shop, they did not have my size. In the third shop, I found nice ' +
       'white trainers. They cost eight hundred crowns. My mum said that was a good price. I was ' +
       'very happy. Then we went to a bookshop. I bought a new English book for sixty crowns. After ' +
@@ -250,7 +250,7 @@ export const READING_TEXTS_EXTRA1: ReadingText[] = [
       {
         id: 'read_extra1_06_q2',
         type: 'truefalse',
-        question: 'They found shoes in the first shop.',
+        question: 'They bought shoes in the first shop.',
         options: ['True', 'False'],
         answerIndex: 1,
       },
@@ -264,7 +264,7 @@ export const READING_TEXTS_EXTRA1: ReadingText[] = [
       {
         id: 'read_extra1_06_q4',
         type: 'tfns',
-        question: 'The narrator bought a Czech book at the bookshop.',
+        question: 'The narrator\'s new book is a Czech book.',
         options: ['True', 'False', 'Not stated'],
         answerIndex: 1,
       },
@@ -311,7 +311,7 @@ export const READING_TEXTS_EXTRA1: ReadingText[] = [
       {
         id: 'read_extra1_07_q4',
         type: 'mcq',
-        question: 'What did the narrator do at Prater?',
+        question: 'What did the narrator do at the Prater?',
         options: ['Ate lunch', 'Went on the Ferris wheel', 'Visited a museum', 'Bought souvenirs'],
         answerIndex: 1,
       },
@@ -427,9 +427,9 @@ export const READING_TEXTS_EXTRA1: ReadingText[] = [
       'supermarket near my house. I work there on Saturdays from eight in the morning until two in ' +
       'the afternoon. My job is to put products on the shelves and help customers find what they ' +
       'need. The work is not difficult, but sometimes it is tiring because I have to stand all day. ' +
-      'I earn ninety crowns per hour. I save most of my money because I want to buy a new laptop ' +
+      'I earn one hundred and seventy crowns per hour. I save most of my money because I want to buy a new laptop ' +
       'for school. My colleagues are friendly, especially Jana, who works at the cash desk. She ' +
-      'always brings homemade cookies on Saturday mornings. I think having a job teaches me to be ' +
+      'always brings homemade biscuits on Saturday mornings. I think having a job teaches me to be ' +
       'responsible and manage my time better.',
     questions: [
       {
@@ -449,7 +449,7 @@ export const READING_TEXTS_EXTRA1: ReadingText[] = [
       {
         id: 'read_extra1_10_q3',
         type: 'tfns',
-        question: 'Matěj wants to buy a new phone with his savings.',
+        question: 'Matěj is saving most of his money for a new phone.',
         options: ['True', 'False', 'Not stated'],
         answerIndex: 1,
       },
@@ -473,7 +473,7 @@ export const READING_TEXTS_EXTRA1: ReadingText[] = [
       'Every Friday evening, our whole family has dinner together. It is a tradition in our house. ' +
       'My dad usually cooks because he is the best cook in the family. Last Friday, he made roast ' +
       'chicken with potatoes and a big salad. My older brother Martin set the table and my mum ' +
-      'made a chocolate cake for dessert. During dinner, we talk about our week. My dad told us a ' +
+      'made a chocolate cake for dessert. During dinner, we talked about our week. My dad told us a ' +
       'funny story about his colleague at work. My brother said he got a good mark in his physics ' +
       'test. I told them about the school garden project. After dinner, we sometimes play board ' +
       'games or watch a film together. These Friday dinners are my favourite time of the week ' +
@@ -674,7 +674,7 @@ export const READING_TEXTS_EXTRA1: ReadingText[] = [
     level: 'B1',
     topic: 'freetime',
     text:
-      'E-sports, or competitive video gaming, has become one of the fastest-growing forms of ' +
+      'E-sports, or competitive video gaming, have become one of the fastest-growing forms of ' +
       'entertainment worldwide. Professional players train for eight to twelve hours a day, ' +
       'developing strategies and improving their reaction times. Major tournaments offer prize ' +
       'pools worth millions of dollars, and some events fill entire stadiums with fans. In the ' +
@@ -683,7 +683,7 @@ export const READING_TEXTS_EXTRA1: ReadingText[] = [
       'Some secondary schools have even started e-sports clubs where students can practise and ' +
       'compete against other schools. Critics argue that spending too much time gaming can be ' +
       'unhealthy and affect academic performance. However, supporters point out that e-sports ' +
-      'develop teamwork, quick decision-making and communication skills. Like traditional sports, ' +
+      'develop teamwork, quick decision-making and communication skills. As with traditional sports, ' +
       'the key is finding a healthy balance between gaming and other responsibilities.',
     questions: [
       {
@@ -729,7 +729,7 @@ export const READING_TEXTS_EXTRA1: ReadingText[] = [
     level: 'B1',
     topic: 'travel',
     text:
-      'After finishing their final exams, many young Europeans decide to travel by Interrail, ' +
+      'After finishing their final exams, many young Europeans decide to travel with Interrail, ' +
       'a train pass that allows unlimited travel across most European countries. My cousin David did ' +
       'his Interrail trip last summer. He travelled for three weeks with two friends and they visited ' +
       'seven countries: Germany, Austria, Italy, Slovenia, Croatia, Hungary and Slovakia. They slept ' +
@@ -842,7 +842,7 @@ export const READING_TEXTS_EXTRA1: ReadingText[] = [
       'The way people shop has changed dramatically in recent years. More and more Czech consumers, ' +
       'especially young people, prefer to buy things online rather than in traditional shops. Online ' +
       'shopping offers several advantages: you can compare prices easily, shop at any time of day ' +
-      'and have products delivered to your door. Popular Czech e-shops like Alza offer ' +
+      'and have products delivered to your door. Popular Czech online shops like Alza offer ' +
       'a huge selection of electronics, clothes and household goods. However, online shopping also ' +
       'has disadvantages. You cannot try on clothes or test products before buying them. Returns can ' +
       'be complicated and delivery sometimes takes longer than expected. Meanwhile, many small shops ' +
@@ -895,7 +895,7 @@ export const READING_TEXTS_EXTRA1: ReadingText[] = [
     topic: 'nature',
     text:
       'Although the Czech Republic has no coastline, plastic pollution is still a serious problem. ' +
-      'Scientists from Charles University recently studied several Czech rivers and found alarming ' +
+      'Scientists recently studied several Czech rivers and found alarming ' +
       'amounts of microplastics — tiny plastic fragments smaller than five millimetres. These ' +
       'particles come from various sources: plastic bags that break down, synthetic clothing fibres ' +
       'released during washing and microbeads from cosmetic products. The plastics eventually travel ' +
@@ -937,7 +937,7 @@ export const READING_TEXTS_EXTRA1: ReadingText[] = [
         id: 'read_extra1_19_q4',
         type: 'mcq',
         question: 'How much rubbish did the school collect during the river clean-up?',
-        options: ['Over fifty kilograms', 'Over one hundred kilograms', 'Over one hundred and fifty kilograms', 'Over two hundred kilograms'],
+        options: ['About fifty kilograms', 'About one hundred kilograms', 'Just under two hundred kilograms', 'Over two hundred kilograms'],
         answerIndex: 3,
       },
     ],
@@ -959,7 +959,7 @@ export const READING_TEXTS_EXTRA1: ReadingText[] = [
       'talked about the importance of communication skills and creativity in her job. After the ' +
       'talks, many students said they felt less anxious about the future because they realised ' +
       'there are many possible paths to a successful career. Guidance counsellors recommend that ' +
-      'students try different activities, do internships during holidays and talk to people already ' +
+      'students try different activities, do internships during the holidays and talk to people already ' +
       'working in fields that interest them. The most important thing, they say, is to choose a ' +
       'career that matches your strengths and interests, not just one that pays well.',
     questions: [

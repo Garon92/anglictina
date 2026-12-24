@@ -17,7 +17,8 @@ export const GRAMMAR_REFERENCE: GrammarTopic[] = [
       '„She watches TV“ (Ona se dívá na televizi).\n\n' +
       'Pro záporné věty používáme pomocné sloveso do/does + not + základní tvar slovesa: ' +
       '„I do not (don\'t) like spiders“ nebo „She does not (doesn\'t) eat meat“. ' +
-      'V otázkách se pomocné sloveso staví před podmět: „Do you speak English?“ nebo „Does he live in Prague?“.\n\n' +
+      'V otázkách se pomocné sloveso staví před podmět: „Do you speak English?“ nebo „Does he live in Prague?“. ' +
+      'Výjimkou je sloveso „to be“ (am/is/are), které do/does nepotřebuje: „I am not tired“, „Are you ready?“.\n\n' +
       'Signální slova pro Present Simple zahrnují: always, usually, often, sometimes, never, every day/week/year.',
     examples: [
       { en: 'I go to school every day.', cs: 'Chodím do školy každý den.' },
@@ -51,7 +52,7 @@ export const GRAMMAR_REFERENCE: GrammarTopic[] = [
       'Zápor tvoříme přidáním not za am/is/are: „I am not sleeping“, „He is not (isn\'t) working“. ' +
       'Otázku tvoříme přehozením podmětu a am/is/are: „Are you listening?“, „Is she coming?“.\n\n' +
       'Pozor: některá slovesa se v průběhovém čase nepoužívají (tzv. stative verbs), např. know, like, ' +
-      'want, need, believe, understand. Neříkáme „I am knowing“ ale „I know“.\n\n' +
+      'want, need, believe, understand. Neříkáme „I am knowing“, ale „I know“.\n\n' +
       'Signální slova: now, right now, at the moment, currently, today, this week.',
     examples: [
       { en: 'I am studying English right now.', cs: 'Právě teď studuji angličtinu.' },
@@ -86,7 +87,7 @@ export const GRAMMAR_REFERENCE: GrammarTopic[] = [
       'Zápor tvoříme pomocí did not (didn\'t) + základní tvar slovesa: „I didn\'t go to school yesterday“. ' +
       'Otázku tvoříme pomocí Did + podmět + základní tvar: „Did you see the film?“. Pozor: po did/didn\'t ' +
       'vždy následuje základní tvar slovesa, nikoli minulý.\n\n' +
-      'Sloveso „to be“ má v minulém čase speciální tvary: I/he/she/it was, you/we/they were.',
+      'Sloveso „to be“ má v minulém čase speciální tvary: I/he/she/it was, you/we/they were. Did u něj nepotřebuješ: „I wasn\'t tired“, „Were you ready?“.',
     examples: [
       { en: 'I visited my grandparents last weekend.', cs: 'Minulý víkend jsem navštívil prarodiče.' },
       { en: 'She didn\'t go to the party.', cs: 'Nešla na párty.' },
@@ -119,7 +120,7 @@ export const GRAMMAR_REFERENCE: GrammarTopic[] = [
       'Zápor: podmět + was/were + not + sloveso-ing: „He was not (wasn\'t) sleeping“. ' +
       'Otázka: Was/Were + podmět + sloveso-ing: „Were you studying at eight o\'clock?“.\n\n' +
       'Past Continuous se také používá pro popis pozadí příběhu nebo situace: „The sun was shining and the ' +
-      'birds were singing" (Slunce svítilo a ptáci zpívali). Spojky „when“ a „while“ se často používají ' +
+      'birds were singing“ (Slunce svítilo a ptáci zpívali). Spojky „when“ a „while“ se často používají ' +
       'společně s tímto časem.',
     examples: [
       { en: 'I was sleeping when you called.', cs: 'Spal jsem, když jsi zavolal.' },
@@ -220,7 +221,7 @@ export const GRAMMAR_REFERENCE: GrammarTopic[] = [
       '„Can“ vyjadřuje schopnost nebo povolení: „I can swim“ (Umím plavat), „Can I go home?“ (Můžu jít domů?). ' +
       '„Could“ je minulý tvar od can nebo zdvořilejší žádost: „I could read at five“ (Uměl jsem číst v pěti), ' +
       '„Could you help me?“ (Mohl byste mi pomoci?).\n\n' +
-      '„Must“ vyjadřuje silnou povinnost: „You must wear a seatbelt“ (Musíte mít zapnutý pás). ' +
+      '„Must“ vyjadřuje silnou povinnost: „You must wear a seatbelt“ (Musíš mít zapnutý pás). ' +
       '„Should“ vyjadřuje radu: „You should study more“ (Měl bys víc studovat). ' +
       '„May/Might“ vyjadřují možnost: „It may rain“ (Možná bude pršet).\n\n' +
       'Pozor na rozdíl: „mustn\'t“ = zákaz (You mustn\'t smoke here – Nesmíš tu kouřit), ' +
@@ -274,7 +275,7 @@ export const GRAMMAR_REFERENCE: GrammarTopic[] = [
     ],
     keyRules: [
       'A/An = neurčitý člen, používáme poprvé nebo pro „jeden z mnoha“.',
-      'An před samohláskovou hláskou (an apple, an hour), a před souhláskovou (a dog, a university).',
+      '„An“ píšeme před samohláskovou hláskou (an apple, an hour), „a“ před souhláskovou (a dog, a university).',
       'The = určitý člen, když oba vědí, o čem je řeč, nebo pro unikátní věci.',
       'Bez členu: vlastní jména, jazyky, sporty, názvy denních jídel, obecná nepočitatelná podstatná jména.',
     ],
@@ -293,7 +294,7 @@ export const GRAMMAR_REFERENCE: GrammarTopic[] = [
       '„On“ se používá pro dny a data (on Monday, on 15th March, on my birthday). „In“ se používá pro delší ' +
       'časová období (in January, in 2024, in the morning, in summer).\n\n' +
       'Předložky místa: „At“ se používá pro konkrétní místo nebo bod (at the bus stop, at school, at home). ' +
-      '„On“ se používá pro povrchy a ulice (on the table, on the wall, on Oak Street). ' +
+      '„On“ se používá pro povrchy a patra (on the table, on the wall, on the second floor). ' +
       '„In“ se používá pro uzavřené prostory a oblasti (in the room, in Prague, in the Czech Republic).\n\n' +
       'Existují také ustálená spojení, která je potřeba se naučit zpaměti, např. at home, at work, ' +
       'in bed, on holiday, by car, on foot.',
@@ -324,7 +325,7 @@ export const GRAMMAR_REFERENCE: GrammarTopic[] = [
       '(bigger), a třetí stupeň — superlativ (the biggest).\n\n' +
       'Krátká přídavná jména (jednoslabičná a dvouslabičná zakončená na -y): přidáváme -er pro komparativ a -est ' +
       'pro superlativ: tall → taller → the tallest, nice → nicer → the nicest, easy → easier → the easiest. ' +
-      'Pokud přídavné jméno končí na souhlásku po krátké samohlásce, zdvojujeme koncovou souhlásku: ' +
+      'Pokud krátké přídavné jméno končí na jednu souhlásku po jedné samohlásce, zdvojujeme koncovou souhlásku: ' +
       'big → bigger → the biggest, hot → hotter → the hottest.\n\n' +
       'Dlouhá přídavná jména (většina dvouslabičných a všechna delší): používáme more/most: ' +
       'beautiful → more beautiful → the most beautiful, interesting → more interesting → the most interesting.\n\n' +
@@ -443,9 +444,9 @@ export const GRAMMAR_REFERENCE: GrammarTopic[] = [
       '„How old are you?“.\n\n' +
       'Pozor: pokud se tázací slovo ptá na podmět, nepoužíváme pomocné sloveso: ' +
       '„Who lives here?“ (Kdo tady žije?) — ne „Who does live here?“. ' +
-      'Srovnejte: „Who did you call?“ (Komu jsi volal? — ptáme se na předmět) vs. ' +
+      'Srovnej: „Who did you call?“ (Komu jsi volal? — ptáme se na předmět) vs. ' +
       '„Who called you?“ (Kdo ti volal? — ptáme se na podmět).\n\n' +
-      'Pozor na slovosled: v otázce je vždy nejdříve pomocné sloveso, pak podmět, pak hlavní sloveso.',
+      'Pozor na slovosled: v ostatních otázkách je vždy nejdříve pomocné sloveso, pak podmět, pak hlavní sloveso.',
     examples: [
       { en: 'Do you speak English?', cs: 'Mluvíš anglicky?' },
       { en: 'Where does she work?', cs: 'Kde pracuje?' },
@@ -465,6 +466,3 @@ export const GRAMMAR_REFERENCE: GrammarTopic[] = [
     ],
   },
 ];
-
-export const GRAMMAR_REF_BY_LEVEL = (level: string) =>
-  GRAMMAR_REFERENCE.filter(t => t.level === level);

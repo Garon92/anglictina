@@ -1,4 +1,4 @@
-export interface ConfusableExercise {
+interface ConfusableExercise {
   sentence: string;
   answer: string;
   wrongOption: string;
@@ -66,7 +66,7 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
     meaningA_cs: 'vytvořit, vyrobit',
     meaningB_cs: 'dělat, provádět',
     explanationCs:
-      'Make = vytvořit něco nového (make a cake, make a decision). Do = provádět činnost (do homework, do the dishes). Česky je obojí často „dělat“.',
+      'Make = vytvořit něco nového (make a cake, make a decision). Do = provádět činnost (do homework, do the dishes). Česky je obojí často „dělat“. Některá spojení se musíš naučit: make the bed, make a noise, do someone a favour.',
     exampleA: 'She made a beautiful cake for the party.',
     exampleB: 'Have you done your homework yet?',
     level: 'A2',
@@ -97,7 +97,7 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
     meaningA_cs: 'říci (slova)',
     meaningB_cs: 'říci (někomu), sdělit',
     explanationCs:
-      'Say = vyslovit slova (say hello, say that…). Tell = sdělit informaci někomu – vždy s osobou (tell me, tell a story). Česky obojí „říci“.',
+      'Say = vyslovit slova (say hello, say that…). Tell = sdělit něco někomu – skoro vždy s osobou (tell me). Bez osoby jen v ustálených spojeních (tell a story, tell the truth). Česky obojí „říci“.',
     exampleA: 'She said she was tired.',
     exampleB: 'She told me she was tired.',
     level: 'A2',
@@ -176,7 +176,7 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
         wrongOption: 'listen',
       },
       {
-        sentence: 'She wasn\'t ___ — she was looking at her phone.',
+        sentence: 'She wasn\'t ___ – she was looking at her phone.',
         answer: 'listening',
         wrongOption: 'hearing',
       },
@@ -190,7 +190,7 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
     meaningA_cs: 'vidět (vnímat zrakem)',
     meaningB_cs: 'dívat se, sledovat (pohyblivý obraz)',
     explanationCs:
-      'See = pasivně vnímat zrakem. Watch = záměrně sledovat něco v pohybu (film, TV). Look = záměrně se podívat na něco statického. Česky: vidět × sledovat × dívat se.',
+      'See = pasivně vnímat zrakem. Watch = záměrně sledovat něco v pohybu (film, TV). Look = záměrně se podívat na něco statického. „Watch my bag“ = pohlídej mi tašku. Česky: vidět × sledovat × dívat se.',
     exampleA: 'I can see the mountains from here.',
     exampleB: 'We watched a great film last night.',
     level: 'A1',
@@ -238,7 +238,7 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
         wrongOption: 'bring',
       },
       {
-        sentence: 'She ___ some flowers when she came to visit.',
+        sentence: 'She ___ us some flowers when she came to visit.',
         answer: 'brought',
         wrongOption: 'took',
       },
@@ -311,10 +311,10 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
     id: 'conf_10',
     wordA: 'rob',
     wordB: 'steal',
-    meaningA_cs: 'oloupit (osobu/místo)',
+    meaningA_cs: 'oloupit (osobu), vyloupit (místo)',
     meaningB_cs: 'ukrást (věc)',
     explanationCs:
-      'Rob = oloupit osobu nebo místo (rob a bank). Steal = ukrást konkrétní věc (steal money). Česky obojí „krást/loupit“.',
+      'Rob = oloupit osobu nebo vyloupit místo (rob a bank). Steal = ukrást konkrétní věc (steal money). Česky obojí „krást/loupit“.',
     exampleA: 'Two men robbed the bank yesterday.',
     exampleB: 'Someone stole my bicycle.',
     level: 'B1',
@@ -340,7 +340,7 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
     meaningA_cs: 'doufat (reálná možnost)',
     meaningB_cs: 'přát si (nereálné/minulost)',
     explanationCs:
-      'Hope = doufat v něco reálného (I hope it\'s sunny). Wish = přát si něco nereálného nebo litovat (I wish I were taller). Česky obojí „doufat/přát si“.',
+      'Hope = doufat v něco reálného (I hope it\'s sunny). Wish = přát si něco nereálného nebo litovat (I wish I were taller). Po „wish“ je sloveso v minulém čase.',
     exampleA: 'I hope you pass the exam.',
     exampleB: 'I wish I could fly.',
     level: 'B1',
@@ -357,9 +357,9 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
         wrongOption: 'wish',
       },
       {
-        sentence: 'She ___ she hadn\'t said those hurtful words.',
-        answer: 'wished',
-        wrongOption: 'hoped',
+        sentence: 'I ___ I hadn\'t said that. I feel terrible about it.',
+        answer: 'wish',
+        wrongOption: 'hope',
       },
     ],
   },
@@ -369,7 +369,7 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
     wordA: 'trip',
     wordB: 'travel',
     meaningA_cs: 'výlet, cesta (konkrétní)',
-    meaningB_cs: 'cestování (obecně)',
+    meaningB_cs: 'cestování, cestovat (obecně)',
     explanationCs:
       'Trip = konkrétní cesta/výlet (a business trip). Travel = cestování obecně, nepočitatelné (travel broadens the mind). Journey = delší cesta z bodu A do bodu B.',
     exampleA: 'We went on a school trip to London.',
@@ -442,7 +442,7 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
         wrongOption: 'except',
       },
       {
-        sentence: 'All students passed the test ___ one.',
+        sentence: 'All the students passed the test ___ one.',
         answer: 'except',
         wrongOption: 'accept',
       },
@@ -523,7 +523,7 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
     meaningA_cs: 'položit (něco)',
     meaningB_cs: 'ležet, lehnout si',
     explanationCs:
-      'Lay = položit něco (lay the book on the table) – potřebuje předmět. Lie = ležet (lie on the bed) – bez předmětu. Pozor: minulý čas lie = lay!',
+      'Lay = položit něco (lay the book on the table) – potřebuje předmět. Lie = ležet (lie on the bed) – bez předmětu. Pozor na minulý čas: lie → lay, lay → laid.',
     exampleA: 'Lay the books on the table, please.',
     exampleB: 'I like to lie on the grass and look at the sky.',
     level: 'B1',
@@ -540,9 +540,9 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
         wrongOption: 'lie',
       },
       {
-        sentence: 'I usually ___ in bed until 9 on Sundays.',
-        answer: 'lie',
-        wrongOption: 'lay',
+        sentence: 'My brother often ___ in bed until nine on Sundays.',
+        answer: 'lies',
+        wrongOption: 'lays',
       },
     ],
   },
@@ -656,7 +656,7 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
     category: 'false_friend',
     exercises: [
       {
-        sentence: 'I ___ live in Brno, but I\'m planning to move.',
+        sentence: 'I ___ (= at the moment) live in Brno, but I\'m planning to move.',
         answer: 'currently',
         wrongOption: 'actually',
       },
@@ -666,7 +666,7 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
         wrongOption: 'currently',
       },
       {
-        sentence: 'The shop is ___ closed for renovation.',
+        sentence: 'The shop is ___ (= now) closed for renovation.',
         answer: 'currently',
         wrongOption: 'actually',
       },
@@ -680,9 +680,9 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
     meaningA_cs: 'nakonec, časem (po delší době)',
     meaningB_cs: 'možná, eventuálně',
     explanationCs:
-      'Eventually = nakonec, po nějaké době (NE eventuálně!). Possibly = možná. Český „eventuálně“ ≠ anglické „eventually“.',
+      'Eventually = nakonec, po nějaké době (NE eventuálně!). Possibly = možná. České „eventuálně“ ≠ anglické „eventually“.',
     exampleA: 'He eventually found his keys under the sofa.',
-    exampleB: 'Could you possibly help me with this?',
+    exampleB: 'We could possibly meet on Friday.',
     level: 'B1',
     category: 'false_friend',
     exercises: [
@@ -692,7 +692,7 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
         wrongOption: 'possibly',
       },
       {
-        sentence: 'We could ___ go to the cinema tomorrow.',
+        sentence: 'Tom isn\'t at school today. He is ___ ill.',
         answer: 'possibly',
         wrongOption: 'eventually',
       },
@@ -708,17 +708,17 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
     explanationCs:
       'Sympathetic = soucitný, chápavý (NE sympatický!). Český „sympatický“ = likeable, nice, pleasant. Jeden z nejčastějších false friends.',
     exampleA: 'She was very sympathetic when I told her my problems.',
-    exampleB: 'He\'s a very likeable person — everyone enjoys his company.',
+    exampleB: 'He\'s a very likeable person – everyone enjoys his company.',
     level: 'B1',
     category: 'false_friend',
     exercises: [
       {
-        sentence: 'The teacher was ___ and listened to all my worries.',
+        sentence: 'My friends were very ___ to me when I was ill.',
         answer: 'sympathetic',
         wrongOption: 'likeable',
       },
       {
-        sentence: 'Tom is a really ___ guy — you\'ll like him immediately.',
+        sentence: 'Tom is a really ___ guy – you\'ll like him immediately.',
         answer: 'likeable',
         wrongOption: 'sympathetic',
       },
@@ -749,7 +749,7 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
         wrongOption: 'chef',
       },
       {
-        sentence: 'The food was delicious — please give our compliments to the ___.',
+        sentence: 'The food was delicious – please give our compliments to the ___.',
         answer: 'chef',
         wrongOption: 'boss',
       },
@@ -780,7 +780,7 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
         wrongOption: 'grammar school',
       },
       {
-        sentence: 'After primary school, she went to a ___.',
+        sentence: 'After primary school, she studied at a ___ for eight years.',
         answer: 'grammar school',
         wrongOption: 'gymnasium',
       },
@@ -794,8 +794,8 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
     meaningA_cs: 'látka, textilie',
     meaningB_cs: 'továrna',
     explanationCs:
-      'Fabric = látka, textilie (NE fabrika!). Český „fabrika“ = factory. Typický false friend.',
-    exampleA: 'This dress is made from a beautiful fabric.',
+      'Fabric = látka, textilie (NE fabrika!). Česká „fabrika“ = factory. Typický false friend.',
+    exampleA: 'This dress is made of a beautiful fabric.',
     exampleB: 'He works in a car factory.',
     level: 'B1',
     category: 'false_friend',
@@ -820,7 +820,7 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
     meaningA_cs: 'časopis',
     meaningB_cs: 'sklad, skladiště',
     explanationCs:
-      'Magazine = časopis (NE sklad!). Zastaralé české „magacín“ (= sklad) se anglicky řekne warehouse.',
+      'Magazine = časopis (NE sklad!). Zastaralý český „magacín“ (= sklad) se anglicky řekne warehouse.',
     exampleA: 'She reads fashion magazines every month.',
     exampleB: 'The goods are stored in a large warehouse.',
     level: 'A2',
@@ -884,9 +884,9 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
         wrongOption: 'condoms',
       },
       {
-        sentence: 'I prefer organic food without any ___.',
-        answer: 'preservatives',
-        wrongOption: 'condoms',
+        sentence: 'Salt is a natural ___ that keeps food fresh for longer.',
+        answer: 'preservative',
+        wrongOption: 'condom',
       },
     ],
   },
@@ -898,7 +898,7 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
     meaningA_cs: 'shoda, souběh',
     meaningB_cs: 'konkurence, soutěž',
     explanationCs:
-      'Concurrence = shoda, souběh událostí (NE konkurence!). Český „konkurence“ = competition. V obchodním kontextu také „competitors“.',
+      'Concurrence = shoda, souběh událostí (NE konkurence!). Česká „konkurence“ = competition. V obchodním kontextu také „competitors“.',
     exampleA: 'The concurrence of these events was surprising.',
     exampleB: 'There is a lot of competition in this market.',
     level: 'B1',
@@ -1119,7 +1119,7 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
         wrongOption: 'is used to',
       },
       {
-        sentence: 'I ___ waking up early — I\'ve done it for years.',
+        sentence: 'I ___ waking up early – I\'ve done it for years.',
         answer: 'am used to',
         wrongOption: 'used to',
       },
@@ -1138,9 +1138,9 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
     meaningA_cs: 'tak (+ přídavné jméno)',
     meaningB_cs: 'tak, takový (+ podstatné jméno)',
     explanationCs:
-      'So + adjective (so beautiful). Such + a/an + noun (such a beautiful day). Česky obojí „tak/takový“, ale anglická gramatika rozlišuje.',
-    exampleA: 'The movie was so boring.',
-    exampleB: 'It was such a boring movie.',
+      'So + přídavné jméno (so beautiful). Such + a/an + podstatné jméno, i s přídavným před ním (such a beautiful day). Česky obojí „tak/takový“, ale anglická gramatika rozlišuje.',
+    exampleA: 'The film was so boring.',
+    exampleB: 'It was such a boring film.',
     level: 'A2',
     category: 'czech_interference',
     exercises: [
@@ -1169,14 +1169,14 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
     meaningA_cs: 'příliš (negativní)',
     meaningB_cs: 'dost, dostatečně',
     explanationCs:
-      'Too = příliš (too hot = příliš horké). Enough = dostatečně (warm enough = dostatečně teplé). Pozor na pozici: too + adj, ale adj + enough.',
+      'Too = příliš (too hot = příliš horké). Enough = dostatečně (warm enough = dostatečně teplé). Pozor na pozici: too + přídavné jméno, ale přídavné jméno + enough.',
     exampleA: 'This coffee is too hot to drink.',
     exampleB: 'Is the soup warm enough?',
     level: 'A2',
     category: 'czech_interference',
     exercises: [
       {
-        sentence: 'This bag is ___ heavy — I can\'t carry it.',
+        sentence: 'This bag is ___ heavy – I can\'t carry it.',
         answer: 'too',
         wrongOption: 'enough',
       },
@@ -1198,9 +1198,9 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
     wordA: 'still',
     wordB: 'yet',
     meaningA_cs: 'stále, ještě (kladné věty)',
-    meaningB_cs: 'ještě (záporné věty a otázky)',
+    meaningB_cs: 'ještě (v záporu), už (v otázce)',
     explanationCs:
-      'Still = stále, pořád (v kladných větách, uprostřed). Yet = ještě (v záporných větách a otázkách, na konci). Česky obojí „ještě/stále“.',
+      'Still = pořád, ještě (hlavně v kladných větách, uprostřed). Yet stojí na konci: v záporu znamená „ještě“ (not finished yet = ještě ne), v otázce „už“ (Have you finished yet?).',
     exampleA: 'She still lives with her parents.',
     exampleB: 'He hasn\'t finished yet.',
     level: 'A2',
@@ -1212,7 +1212,7 @@ export const CONFUSABLE_PAIRS: ConfusablePair[] = [
         wrongOption: 'still',
       },
       {
-        sentence: 'He is ___ sleeping — don\'t wake him up.',
+        sentence: 'He is ___ sleeping – don\'t wake him up.',
         answer: 'still',
         wrongOption: 'yet',
       },

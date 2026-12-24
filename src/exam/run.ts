@@ -1,12 +1,11 @@
 import { kvDelete, kvGet, kvSet, addExamSession, getExamSessions } from '../db';
 import { recordAnswer, recordSession } from '../progress';
+import { RUN_KEY } from './names';
 import { EXAM_SETS, getSet } from './sets';
 import type { ExamSet } from './types';
 import { emptyAnswers, scoreExam, itemResults, sentenceAroundGap, answeredCount, type ExamAnswers, type ExamScore } from './scoring';
-import { minutesForMode, partsForMode, partInfo, type ExamMode, type PartNo } from './structure';
+import { minutesForMode, partsForMode, type ExamMode, type PartNo } from './structure';
 import { shuffleArray } from '../utils';
-
-export const RUN_KEY = 'exam:current';
 
 export interface ExamRun {
   id: string;
@@ -112,8 +111,8 @@ export function clearRun(): Promise<void> {
 
 export function setTitle(run: ExamRun): string {
   const ids = new Set(runParts(run).map((p) => run.sources[p - 1]));
-  if (ids.size > 1) return 'Mix ze všech sad';
-  return getSet([...ids][0])?.title ?? 'Cvičný test';
+  if (ids.size > 1) return 'Mix';
+  return getSet([...ids][0])?.title ?? 'Test';
 }
 
 /** Save the finished attempt: exam history, activity session, and gap mistakes. */
@@ -148,6 +147,7 @@ export async function submitRun(run: ExamRun): Promise<{ score: ExamScore; sessi
     answers: run.answers,
     sources: run.sources,
     parts,
+    activeMinutes: Math.max(1, Math.round(activeTime(run, endedAt) / 60_000)),
   });
 
   // Only answered items count as practice, and only active time (pauses excluded).
@@ -240,8 +240,7 @@ export function pickSetForPart(used: Set<string> | undefined): string {
   return (fresh ?? shuffleArray(EXAM_SETS)[0]).id;
 }
 
-export function partLabel(p: PartNo): string {
-  const info = partInfo(p);
-  const last = info.firstTask + info.items - 1;
-  return `Část ${p} · úlohy ${info.firstTask}–${last}`;
+/** Address that starts training of one part. */
+export function trainingUrl(part: PartNo, used?: Set<string>): string {
+  return `/exam/run?mode=part&part=${part}&set=${pickSetForPart(used)}`;
 }

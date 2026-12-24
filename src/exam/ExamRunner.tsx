@@ -1,334 +1,338 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
 import { onDialogChange, toast } from '../kit';
+import { enterFocusMode, setActiveSession } from '../lib/activeSession';
 import { safeConfirm } from '../lib/confirm';
-import { setActiveSession, enterFocusMode } from '../lib/activeSession';
-import { stopSpeaking } from '../tts';
 import { playComplete } from '../sounds';
+import { stopSpeaking } from '../tts';
+import { Drawer } from '../ui/Drawer';
+import { Icon } from '../ui/icons';
+import { Empty, PageHead } from '../ui/ui';
+import { AnswerSheet } from './AnswerSheet';
+import { clock } from './clock';
+import { Cover } from './Cover';
+import { PartHead } from './PartHead';
 import PartView from './PartViews';
-import ExamResults from './ExamResults';
-import { answeredCount, type ExamScore } from './scoring';
-import { partInfo, MODE_LABELS, type ExamMode, type PartNo } from './structure';
-import { createRun, loadRun, saveRun, submitRun, runParts, runSource, setTitle, partLabel, pauseRun, resumeRun, type ExamRun } from './run';
-import { EXAM_SETS } from './sets';
+import { createRun, loadRun, pauseRun, resumeRun, runParts, runSource, saveRun, setTitle, submitRun, type ExamRun } from './run';
+import { answeredCount } from './scoring';
+import { filled, makeRoom } from './start';
+import { MODE_LABELS, partInfo, partOfTask, type ExamMode, type PartNo } from './structure';
 
-type View = { kind: 'loading' } | { kind: 'run'; run: ExamRun } | { kind: 'done'; run: ExamRun; score: ExamScore } | { kind: 'missing' };
+type View =
+  | { kind: 'loading' | 'missing' }
+  | { kind: 'cover'; mode: Exclude<ExamMode, 'part'>; setId: string }
+  | { kind: 'run'; run: ExamRun }
+  | { kind: 'done'; attempt?: number };
 
-/** Seconds left; frozen while the run is paused (`frozenMs`, e.g. a dialog is open). */
-function useRemaining(deadline: number | null, frozenMs?: number): number | null {
+/** Seconds left; the value stands still while the run is paused. */
+function useRemaining(run: ExamRun | null): number | null {
+  const deadline = run?.timed ? run.deadline : null;
+  const frozen = run?.remainingMs;
   const [now, setNow] = useState(() => Date.now());
-  const frozen = frozenMs !== undefined;
   useEffect(() => {
-    if (!deadline || frozen) return;
+    if (!deadline || frozen !== undefined) return;
     const tick = () => setNow(Date.now());
     const first = window.setTimeout(tick, 0);
     const t = window.setInterval(tick, 1000);
-    document.addEventListener('visibilitychange', tick);
     return () => {
       window.clearTimeout(first);
       window.clearInterval(t);
-      document.removeEventListener('visibilitychange', tick);
     };
   }, [deadline, frozen]);
   if (!deadline) return null;
-  if (frozenMs !== undefined) return Math.max(0, Math.round(frozenMs / 1000));
-  return Math.max(0, Math.round((deadline - now) / 1000));
+  return Math.max(0, Math.round((frozen ?? deadline - now) / 1000));
 }
 
-function fmt(sec: number): string {
-  const h = Math.floor(sec / 3600);
-  const m = Math.floor((sec % 3600) / 60);
-  const s = sec % 60;
-  return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}` : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-}
+const MODES = new Set(['full', 'listening', 'reading', 'part']);
 
+/** Runs a test. The address says what to start; without parameters the unfinished one continues. */
 export default function ExamRunner() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const [view, setView] = useState<View>({ kind: 'loading' });
   const submitting = useRef(false);
 
-  // Create or resume a run from the URL.
+  const begin = useCallback(
+    async (run: ExamRun) => {
+      await saveRun(run);
+      navigate('/exam/run', { replace: true }); // a reload continues instead of starting over
+      window.scrollTo({ top: 0 });
+      setView({ kind: 'run', run });
+    },
+    [navigate],
+  );
+
+  const mounted = useRef(false);
+  const started = useRef(false);
   useEffect(() => {
-    let alive = true;
-    (async () => {
-      const mode = params.get('mode') as ExamMode | null;
-      const existing = await loadRun();
-      if (!alive) return;
-      if (mode) {
-        const run = createRun({
-          mode,
-          setId: params.get('set') ?? EXAM_SETS[0].id,
-          part: params.get('part') ? (Number(params.get('part')) as PartNo) : undefined,
-          practice: params.get('practice') === '1',
-          timed: params.get('timed') === '0' ? false : undefined,
-        });
-        await saveRun(run);
-        // Replace the URL so a reload resumes instead of starting over.
-        navigate('/exam/run', { replace: true });
-        setView({ kind: 'run', run });
-      } else if (existing) {
-        setView({ kind: 'run', run: resumeRun(existing) });
-      } else {
-        setView({ kind: 'missing' });
-      }
-    })();
+    mounted.current = true;
     return () => {
-      alive = false;
+      mounted.current = false;
     };
+  }, []);
+  useEffect(() => {
+    if (started.current) return; // once per visit: it may ask a question
+    started.current = true;
+    void (async () => {
+      const mode = params.get('mode');
+      if (mode && MODES.has(mode)) {
+        const setId = params.get('set') ?? 'set-a';
+        if (mode !== 'part') {
+          setView({ kind: 'cover', mode: mode as Exclude<ExamMode, 'part'>, setId });
+          return;
+        }
+        const part = Math.min(10, Math.max(1, Number(params.get('part')) || 1)) as PartNo;
+        const free = await makeRoom();
+        if (!mounted.current) return;
+        if (free) await begin(createRun({ mode: 'part', part, setId, practice: true }));
+        else navigate('/exam', { replace: true });
+        return;
+      }
+      const run = await loadRun();
+      setView(run ? { kind: 'run', run: resumeRun(run) } : { kind: 'missing' });
+    })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => () => stopSpeaking(), []);
 
-  // Persist progress (debounced); pause the clock when the page is left.
+  // Keep the run saved; the clock stops when the page is left.
   const run = view.kind === 'run' ? view.run : null;
-  const runRef = useRef<ExamRun | null>(null);
-  runRef.current = run;
+  const latest = useRef<ExamRun | null>(null);
+  latest.current = run;
   useEffect(() => {
-    const onHide = () => {
-      if (runRef.current && !submitting.current) void saveRun(pauseRun(runRef.current));
+    let left: ExamRun | null = null;
+    const leave = () => {
+      if (!latest.current || submitting.current) return;
+      left = pauseRun(latest.current);
+      void saveRun(left);
     };
-    window.addEventListener('pagehide', onHide);
+    // Back from the browser's page cache: go on from the moment the page was left.
+    const back = (e: PageTransitionEvent) => {
+      if (e.persisted && left) setView({ kind: 'run', run: resumeRun(left) });
+    };
+    window.addEventListener('pagehide', leave);
+    window.addEventListener('pageshow', back);
     return () => {
-      window.removeEventListener('pagehide', onHide);
-      onHide();
+      window.removeEventListener('pagehide', leave);
+      window.removeEventListener('pageshow', back);
+      leave();
     };
   }, []);
-  const running = view.kind === 'run';
-  const runId = view.kind === 'run' ? view.run.id : '';
+  useEffect(() => {
+    if (!run) return;
+    const t = window.setTimeout(() => !submitting.current && void saveRun(run), 400);
+    return () => window.clearTimeout(t);
+  }, [run]);
+
+  const running = !!run;
+  const runId = run?.id ?? '';
   useEffect(() => {
     if (!running) return;
-    const exitFocus = enterFocusMode();
+    const focus = enterFocusMode();
     const off = setActiveSession({
       id: runId,
       confirm: true,
       title: 'Přerušit test?',
-      message: 'Rozpracovaný test zůstane uložený (i se zbývajícím časem) a dokončíš ho později v sekci Maturita.',
+      message: 'Odpovědi i zbývající čas zůstanou uložené a v testu můžeš kdykoli pokračovat.',
       confirmLabel: 'Přerušit',
-      cancelLabel: 'Pokračovat v testu',
+      cancelLabel: 'Zůstat v testu',
       finalize: async () => {
         stopSpeaking();
-        if (runRef.current && !submitting.current) await saveRun(pauseRun(runRef.current));
+        if (latest.current && !submitting.current) await saveRun(pauseRun(latest.current));
       },
     });
     return () => {
       off();
-      exitFocus();
+      focus();
     };
   }, [running, runId]);
 
-  useEffect(() => {
-    if (!run) return;
-    const t = window.setTimeout(() => {
-      if (!submitting.current) void saveRun(run);
-    }, 400);
-    return () => window.clearTimeout(t);
-  }, [run]);
+  const update = useCallback((fn: (r: ExamRun) => ExamRun) => setView((v) => (v.kind === 'run' ? { kind: 'run', run: fn(v.run) } : v)), []);
 
-  const update = useCallback((fn: (r: ExamRun) => ExamRun) => {
-    setView((v) => (v.kind === 'run' ? { kind: 'run', run: fn(v.run) } : v));
-  }, []);
-
-  // The clock stops while a dialog (help, settings, confirmations) covers the test (C-05).
+  // The clock runs only while the test is on the screen: not under a dialog, not in a locked phone.
   useEffect(() => {
     if (!running) return;
-    return onDialogChange((open) => {
+    let covered = false;
+    const sync = () => {
       if (submitting.current) return;
-      update((r) => (open ? pauseRun(r) : resumeRun(r)));
+      const away = covered || document.hidden;
+      update((r) => (away ? pauseRun(r) : resumeRun(r)));
+      // The phone may close the app in the background without another word.
+      if (document.hidden && latest.current) void saveRun(pauseRun(latest.current));
+    };
+    const off = onDialogChange((open) => {
+      covered = open;
+      sync();
     });
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      off();
+      document.removeEventListener('visibilitychange', sync);
+    };
   }, [running, update]);
 
-  const submit = useCallback(async (r: ExamRun, reason?: 'timeout') => {
+  const submit = useCallback(async (r: ExamRun, late = false) => {
     if (submitting.current) return;
     submitting.current = true;
     stopSpeaking();
     try {
-      const { score } = await submitRun(r);
-      if (reason === 'timeout') toast('Čas vypršel — test byl automaticky odevzdán.', { variant: 'accent', duration: 5000 });
+      const { score, sessionId } = await submitRun(r);
+      if (late) toast('Čas vypršel, test se sám odevzdal.', { variant: 'accent', duration: 5000 });
       playComplete(score.ratio);
-      setView({ kind: 'done', run: r, score });
-      window.scrollTo({ top: 0 });
+      setView({ kind: 'done', attempt: sessionId });
     } catch (e) {
       console.error(e);
       submitting.current = false;
-      toast('Test se nepodařilo uložit. Zkus to prosím znovu.', { variant: 'danger' });
+      toast('Test se nepovedlo uložit. Zkus to prosím znovu.', { variant: 'danger' });
     }
   }, []);
 
-  const remaining = useRemaining(run?.timed ? run.deadline : null, run?.remainingMs);
+  const remaining = useRemaining(run);
   useEffect(() => {
-    if (run && remaining === 0) void submit(run, 'timeout');
+    if (run && remaining === 0) void submit(run, true);
   }, [remaining, run, submit]);
+  const before = useRef(remaining);
+  useEffect(() => {
+    if (remaining !== null && remaining <= 600 && before.current !== null && before.current > 600) toast('Zbývá 10 minut.', { variant: 'accent' });
+    before.current = remaining;
+  }, [remaining]);
 
-  if (view.kind === 'loading') return <div className="page-container"><div className="skeleton h-48 w-full" /></div>;
-
-  if (view.kind === 'missing') {
-    return (
-      <div className="page-container py-10 text-center">
-        <div className="mb-3 text-5xl" aria-hidden="true">🗂️</div>
-        <h1 className="page-title">Žádný rozpracovaný test</h1>
-        <p className="page-subtitle">Vyber si test v přehledu maturity.</p>
-        <button type="button" className="btn-primary" onClick={() => navigate('/exam')}>Přehled testů</button>
-      </div>
-    );
+  switch (view.kind) {
+    case 'loading':
+      return null;
+    case 'done':
+      return <Navigate to={view.attempt === undefined ? '/exam' : `/exam/history/${view.attempt}`} replace />;
+    case 'cover':
+      return (
+        <Cover
+          mode={view.mode}
+          setId={view.setId}
+          onStart={async () => {
+            if (await makeRoom()) await begin(createRun({ mode: view.mode, setId: view.setId }));
+          }}
+        />
+      );
+    case 'missing':
+      return (
+        <div className="page">
+          <PageHead title="Žádný rozdělaný test" back="/exam" />
+          <Empty title="Tady teď nic nečeká" action={<Link to="/exam" className="btn btn--go">Vybrat test</Link>}>
+            Rozdělaný test tu najdeš, když ho v půlce přerušíš.
+          </Empty>
+        </div>
+      );
+    case 'run':
+      return <Running run={view.run} update={update} remaining={remaining} onSubmit={(r) => void submit(r)} onLeave={() => navigate('/exam')} />;
   }
-
-  if (view.kind === 'done') {
-    const r = view.run;
-    const parts = runParts(r);
-    return (
-      <ExamResults
-        score={view.score}
-        parts={parts}
-        source={runSource(r)}
-        answers={r.answers}
-        title={r.mode === 'part' ? partInfo(r.part ?? 1).title : setTitle(r)}
-        subtitle={r.mode === 'part' ? `Trénink · ${partLabel(r.part ?? 1)}` : MODE_LABELS[r.mode]}
-        practice={r.practice}
-        onRetry={() => navigate('/exam')}
-      />
-    );
-  }
-
-  // Leaving (✕, tab bar, Back, "‹ Menu") asks first; the run stays saved and paused.
-  return <RunScreen run={view.run} update={update} remaining={remaining} onSubmit={(r) => void submit(r)} onQuit={() => navigate('/exam')} />;
 }
 
-const SHORT_MODE: Record<ExamMode, string> = { full: 'Celý test', listening: 'Poslech', reading: 'Čtení + jazyk', part: 'Trénink' };
-
-function RunScreen({
-  run,
-  update,
-  remaining,
-  onSubmit,
-  onQuit,
-}: {
+function Running({ run, update, remaining, onSubmit, onLeave }: {
   run: ExamRun;
   update: (fn: (r: ExamRun) => ExamRun) => void;
   remaining: number | null;
   onSubmit: (r: ExamRun) => void;
-  onQuit: () => void;
+  onLeave: () => void;
 }) {
   const parts = runParts(run);
-  const src = useMemo(() => runSource(run), [run]);
-  const current = parts.includes(run.current) ? run.current : parts[0];
-  const idx = parts.indexOf(current);
-  const info = partInfo(current);
-  const set = src(current);
-  const goto = (p: PartNo) => {
+  const source = runSource(run);
+  const at = parts.includes(run.current) ? run.current : parts[0];
+  const idx = parts.indexOf(at);
+  const training = run.mode === 'part';
+  const { done, total } = filled(run);
+  const [sheet, setSheet] = useState(false);
+  const [target, setTarget] = useState<{ task: number }>();
+
+  const turn = (p: PartNo) => {
     stopSpeaking();
+    setTarget(undefined);
     update((r) => ({ ...r, current: p }));
-    // The top bar is sticky (always "in view"), so scroll the page itself to the part heading.
-    requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    window.scrollTo({ top: 0 });
+  };
+  const goTo = (task: number) => {
+    setSheet(false);
+    const p = partOfTask(task);
+    if (p !== at) {
+      stopSpeaking();
+      update((r) => ({ ...r, current: p }));
+      window.scrollTo({ top: 0 });
+      // The name of a part leads to its beginning, a task in it to the task.
+      setTarget(task === partInfo(p).firstTask ? undefined : { task });
+    } else setTarget({ task });
   };
 
-  const totalItems = parts.reduce((s, p) => s + partInfo(p).items, 0);
-  const answered = parts.reduce((s, p) => s + answeredCount(p, run.answers), 0);
-
-  async function askSubmit() {
-    const missing = totalItems - answered;
+  async function hand() {
+    setSheet(false);
+    const empty = total - done;
     const ok = await safeConfirm({
-      title: run.mode === 'part' ? 'Zkontrolovat odpovědi?' : 'Odevzdat test?',
-      message: missing > 0
-        ? `Nevyplněno: ${missing} z ${totalItems} úloh. Za prázdnou odpověď se body neodečítají, ale ani nepřičítají.`
-        : 'Všechny úlohy jsou vyplněné. Po odevzdání uvidíš výsledek a rozbor chyb.',
-      confirmLabel: run.mode === 'part' ? 'Zkontrolovat' : 'Odevzdat',
+      title: training ? 'Zkontrolovat odpovědi?' : 'Odevzdat test?',
+      message: empty > 0 ? `Bez odpovědi: ${empty} z ${total}. Za špatnou odpověď se body neodečítají, takže se vyplatí tipnout.` : 'Vyplněné je všechno.',
+      confirmLabel: training ? 'Zkontrolovat' : 'Odevzdat',
       cancelLabel: 'Ještě ne',
     });
     if (ok) onSubmit(run);
   }
 
-  const intro = introFor(current, set);
-  const low = remaining !== null && remaining < 300;
-  const warn = remaining !== null && remaining < 600;
-
+  const last = idx === parts.length - 1;
+  const arch = <AnswerSheet parts={parts} source={source} answers={run.answers} at={at} onPick={goTo} />;
+  const handIn = <button type="button" className="btn btn--go" onClick={() => void hand()}>{training ? 'Zkontrolovat' : 'Odevzdat'}</button>;
   return (
-    <div className="page-container page-container--wide">
-      <div className="exam-topbar">
-        <button type="button" className="btn-ghost !px-2.5" onClick={onQuit} aria-label="Přerušit test">✕ <span className="hidden sm:inline">Přerušit</span></button>
-        <div className="min-w-0 flex-1">
-          <div className="truncate text-sm font-black text-fg">{setTitle(run)}</div>
-          <div className="truncate text-xs text-muted">
-            {SHORT_MODE[run.mode]} · {answered}/{totalItems} vyplněno
-          </div>
-        </div>
+    <div className={`page page--wide exam${training ? ' exam--part' : ''}`}>
+      <div className="xbar exam__bar">
+        <button type="button" className="xbar__exit" onClick={onLeave} aria-label="Přerušit test"><Icon name="close" /></button>
+        <p className="exam__title">
+          <b>{training ? `${at}. část` : setTitle(run)}</b> <span>{training ? setTitle(run) : MODE_LABELS[run.mode]}</span>
+        </p>
         {remaining !== null && (
-          <div className={`exam-timer ${low ? 'is-low' : warn ? 'is-warn' : ''}`} role="timer" aria-live="off" aria-label={`Zbývá ${Math.ceil(remaining / 60)} minut`}>
-            ⏱ {fmt(remaining)}
-          </div>
+          <span className={`exam__clock${remaining < 300 ? ' is-last' : remaining < 600 ? ' is-low' : ''}`} role="timer" aria-label={`Zbývá ${Math.ceil(remaining / 60)} minut`}>{clock(remaining)}</span>
         )}
-        <button type="button" className="btn-primary !px-3" onClick={askSubmit}>
-          {run.mode === 'part' ? 'Zkontrolovat' : 'Odevzdat'}
-        </button>
+        <span className="exam__hand">{handIn}</span>
       </div>
-
-      {parts.length > 1 && (
-        <nav className="exam-partnav" aria-label="Části testu">
-          {parts.map((p) => {
-            const done = answeredCount(p, run.answers);
-            const full = done === partInfo(p).items;
-            const sub = partInfo(p).subtest;
-            return (
-              <button
-                key={p}
-                type="button"
-                className={`exam-partnav__item exam-partnav__item--${sub} ${p === current ? 'is-current' : ''} ${full ? 'is-done' : done > 0 ? 'is-partial' : ''}`}
-                aria-current={p === current ? 'step' : undefined}
-                onClick={() => goto(p)}
-                title={`${partInfo(p).title} (${done}/${partInfo(p).items})`}
-              >
-                {p}
+      <div className="exam__cols">
+        <div className="exam__booklet">
+          <PartHead part={at} set={source(at)} />
+          <PartView
+            key={at}
+            part={at}
+            set={source(at)}
+            answers={run.answers}
+            onChange={(answers) => update((r) => ({ ...r, answers }))}
+            practice={run.practice}
+            plays={run.plays}
+            onPlay={(k) => update((r) => ({ ...r, plays: { ...r.plays, [k]: (r.plays[k] ?? 0) + 1 } }))}
+            target={target}
+          />
+          <nav className="exam__turn" aria-label="Části testu">
+            {!training && (
+              <button type="button" className="btn" disabled={idx === 0} onClick={() => turn(parts[idx - 1])} aria-label={idx > 0 ? `Zpět na ${parts[idx - 1]}. část` : 'Předchozí část'}>
+                <Icon name="back" /><span>{idx > 0 ? `${parts[idx - 1]}. část` : 'Zpět'}</span>
               </button>
-            );
-          })}
-        </nav>
-      )}
-
-      <header className="mb-4 mt-4">
-        <div className="eyebrow">
-          {partLabel(current)} · {info.items * info.pointsPerItem} bodů ({info.pointsPerItem} {info.pointsPerItem === 1 ? 'bod' : 'body'} za úlohu)
+            )}
+            {!training && (
+              <button type="button" className="btn exam__open" onClick={() => setSheet(true)}>
+                <Icon name="exam" />Arch {done}/{total}
+              </button>
+            )}
+            {last ? handIn : (
+              <button type="button" className={`btn${answeredCount(at, run.answers) === partInfo(at).items ? ' btn--go' : ''}`} onClick={() => turn(parts[idx + 1])}>
+                <span>{parts[idx + 1]}. část</span><Icon name="next" />
+              </button>
+            )}
+          </nav>
         </div>
-        <h1 className="mt-0.5 text-2xl font-black text-fg">{info.icon} {info.title}</h1>
-        <p className="mt-1 max-w-3xl text-sm text-muted">{intro}</p>
-      </header>
-
-      <PartView
-        part={current}
-        set={set}
-        answers={run.answers}
-        onChange={(a) => update((r) => ({ ...r, answers: a }))}
-        review={false}
-        practice={run.practice}
-        plays={run.plays}
-        onPlay={(k) => update((r) => ({ ...r, plays: { ...r.plays, [k]: (r.plays[k] ?? 0) + 1 } }))}
-      />
-
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <button type="button" className="btn-secondary" disabled={idx <= 0} onClick={() => goto(parts[idx - 1])}>‹ Předchozí část</button>
-        <span className="text-sm text-muted">Vyplněno {answeredCount(current, run.answers)} / {info.items}</span>
-        {idx < parts.length - 1 ? (
-          <button type="button" className="btn-primary" onClick={() => goto(parts[idx + 1])}>Další část ›</button>
-        ) : (
-          <button type="button" className="btn-primary" onClick={askSubmit}>{run.mode === 'part' ? 'Zkontrolovat' : 'Odevzdat test'}</button>
+        {!training && (
+          <aside className="sheet exam__arch" aria-label="Záznamový arch">
+            <p className="exam__archhead"><b>Záznamový arch</b> <span>{done} z {total}</span></p>
+            {arch}
+          </aside>
         )}
       </div>
+      {!training && (
+        <Drawer open={sheet} onClose={() => setSheet(false)} title={`Záznamový arch, ${done} z ${total}`}>
+          {arch}
+          <div className="drawer__foot"><button type="button" className="btn btn--go btn--big w-full" onClick={() => void hand()}>Odevzdat test</button></div>
+        </Drawer>
+      )}
     </div>
   );
 }
-
-function introFor(p: PartNo, set: ReturnType<ReturnType<typeof runSource>>): string {
-  switch (p) {
-    case 1: return 'Uslyšíte čtyři krátké nahrávky. Nejprve uslyšíte otázku a poté nahrávku. Ke každé úloze vyberte jeden správný obrázek A–D.';
-    case 2: return set.part2.introCs;
-    case 3: return set.part3.introCs;
-    case 4: return 'Uslyšíte čtyři krátké nahrávky. Nejprve uslyšíte otázku a poté nahrávku. Ke každé úloze vyberte jednu správnou odpověď A–D.';
-    case 5: return 'Přečtěte si pět krátkých textů. Ke každému vyberte jednu správnou odpověď A–D.';
-    case 6: return set.part6.introCs;
-    case 7: return set.part7.introCs;
-    case 8: return set.part8.introCs;
-    case 9: return set.part9.introCs;
-    case 10: return set.part10.introCs;
-  }
-}
-

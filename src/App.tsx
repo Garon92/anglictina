@@ -1,7 +1,6 @@
 import { useEffect, useState, Suspense, createContext, useContext, lazy, useCallback, useMemo } from 'react';
 import { Outlet } from 'react-router';
 import Layout from './components/Layout';
-import LoadingSkeleton from './components/LoadingSkeleton';
 import { getSettings, saveSettings } from './db';
 import { initTTS } from './tts';
 import type { UserSettings } from './types';
@@ -90,7 +89,7 @@ export default function App() {
     if (settings) applyFontSize(settings.fontSize);
   }, [settings?.fontSize]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // One daily goal (minutes) everywhere: ring on "Dnes", celebration toast, menu chip.
+  // One daily goal (minutes) everywhere: "Dnes", the celebration and the family menu.
   useEffect(() => {
     if (settings) setDailyGoalMinutes(settings.minutesPerDay);
   }, [settings?.minutesPerDay]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -120,7 +119,7 @@ export default function App() {
   return (
     <SettingsContext.Provider value={ctx}>
       <Layout>
-        <Suspense fallback={<LoadingSkeleton />}>
+        <Suspense fallback={null}>
           <Outlet />
         </Suspense>
       </Layout>
@@ -128,15 +127,11 @@ export default function App() {
   );
 }
 
+/** Shown only when loading takes noticeably long (the text fades in after a moment). */
 export function SplashScreen() {
   return (
-    <div className="g92-app items-center justify-center" role="status" aria-live="polite">
-      <div className="m-auto text-center">
-        <div className="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-2xl bg-accent text-2xl font-black text-accent-contrast shadow-3">
-          EN
-        </div>
-        <p className="animate-pulse text-sm text-muted">Načítám…</p>
-      </div>
+    <div className="g92-app shell" role="status">
+      <p className="splash">Načítám…</p>
     </div>
   );
 }

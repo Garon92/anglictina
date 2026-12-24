@@ -1,5 +1,5 @@
 import type { ExamSet } from './types';
-import { partInfo, partMax, PASS_RATIO, SUBTESTS, type PartNo, type Subtest } from './structure';
+import { partInfo, partMax, PASS_RATIO, type PartNo, type Subtest } from './structure';
 import { isAnswerCorrect, normalizeAnswer, wordCount } from '../lib/answer';
 
 /**
@@ -27,27 +27,48 @@ export function emptyAnswers(): ExamAnswers {
   };
 }
 
-/** Which set provides each part (index 0 = part 1). A single set for normal tests, mixed for "Mix". */
-export type PartSources = ExamSet[];
-
-/** Strip words printed around the answer line (e.g. "in ___", "£ ___") if the student typed them too. */
+/** Strip words printed around the answer line (e.g. "in ___", "£ ___") if they were typed too. */
 export function stripAffixes(user: string, prefix?: string, suffix?: string): string {
   let s = normalizeAnswer(user);
   const p = prefix ? normalizeAnswer(prefix) : '';
   const q = suffix ? normalizeAnswer(suffix) : '';
   if (p && s.startsWith(p + ' ')) s = s.slice(p.length + 1);
-  else if (p && s.startsWith(p) && /^[£$€]/.test(p)) s = s.slice(p.length).trim();
   if (q && s.endsWith(' ' + q)) s = s.slice(0, -q.length - 1);
+  if (/[£$€]/.test(p + q)) s = s.replace(/^[£$€]\s*|\s*[£$€]$/g, '');
   return s;
 }
 
-export function isOpenAnswerCorrect(user: string, accept: string[], prefix?: string, suffix?: string): boolean {
-  if (!user.trim()) return false;
-  if (wordCount(user) > 3 + (prefix ? wordCount(prefix) : 0) + (suffix ? wordCount(suffix) : 0)) return false;
+/** One letter missing, extra, changed, or two neighbours swapped; short words and numbers must be exact. */
+function slip(a: string, b: string): boolean {
+  if (a === b) return true;
+  if (Math.min(a.length, b.length) < 5 || a[0] !== b[0] || /\d/.test(a + b) || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (a[i] === b[i]) i++;
+  const [x, y] = [a.slice(i), b.slice(i)];
+  return x.slice(1) === y || x === y.slice(1) || x.slice(1) === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2));
+}
+
+/**
+ * Open answer in the listening part: at most three words. A missing or extra article does not
+ * matter there, and neither does one slip of the pen in a longer word ("spelling").
+ */
+export function checkOpen(user: string, accept: string[], prefix?: string, suffix?: string): 'right' | 'spelling' | 'wrong' {
+  const own = stripAffixes(user, prefix, suffix);
+  if (!own || wordCount(own) > 3) return 'wrong';
   const [first, ...rest] = accept;
-  if (isAnswerCorrect(user, first, rest)) return true;
-  const stripped = stripAffixes(user, prefix, suffix);
-  return stripped !== normalizeAnswer(user) && wordCount(stripped) <= 3 && isAnswerCorrect(stripped, first, rest);
+  if (isAnswerCorrect(own, first, rest) || isAnswerCorrect(user, first, rest)) return 'right';
+  const bare = (s: string) => normalizeAnswer(s).replace(/^(?:a|an|the) (?=.)/, '');
+  const mine = bare(own).split(' ');
+  for (const a of accept) {
+    const model = bare(a).split(' ');
+    if (model.join(' ') === mine.join(' ')) return 'right';
+    if (model.length === mine.length && model.every((w, i) => slip(mine[i], w)) && model.filter((w, i) => w !== mine[i]).length === 1) return 'spelling';
+  }
+  return 'wrong';
+}
+
+export function isOpenAnswerCorrect(user: string, accept: string[], prefix?: string, suffix?: string): boolean {
+  return checkOpen(user, accept, prefix, suffix) !== 'wrong';
 }
 
 /** Per-item correctness of a part. */
@@ -76,7 +97,7 @@ export function answeredCount(part: PartNo, a: ExamAnswers): number {
   return arr.filter((x) => x !== null && x !== '' && x !== undefined && !(typeof x === 'string' && !x.trim())).length;
 }
 
-export interface PartScore {
+interface PartScore {
   part: PartNo;
   points: number;
   max: number;
@@ -111,11 +132,6 @@ export function scoreExam(parts: PartNo[], sources: (p: PartNo) => ExamSet, answ
   return { parts: scores, points, max, ratio, passed: ratio >= PASS_RATIO - 1e-9, bySubtest };
 }
 
-export function subtestPct(s: { points: number; max: number }): number {
-  return s.max ? Math.round((s.points / s.max) * 100) : 0;
-}
-
-export { SUBTESTS };
 
 /** Sentence of a gap text containing gap n, with the gap replaced by "___" and other gaps by "…". */
 export function sentenceAroundGap(text: string, n: number): string {

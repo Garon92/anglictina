@@ -56,7 +56,7 @@ export const READING_TEXTS_EXTRA2: ReadingText[] = [
       'We can choose from two meals. Today there is chicken with rice or fish with potatoes. ' +
       'I choose chicken because I don\'t like fish. My friend Anna has the fish. ' +
       'After lunch, we have fruit or yoghurt. I always take an apple. ' +
-      'The lunch costs thirty crowns. I think the food is quite good.',
+      'Lunch costs thirty crowns. I think the food is quite good.',
     questions: [
       {
         id: 'read_extra2_02_q1',
@@ -100,7 +100,7 @@ export const READING_TEXTS_EXTRA2: ReadingText[] = [
       'On Monday and Wednesday, I train with my team after school. On Saturday, we have a match. ' +
       'My position is goalkeeper. I like it because I am tall and fast. ' +
       'My coach is Mr Novák. He is very nice but also strict. ' +
-      'Last week, we won our match two to one. I was very happy. My dream is to play for Sparta Praha one day.',
+      'Last week, we won our match two–one. I was very happy. My dream is to play for Sparta Prague one day.',
     questions: [
       {
         id: 'read_extra2_03_q1',
@@ -127,7 +127,7 @@ export const READING_TEXTS_EXTRA2: ReadingText[] = [
         id: 'read_extra2_03_q4',
         type: 'mcq',
         question: 'What was the score of last week\'s match?',
-        options: ['One to nil', 'Two to one', 'Three to two', 'Two to nil'],
+        options: ['One–nil', 'Two–one', 'Three–two', 'Two–nil'],
         answerIndex: 1,
       },
     ],
@@ -170,7 +170,7 @@ export const READING_TEXTS_EXTRA2: ReadingText[] = [
       {
         id: 'read_extra2_04_q4',
         type: 'tfns',
-        question: 'The narrator went cycling yesterday.',
+        question: 'The narrator has a new bike.',
         options: ['True', 'False', 'Not stated'],
         answerIndex: 2,
       },
@@ -368,7 +368,7 @@ export const READING_TEXTS_EXTRA2: ReadingText[] = [
     level: 'A2',
     topic: 'culture',
     text:
-      'Every December, there are beautiful Christmas markets in Brno. The biggest market is on Náměstí Svobody. ' +
+      'Every December, there are beautiful Christmas markets in Brno. The main market is in Freedom Square (náměstí Svobody). ' +
       'There are wooden stalls that sell handmade decorations, candles, and traditional Czech sweets. ' +
       'You can also buy hot drinks like mulled wine and hot chocolate. My favourite thing is trdelník, a sweet pastry cooked over a fire. ' +
       'In the evening, the square is full of lights and there is a big Christmas tree in the middle. ' +
@@ -378,7 +378,7 @@ export const READING_TEXTS_EXTRA2: ReadingText[] = [
       {
         id: 'read_extra2_09_q1',
         type: 'mcq',
-        question: 'Where is the biggest Christmas market in Brno?',
+        question: 'Where is the main Christmas market in Brno?',
         options: ['Náměstí Svobody', 'Zelný trh', 'Moravské náměstí', 'Šilingrovo náměstí'],
         answerIndex: 0,
       },
@@ -503,7 +503,7 @@ export const READING_TEXTS_EXTRA2: ReadingText[] = [
     level: 'A2',
     topic: 'nature',
     text:
-      'Last autumn, my family went on a trip to the Šumava mountains in the south-west of the Czech Republic. We stayed in a small cottage near Železná Ruda. ' +
+      'Last autumn, my family went on a trip to the Šumava Mountains in the south-west of the Czech Republic. We stayed in a small cottage near Železná Ruda. ' +
       'On Saturday morning, we went for a long walk through the forest. The trees were red, orange, and yellow. It was very beautiful. ' +
       'We walked along a path next to a small river. My dad showed me different types of trees and mushrooms. ' +
       'We saw a deer in the distance. I tried to take a photo, but it ran away too quickly. ' +
@@ -514,7 +514,7 @@ export const READING_TEXTS_EXTRA2: ReadingText[] = [
         id: 'read_extra2_12_q1',
         type: 'mcq',
         question: 'Where did the family stay?',
-        options: ['In a hotel in Železná Ruda', 'In a cottage near Železná Ruda', 'In a campsite by a river', 'At a friend\'s house in the mountains'],
+        options: ['In a hotel in Železná Ruda', 'In a cottage near Železná Ruda', 'At a campsite by a river', 'At a friend\'s house in the mountains'],
         answerIndex: 1,
       },
       {
@@ -527,7 +527,7 @@ export const READING_TEXTS_EXTRA2: ReadingText[] = [
       {
         id: 'read_extra2_12_q3',
         type: 'mcq',
-        question: 'What season did the family visit Šumava?',
+        question: 'In which season did the family visit Šumava?',
         options: ['Spring', 'Summer', 'Autumn', 'Winter'],
         answerIndex: 2,
       },
@@ -552,9 +552,9 @@ export const READING_TEXTS_EXTRA2: ReadingText[] = [
       'Our class team practised every lunchtime for two weeks before the tournament. ' +
       'On the day of the tournament, the weather was perfect — sunny and warm. Each match lasted twenty minutes. ' +
       'We won our first two matches easily, but the semi-final was very difficult. ' +
-      'The other team scored first, and we were losing one to nil at half time. Then our captain, Filip, scored two goals in the second half. ' +
-      'We won two to one and went to the final. Unfortunately, we lost the final three to two. ' +
-      'We were disappointed, but second place is still a great result. Our teacher gave everyone on the team a certificate.',
+      'The other team scored first, and we were losing one–nil at half-time. Then our captain, Filip, scored two goals in the second half. ' +
+      'We won two–one and went to the final. Unfortunately, we lost the final three–two. ' +
+      'We were disappointed, but second place is still a great result. Our teacher gave everyone in the team a certificate.',
     questions: [
       {
         id: 'read_extra2_13_q1',
@@ -655,7 +655,7 @@ export const READING_TEXTS_EXTRA2: ReadingText[] = [
         id: 'read_extra2_15_q1',
         type: 'mcq',
         question: 'Where does Colours of Ostrava take place?',
-        options: ['In a city park', 'In a concert hall', 'In a former industrial area', 'On a football field'],
+        options: ['In a city park', 'In a concert hall', 'In a former industrial area', 'On a football pitch'],
         answerIndex: 2,
       },
       {
@@ -744,7 +744,7 @@ export const READING_TEXTS_EXTRA2: ReadingText[] = [
     level: 'B1',
     topic: 'education',
     text:
-      'Many Czech teenagers start looking for part-time jobs when they are about sixteen. The most common jobs include working in cafés, shops, or tutoring younger students. ' +
+      'Many Czech teenagers start looking for part-time jobs when they are about sixteen. The most common jobs include working in cafés or shops and tutoring younger students. ' +
       'Earning your own money gives you a sense of independence and teaches you the value of hard work. However, balancing a job with school can be quite challenging. ' +
       'My classmate Petra works as a waitress in a café every Saturday and Sunday. She earns enough to pay for her hobbies and save a little each month. ' +
       'On the other hand, she admits that she sometimes feels tired on Monday mornings and has less time for homework and friends. ' +
@@ -903,7 +903,7 @@ export const READING_TEXTS_EXTRA2: ReadingText[] = [
       {
         id: 'read_extra2_20_q1',
         type: 'mcq',
-        question: 'Which animal has recently returned to the Czech Republic?',
+        question: 'According to the text, which animal has recently returned to the Czech Republic?',
         options: ['The Eurasian lynx', 'The grey wolf', 'The brown bear', 'The golden eagle'],
         answerIndex: 1,
       },

@@ -6,7 +6,7 @@ import type { ExamSet } from '../../exam/types';
  */
 export const SET_C: ExamSet = {
   id: 'set-c',
-  title: 'Cvičný test C',
+  title: 'Test C',
   descriptionCs:
     'Svatba, oprava bytu, kino a vaření, narozeninové překvapení pro mámu, výměnný pobyt ve Skotsku, městská knihovna, útulek pro zvířata, sportovní kluby, historie olympijských her a první letní brigáda.',
 
@@ -22,12 +22,7 @@ export const SET_C: ExamSet = {
           "W: It's too short for a church. And my black trousers are too simple for a wedding. I think I'll wear the long blue dress Grandma bought me last summer.",
           "M: Good choice. You'll look lovely in it.",
         ].join('\n'),
-        options: [
-          { emoji: '👗🔴', caption: 'a red dress' },
-          { emoji: '👚🟢', caption: 'a green skirt and top' },
-          { emoji: '👖⚫', caption: 'black trousers' },
-          { emoji: '👗🔵', caption: 'a long blue dress' },
-        ],
+        options: ['a red dress', 'a green skirt and top', 'black trousers', 'a long blue dress'],
         answer: 3,
         explanationCs:
           "Katie říká: „I think I'll wear the long blue dress Grandma bought me.“ Červené šaty, zelenou sukni i černé kalhoty zmíní, ale odmítne je.",
@@ -41,12 +36,7 @@ export const SET_C: ExamSet = {
           "M: I'm sorry to hear that. I'll come round this afternoon.",
           "W: Thanks. Your son fixed the bedroom window last week, so that's the only problem.",
         ].join('\n'),
-        options: [
-          { emoji: '🍳🚰', caption: 'the kitchen' },
-          { emoji: '🛁🚿', caption: 'the bathroom' },
-          { emoji: '🛋️📺', caption: 'the living room' },
-          { emoji: '🛏️🪟', caption: 'the bedroom' },
-        ],
+        options: ['the kitchen', 'the bathroom', 'the living room', 'the bedroom'],
         answer: 1,
         explanationCs:
           "Emma říká: „It's the shower in the bathroom. It's leaking.“ Kohoutek v kuchyni i topení v obývacím pokoji fungují a okno v ložnici už bylo opraveno.",
@@ -61,12 +51,7 @@ export const SET_C: ExamSet = {
           'M: No, on Fridays there are only two shows.',
           "W: Fine, let's go to the later one, then. I'll meet you there.",
         ].join('\n'),
-        options: [
-          { emoji: '🎬🕣', caption: 'half past eight' },
-          { emoji: '🎬🕖', caption: "seven o'clock" },
-          { emoji: '🎬🕗', caption: "eight o'clock" },
-          { emoji: '🎬🕡', caption: 'half past six' },
-        ],
+        options: ['half past eight', "seven o'clock", "eight o'clock", 'half past six'],
         answer: 0,
         explanationCs:
           'Představení v sedm je pro ženu moc brzy a v osm se nehraje, proto zvolí „the later one“, tedy film „at half past eight“.',
@@ -80,12 +65,7 @@ export const SET_C: ExamSet = {
           "M: Dad doesn't like pizza. I'm making chicken curry with rice. What you can smell is just the onions. I've started frying them.",
           'W: Lovely. Your mum loves curry.',
         ].join('\n'),
-        options: [
-          { emoji: '🍝', caption: 'a plate of spaghetti' },
-          { emoji: '🐟🥔', caption: 'fish and potatoes' },
-          { emoji: '🍗🍛', caption: 'chicken curry and rice' },
-          { emoji: '🍕', caption: 'a cheese pizza' },
-        ],
+        options: ['a plate of spaghetti', 'fish and potatoes', 'chicken curry and rice', 'a cheese pizza'],
         answer: 2,
         explanationCs:
           "Muž říká: „I'm making chicken curry with rice.“ Rybu chtěl, ale byla vyprodaná, a pizzu jeho táta nemá rád.",
@@ -170,7 +150,7 @@ export const SET_C: ExamSet = {
     script: [
       "W: Good morning, everyone. This is our English lesson, so I'm going to tell you about our new exchange programme in English. This year our school is starting a partnership with Kelburn Academy, a secondary school in Stirling, in the middle of Scotland.",
       "W: The first part of the exchange will be in May. We're leaving on Sunday the twelfth of May and coming back ten days later. We'll fly from Prague to Edinburgh, and a coach from the Scottish school will take us from the airport to Stirling. It's about an hour's drive.",
-      "W: There is space for sixteen students on this trip. If more of you are interested, we'll choose students by their English marks and by a short letter about why you want to go.",
+      "W: There is space for sixteen students on this trip. If more of you are interested, we'll choose students by their English marks and by a short letter about why they want to go.",
       "W: You'll stay with host families. Each of you will have a Scottish partner of about your age, and you'll live in his or her home. In the mornings you'll go to lessons with your partner, and in the afternoons we'll do activities together. Then in October your partners will come here and stay with your families, so please ask your parents first if they're happy to have a guest.",
       "W: We've planned some great trips. On the first Saturday we're going to take a boat trip on Loch Lomond, which is one of the most beautiful lakes in Scotland. We'll also visit Stirling Castle, and on our last day we're spending the whole day in Edinburgh.",
       "W: Now, what to bring. The weather in Scotland can change very quickly, even in May, so pack a waterproof jacket and some warm jumpers. Please also bring walking boots, not just trainers, because we'll walk in the hills. And it's a nice idea to give your host family a small present, something typical from the Czech Republic.",
@@ -205,19 +185,37 @@ export const SET_C: ExamSet = {
       },
       {
         question: 'What kind of shoes should the students bring?',
-        accept: ['walking boots', 'boots', 'some walking boots'],
+        accept: ['walking boots', 'boots', 'some walking boots', 'hiking boots', 'walking shoes'],
         explanationCs:
           'Učitelka říká: „Please also bring walking boots, not just trainers.“ Tenisky nestačí, protože budou chodit po kopcích.',
       },
       {
         question: 'What should the students give their host family?',
-        accept: ['a small present', 'small present', 'a present', 'present', 'a small gift', 'small gift', 'a gift', 'gift'],
+        accept: [
+          'a small present',
+          'small present',
+          'a present',
+          'present',
+          'a small gift',
+          'small gift',
+          'a gift',
+          'gift',
+          'small presents',
+          'presents',
+          'a Czech present',
+          'a Czech gift',
+          'a typical present',
+          'typical Czech present',
+          'something typical',
+          'something Czech',
+          'something typically Czech',
+        ],
         explanationCs:
           "Zazní: „it's a nice idea to give your host family a small present, something typical from the Czech Republic.“",
       },
       {
         question: 'Which meal do the students need pocket money for?',
-        accept: ['lunch', 'for lunch', 'lunches'],
+        accept: ['lunch', 'for lunch', 'lunches', 'their lunch', 'the lunch'],
         explanationCs:
           "Snídani a večeři zajistí hostitelská rodina, ale „you'll need some pocket money for lunch“.",
       },
@@ -308,8 +306,8 @@ export const SET_C: ExamSet = {
       },
       {
         kind: 'Text message',
-        text: "Hi Mia, I'm really sorry, but I can't meet you at the station at 3 as we planned. My bus has broken down and we're waiting for another one, so I'll be about 40 minutes late. Don't wait on the platform, it's freezing! Go to the café opposite the ticket office and order a hot chocolate for me too. I'll pay when I get there. Ben",
-        question: 'What does Ben want Mia to do?',
+        text: "Hi Amy, bad news! My bus has broken down and we're waiting for another one, so I won't be at the station at 3 as we planned. I'll be about half an hour late. Don't wait on the platform, it's freezing! Go to the café opposite the ticket office and order a hot chocolate for me too. I'll pay when I get there. Ben",
+        question: 'What does Ben want Amy to do?',
         options: [
           'wait for him in a café',
           'get on a bus to meet him',
@@ -509,7 +507,7 @@ export const SET_C: ExamSet = {
         ],
         answer: 1,
         explanationCs:
-          'Hannah „works seven days a week and has not had a holiday“. Zaměstnává jen dva lidi na částečný úvazek, dalších přes třicet pomáhá jako dobrovolníci, a Biscuit u ní zůstal („He never left“).',
+          'Hannah „works seven days a week and has not had a holiday“. Zaměstnává jen dva lidi na částečný úvazek, víc než třicet dalších pomáhá dobrovolně a Biscuit u ní zůstal („He never left“).',
       },
     ],
   },
@@ -523,7 +521,7 @@ export const SET_C: ExamSet = {
         text: "I'm 16. I've done swimming and football for years, so now I'd like to try something completely new and exciting – not just a gym. I can only train on weekday evenings because I work in my uncle's shop at weekends. I can't buy my own equipment, and my parents will pay £20 a month at most.",
         answer: 3,
         explanationCs:
-          'Lezecké centrum (D) má kurzy „on Tuesday and Thursday evenings“, vybavení je „included in the price“ a mladší 18 let platí „£18 a month“. Box (F) nevyhovuje, protože „you need to bring your own gloves“, a tenisový klub (G) stojí pro mladší 18 let 24 £ měsíčně.',
+          'Lezecké centrum (D) má kurzy „on Tuesday and Thursday evenings“, vybavení je „included in the price“ a mladší 18 let platí „£18 a month“. Box (F) nevyhovuje, protože „you need to bring your own gloves“, a tenisový klub (G) stojí pro mladší 18 let 24 liber měsíčně.',
       },
       {
         name: 'Margaret',
@@ -600,7 +598,7 @@ export const SET_C: ExamSet = {
       {
         options: ['more', 'most', 'much'],
         answer: 1,
-        explanationCs: 'Spojení „one of the + 3. stupeň“ vyžaduje superlativ: „one of the most famous“.',
+        explanationCs: '„Jedna z nejslavnějších“ vyžaduje 3. stupeň přídavného jména: „one of the most famous“. „More famous“ je 2. stupeň („slavnější“).',
       },
       {
         options: ['were organised', 'organised', 'have been organised'],
@@ -642,7 +640,7 @@ export const SET_C: ExamSet = {
       {
         options: ['had', 'were', 'did'],
         answer: 1,
-        explanationCs: 'Průběhový čas minulý se tvoří „were + -ing“: „they were still paying“.',
+        explanationCs: 'Průběhový čas minulý se tvoří „was/were + -ing“, po „they“ je „were“: „they were still paying“.',
       },
       {
         options: ['later', 'ago', 'before'],
@@ -657,7 +655,7 @@ export const SET_C: ExamSet = {
     introCs:
       'Přečtěte si blogový příspěvek o první letní brigádě. Do každé mezery (60–64) doplňte vždy jedno slovo tak, aby text dával smysl a byl gramaticky správný. Mezera 0 je příklad.',
     title: 'My First Summer Job',
-    text: "Last summer I got my first job {{0}} a waitress in a small café by the sea. Before that summer, I {{1}} never had a real job, so I was really nervous. On my first day I dropped a tray with six cups of coffee! Luckily, Mrs Green, {{2}} owner of the café, just laughed and told me not to worry. I soon learned to carry three plates at once and to remember orders without writing them down. The work was hard – I was on my feet {{3}} morning till night – but I met lots of friendly people. Some tourists were so happy with my service that {{4}} left me really good tips. On my last day, the staff gave me a card that {{5}} signed by all our regular customers. And the best news? Mrs Green has already offered me the job again next summer!",
+    text: "Last summer I got my first job {{0}} a waitress in a small café by the sea. Before that summer, I {{1}} never had a real job, so I was really nervous. On my first day I dropped a tray with six cups of coffee! Luckily, Mrs Green, {{2}} owner of the café, just laughed and told me not to worry. I soon learned to carry three plates at once and to remember orders without writing them down. The work was hard – I was on my feet {{3}} morning till night – but I met lots of friendly people. Some tourists were so happy with my service that {{4}} left me really good tips. On my last day, a small party {{5}} organised for me, and the staff gave me a card from all our regular customers. And the best news? Mrs Green has already offered me the job again for next summer!",
     example: 'as',
     gaps: [
       {
@@ -680,7 +678,7 @@ export const SET_C: ExamSet = {
       {
         accept: ['was'],
         explanationCs:
-          'Přání podepsali zákazníci – trpný rod v minulém čase: „a card that was signed by all our regular customers“.',
+          'Večírek někdo uspořádal – trpný rod v minulém čase: „a small party was organised for me“.',
       },
     ],
   },

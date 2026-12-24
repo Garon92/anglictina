@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const router = readFileSync(join(root, 'src/router.tsx'), 'utf8');
-const routes = [...router.matchAll(/page\('([^']+)'/g)].map((m) => m[1]).filter((p) => p !== '*' && !p.includes(':'));
+const routes = [...router.matchAll(/(?:page|drill)\('([^']+)'/g)].map((m) => m[1]).filter((p) => p !== '*' && !p.includes(':'));
 const html = readFileSync(join(dist, 'index.html'));
 for (const r of routes) {
   const dir = join(dist, r);

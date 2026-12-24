@@ -1,0 +1,302 @@
+/* Page frame: app bar with tabs (kit element), bottom tabs on phones, page column. */
+@layer base {
+  html {
+    scroll-padding-bottom: 6rem;
+  }
+  body {
+    font-size: var(--g92-fs-md);
+  }
+  #root {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: normal;
+  }
+  :focus-visible {
+    outline: 2px solid var(--g92-focus);
+    outline-offset: 2px;
+  }
+  [lang='en'] {
+    font-family: var(--en);
+  }
+  [lang='en'] [lang='cs'] {
+    font-family: var(--g92-font);
+  }
+}
+
+.g92-app.shell {
+  background: var(--g92-bg);
+}
+
+/* ── App bar (kit web component): quieter, with the sections inside on wide screens ── */
+.shell g92-appbar::part(bar) {
+  gap: 8px;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--g92-bg-elevated);
+  padding-inline: max(var(--g92-gutter), env(safe-area-inset-left, 0px)) max(calc(var(--g92-gutter) - 8px), env(safe-area-inset-right, 0px));
+}
+.shell g92-appbar::part(back) {
+  height: 32px;
+  border-radius: var(--g92-radius-sm);
+  background: transparent;
+  padding-inline: 6px 9px;
+  font-weight: 500;
+}
+.shell g92-appbar::part(button) {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--g92-radius-sm);
+}
+@media (pointer: coarse) {
+  .shell g92-appbar::part(button) {
+    width: 44px;
+    height: 44px;
+  }
+  .shell g92-appbar::part(back) {
+    height: 40px;
+  }
+}
+/* The smallest phones: only the grid stays from "Menu", so that the name of the app fits. */
+@media (max-width: 379px) {
+  .shell g92-appbar::part(bar) {
+    gap: 4px;
+  }
+  .shell g92-appbar::part(back) {
+    width: 40px;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+    font-size: 0;
+  }
+}
+.shell--focus g92-appbar {
+  display: none;
+}
+
+.appbar {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  gap: 1.25rem;
+  min-width: 0;
+}
+.appbar__name {
+  align-self: center;
+  font-family: var(--en);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.appbar__tabs {
+  display: none;
+}
+.appbar__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 0.7rem;
+  color: var(--g92-text-muted);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.appbar__tab:hover {
+  color: var(--g92-text);
+}
+.appbar__tab[aria-current='page'] {
+  color: var(--g92-text);
+  font-weight: 600;
+}
+.appbar__tab[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  inset: auto 0.7rem 0;
+  height: 2px;
+  background: var(--accent);
+}
+.appbar__action {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: var(--g92-radius-sm);
+  background: transparent;
+  color: var(--g92-text-muted);
+}
+.appbar__action:hover {
+  background: var(--g92-surface-2);
+  color: var(--g92-text);
+}
+@media (pointer: coarse) {
+  .appbar__action {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ── Bottom tabs (phones, tablets) ── */
+.tabbar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: var(--g92-z-sticky);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+  background: var(--g92-bg-elevated);
+  border-top: 1px solid var(--g92-border);
+}
+.tabbar__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  height: var(--tabbar-h);
+  color: var(--g92-text-muted);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.tabbar__item svg {
+  width: 23px;
+  height: 23px;
+}
+.tabbar__item[aria-current='page'] {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .tabbar__item {
+    flex-direction: row;
+    gap: 6px;
+    height: 40px;
+    font-size: 0.75rem;
+  }
+  :root {
+    --tabbar-h: 40px;
+  }
+}
+
+/* Messages sit above the tabs, not over the heading of the page. */
+@media (max-width: 899px) {
+  body:has(.shell:not(.shell--focus)) .g92-toasts {
+    top: auto;
+    bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 10px);
+  }
+}
+
+/* ── Page column ── */
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--g92-container);
+  margin-inline: auto;
+  padding: 1rem max(var(--g92-gutter), env(safe-area-inset-right, 0px)) calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 2rem)
+    max(var(--g92-gutter), env(safe-area-inset-left, 0px));
+}
+.shell--focus .main {
+  padding-top: 0;
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 900px) {
+  .appbar__tabs {
+    display: flex;
+  }
+  .tabbar {
+    display: none;
+  }
+  .main {
+    padding-top: 1.375rem;
+    padding-bottom: 3rem;
+  }
+  .shell--focus .main {
+    padding-top: min(5vh, 3rem);
+  }
+}
+
+.page {
+  width: 100%;
+  max-width: 44rem;
+  margin-inline: auto;
+}
+.page--wide {
+  max-width: none;
+}
+.page--mid {
+  max-width: 58rem;
+}
+
+.page__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.875rem;
+}
+.page__title {
+  font-size: var(--g92-fs-2xl);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+}
+.page__sub {
+  margin-top: 0.1875rem;
+  color: var(--g92-text-muted);
+  font-size: var(--g92-fs-md);
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  min-height: 32px;
+  margin: -0.375rem 0 0.125rem -0.375rem;
+  padding: 0 0.5rem 0 0.125rem;
+  border: 0;
+  border-radius: var(--g92-radius-sm);
+  background: none;
+  color: var(--g92-text-muted);
+  font-size: var(--g92-fs-sm);
+  text-decoration: none;
+}
+.back:hover {
+  color: var(--accent-text);
+}
+@media (pointer: coarse) {
+  .back {
+    min-height: 40px;
+    margin-top: -0.5rem;
+  }
+}
+
+.offline {
+  padding: 0.375rem 1rem;
+  background: var(--g92-warning-soft);
+  color: var(--g92-warning);
+  font-size: var(--g92-fs-sm);
+  text-align: center;
+}
+
+/* Loading: nothing for the first moment, so quick loads do not flicker. */
+.splash {
+  margin: auto;
+  color: var(--g92-text-muted);
+  animation: appear 0.2s 0.6s both;
+}
+.problem {
+  max-width: 30rem;
+  margin: 18vh auto 0;
+  padding: 0 1.25rem;
+}

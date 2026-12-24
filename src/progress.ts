@@ -1,6 +1,6 @@
 import {
   addDrillSession, getStats, saveStats, updateStreak, getMistake, putMistake, getAllMistakes,
-  getDrillSessions, getDrillSessionsOn, getDueCards, currentStreak, kvSet, kvDelete, kvEntries,
+  getDrillSessions, getDrillSessionsOn, getDueCards, currentStreak, kvSet, kvDelete, kvEntries, deleteMistakes,
 } from './db';
 import type { DrillSession, MistakeItem, UserStats } from './types';
 import { dayKey } from './lib/dates';
@@ -32,7 +32,7 @@ export async function minutesOnDay(day: string): Promise<number> {
 
 // ─── Sessions ────────────────────────────────────────────────────────
 
-export interface SessionInput {
+interface SessionInput {
   /** Module id from src/modules.ts */
   module: string;
   /** Broad type for older statistics (defaults to module). */
@@ -133,7 +133,7 @@ const PAGE_ID = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2
 /** Pending ids written by this page and still running here. */
 const ownPending = new Set<string>();
 
-export interface PendingSession {
+interface PendingSession {
   id: string;
   module: string;
   type?: string;
@@ -356,7 +356,7 @@ export async function getMistakeSummary(now = Date.now()): Promise<MistakeSummar
 
 // ─── Today ───────────────────────────────────────────────────────────
 
-export interface TodaySummary {
+interface TodaySummary {
   minutes: number;
   items: number;
   correct: number;
@@ -389,7 +389,6 @@ export async function forgiveMistake(module: string, itemId: string): Promise<vo
     const prev = await getMistake(key);
     if (!prev) return;
     if (prev.wrongCount <= 1) {
-      const { deleteMistakes } = await import('./db');
       await deleteMistakes([key]);
     } else {
       await putMistake({ ...prev, wrongCount: prev.wrongCount - 1 });

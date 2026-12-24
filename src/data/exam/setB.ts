@@ -6,7 +6,7 @@ import type { ExamSet } from '../../exam/types';
  */
 export const SET_B: ExamSet = {
   id: 'set-b',
-  title: 'Cvičný test B',
+  title: 'Test B',
   descriptionCs:
     'Sport, počasí, domácí mazlíček a kavárna, kurz vaření, městský půlmaraton, hostel u jezera, mladý vynálezce, prázdninové chaty, historie jízdního kola a ztracený pes.',
 
@@ -23,12 +23,7 @@ export const SET_B: ExamSet = {
           "W: Sounds fun. The only sport I've done this month is swimming.",
           'M: Come with us next time, then!',
         ].join('\n'),
-        options: [
-          { emoji: '🎾', caption: 'Playing tennis' },
-          { emoji: '🏇', caption: 'Horse riding' },
-          { emoji: '🧗', caption: 'Indoor climbing' },
-          { emoji: '🏊', caption: 'Going swimming' },
-        ],
+        options: ['playing tennis', 'horse riding', 'indoor climbing', 'going swimming'],
         answer: 2,
         explanationCs:
           'Jake poprvé zkusil lezení: „We went to the new indoor climbing centre instead. I\'d never tried it before.“ Na koně nešel, protože stáje byly zavřené, a tenis tentokrát nehrál.',
@@ -43,12 +38,7 @@ export const SET_B: ExamSet = {
           'M: Perfect. And what about Sunday?',
           'W: Cloudy and much colder, so Saturday is definitely better.',
         ].join('\n'),
-        options: [
-          { emoji: '☀️😎', caption: 'Sunny and warm' },
-          { emoji: '🌧️☂️', caption: 'Rainy all day' },
-          { emoji: '💨🌳', caption: 'Very windy' },
-          { emoji: '☁️🧣', caption: 'Cloudy and cold' },
-        ],
+        options: ['sunny and warm', 'rainy all day', 'very windy', 'cloudy and cold'],
         answer: 0,
         explanationCs:
           'Odpoledne bude „sunny and warm, about twenty-two degrees“. Vítr bude jen dopoledne, déšť o víkendu nebude a zataženo a chladno bude až v neděli.',
@@ -63,12 +53,7 @@ export const SET_B: ExamSet = {
           "W: Rocket? That's a funny name for a tortoise!",
           "M: I know. She's the slowest animal I've ever seen.",
         ].join('\n'),
-        options: [
-          { emoji: '🐕', caption: 'A dog' },
-          { emoji: '🐈', caption: 'A cat' },
-          { emoji: '🐇', caption: 'A rabbit' },
-          { emoji: '🐢', caption: 'A tortoise' },
-        ],
+        options: ['a dog', 'a cat', 'a rabbit', 'a tortoise'],
         answer: 3,
         explanationCs:
           'Rodina si nakonec vybrala želvu: „in the end we chose a tortoise“. Pes by vyžadoval moc času, sestra je alergická na kočky a králíka si nakonec nevzali.',
@@ -83,12 +68,7 @@ export const SET_B: ExamSet = {
           "M: No problem. So that's one tea and one chocolate muffin.",
           "W: That's right, thanks.",
         ].join('\n'),
-        options: [
-          { emoji: '🍫☕ 🍎🍰', caption: 'Hot chocolate and apple cake' },
-          { emoji: '🫖 🧁', caption: 'Tea and a muffin' },
-          { emoji: '🫖 🍰', caption: 'Tea and cheesecake' },
-          { emoji: '🍫☕ 🧁', caption: 'Hot chocolate and a muffin' },
-        ],
+        options: ['hot chocolate and apple cake', 'tea and a muffin', 'tea and cheesecake', 'hot chocolate and a muffin'],
         answer: 1,
         explanationCs:
           'Jablečný koláč došel, a tak si vzala muffin a pití změnila na čaj: „So that\'s one tea and one chocolate muffin.“',
@@ -110,7 +90,7 @@ export const SET_B: ExamSet = {
       'M: I did, in one of those little boxes. I wanted to have it for breakfast, but my brother found it in the fridge and ate the whole thing before I got up.',
       'W: Oh no! I had mine for lunch today. It was even better the next day.',
       'M: By the way, how much did you pay for the course? I paid seventy pounds for eight lessons.',
-      "W: It's the same for everyone, but I didn't pay it myself. It was a birthday present from my aunt. She knows I can only make pasta and toast.",
+      "W: It's the same for everyone, but I didn't pay for it myself. It was a birthday present from my aunt. She knows I can only make pasta and toast.",
       "M: Lucky you. Who were you cooking with last night? I was with that older man, Peter. He used to be a bus driver, and he says he's never cooked anything in his life.",
       "W: I was with Hannah, the girl who works at the bank. She's really nice, but she's very slow at cutting vegetables.",
       "M: Do you know what we're making next week?",
@@ -196,14 +176,14 @@ export const SET_B: ExamSet = {
       {
         question: 'How much do students pay for registration?',
         prefix: '£',
-        accept: ['15', 'fifteen', '£15', '15 pounds', 'fifteen pounds'],
+        accept: ['15', 'fifteen', '£15', '15 pounds', 'fifteen pounds', '15.00'],
         explanationCs:
           '„Registration costs twenty-five pounds, but students pay only fifteen pounds.“ Částku 25 liber platí ostatní běžci.',
       },
       {
-        question: 'How old must the runners be at least?',
+        question: 'How old do you have to be to run in the half-marathon?',
         suffix: 'years old',
-        accept: ['16', 'sixteen', '16 years', 'sixteen years', '16 years old'],
+        accept: ['16', 'sixteen', '16 years', 'sixteen years', '16 years old', 'at least 16', 'at least sixteen', '16+'],
         explanationCs: '„All runners must be at least sixteen years old.“',
       },
       {
@@ -214,29 +194,34 @@ export const SET_B: ExamSet = {
           'mountain bikes',
           'a bike',
           'bike',
+          'bikes',
         ],
         explanationCs:
           '„The fastest man and the fastest woman will each win a mountain bike.“ Medaili a tričko dostane každý, kdo doběhne.',
       },
       {
         question: 'What does the hospital want to build?',
-        accept: ['a garden', 'garden', 'a new garden'],
+        accept: ['a garden', 'garden', 'a new garden', 'the garden'],
         explanationCs:
           '„The hospital wants to build a garden where young patients and their families can relax outside.“',
       },
       {
         question: 'Which street will be closed until 2 p.m.?',
-        accept: ['Bridge Street', 'Bridge St', 'Bridge St.'],
+        accept: ['Bridge Street', 'Bridge St', 'Bridge St.', 'Bridge'],
         explanationCs:
           '„Bridge Street will be closed from seven in the morning until two in the afternoon.“ Market Square bude uzavřené jen do 11 hodin.',
       },
       {
         question: 'Where can people who come by car park for free?',
+        prefix: 'at',
         accept: [
           'the shopping centre',
           'shopping centre',
           'the shopping center',
           'shopping center',
+          'a shopping centre',
+          'the shopping mall',
+          'shopping mall',
         ],
         explanationCs: '„If you\'re coming to watch by car, you can park for free at the shopping centre.“',
       },
@@ -261,9 +246,9 @@ export const SET_B: ExamSet = {
           'Let má zpoždění kvůli technické závadě: „there is a small technical problem with the plane“. Počasí v Dublinu je dobré a změna brány důvodem zpoždění není.',
       },
       {
-        question: 'What will the weather be like on Saturday?',
+        question: 'What will the weather be like on Wednesday?',
         script: [
-          "M: And now the weather for the weekend. Friday will be grey and wet everywhere, with heavy rain in the afternoon. On Saturday the rain will move away to the east, and most of us will have a dry and sunny day. It will be quite cold in the morning, only about five degrees, but it will feel much warmer by the afternoon. On Sunday, strong winds will arrive from the west, so if you're planning a trip to the coast, Saturday is the better day.",
+          "M: And now the weather for the next three days. Tuesday will be grey and wet everywhere, with heavy rain in the afternoon. On Wednesday the rain will move away to the east, and most of us will have a dry and sunny day. It will be quite cold in the morning, only about five degrees, but it will feel much warmer by the afternoon. On Thursday, strong winds will arrive from the west, so if you're planning a trip to the coast, Wednesday is the better day.",
         ].join('\n'),
         options: [
           'Wet in the afternoon.',
@@ -273,7 +258,7 @@ export const SET_B: ExamSet = {
         ],
         answer: 3,
         explanationCs:
-          'V sobotu bude ráno chladno (asi 5 stupňů), ale odpoledne tepleji: „it will feel much warmer by the afternoon“. Déšť bude v pátek a silný vítr v neděli.',
+          'Ve středu bude ráno chladno (asi 5 stupňů), ale odpoledne tepleji: „it will feel much warmer by the afternoon“. Déšť bude v úterý a silný vítr ve čtvrtek.',
       },
       {
         question: "If Mr Grant doesn't call back, when will he see the dentist?",
@@ -361,17 +346,17 @@ export const SET_B: ExamSet = {
       },
       {
         kind: 'Text message',
-        text: "Hi Mia, I'm really sorry, but I can't meet you at the cinema at 7. My boss wants me to stay at work until 8. Could we go to the 8.45 show instead? I've already bought tickets for 7 online, but I'll call the cinema and ask them to change them. If they can't, let's just get a pizza and see the film another day. Let me know! Kate",
+        text: "Hi Mia, I'm really sorry, but I can't meet you at the escape room at 7. My boss wants me to stay at work until 8. Could we go at 8.30 instead? I've already booked the room for 7 online, but I'll call them and ask them to change it. If they can't, let's just get a pizza and do the escape room another day. Let me know! Kate",
         question: 'Why is Kate writing to Mia?',
         options: [
           'To invite her to a pizza restaurant.',
-          'To ask her to buy the cinema tickets.',
+          'To ask her to book the escape room.',
           'To suggest meeting later.',
-          'To tell her the film has been cancelled.',
+          'To tell her the escape room is closed.',
         ],
         answer: 2,
         explanationCs:
-          'Kate navrhuje pozdější představení: „Could we go to the 8.45 show instead?“ Pizza je jen náhradní plán.',
+          'Kate navrhuje pozdější čas: „Could we go at 8.30 instead?“ Pizza je jen náhradní plán a únikovou hru už Kate rezervovala sama.',
       },
       {
         kind: 'Club announcement',
@@ -388,7 +373,7 @@ export const SET_B: ExamSet = {
         ],
         answer: 3,
         explanationCs:
-          'Mění se začátek tréninku juniorů (8–12 let): „will start at 5.30 p.m. instead of 5 p.m.“ Tréninky seniorů zůstávají stejné.',
+          'Mění se začátek tréninku juniorů (8–12 let): „will start at 5.30 p.m. instead of 5 p.m.“ Tréninky starších plavců („seniors“) zůstávají stejné.',
       },
     ],
   },
@@ -399,7 +384,7 @@ export const SET_B: ExamSet = {
     title: 'Lake Carrow Youth Hostel',
     text: [
       'Welcome to Lake Carrow Youth Hostel, a friendly place to stay right on the shore of one of the most beautiful lakes in the north of England. The hostel is a ten-minute walk from the Carrow Bridge bus stop, and there is free parking for guests who arrive by car.',
-      'Rooms\nWe have 18 rooms with space for 72 guests. Most rooms have four beds, but there are also two larger rooms with eight beds, which are popular with school groups. Every room has its own shower and toilet. Towels are not included, but you can rent one at reception for £2.',
+      'Rooms\nWe have 18 rooms with space for 80 guests. Most rooms have four beds, but there are also two larger rooms with eight beds, which are popular with school groups. Every room has its own shower and toilet. Towels are not included, but you can rent one at reception for £2.',
       'Prices\nA bed in a four-bed room costs £24 per night. If you want a private room, you can book a whole four-bed room for £80 per night. Guests under 18 get a 10% discount, and members of the Youth Hostel Association pay £3 less per night.',
       'Breakfast and meals\nBreakfast is served from 7.30 to 9.30 a.m. in our dining room, which has a wonderful view of the lake. It is not included in the price and costs £6. Guests can also cook their own meals in the guest kitchen, which is open from 7 a.m. to 10 p.m. If you want a packed lunch for a day out, please order it at reception the evening before.',
       'Activities\nFrom May to September you can rent kayaks and bikes at the hostel. Kayaks can be used from 9 a.m. to 6 p.m., and everyone on the water must wear a life jacket, which we lend you free of charge. Swimming is allowed only near our small beach, because the water in the middle of the lake is very deep and cold. Every Friday evening, a local guide takes guests on a free night walk to look for owls.',
@@ -471,7 +456,7 @@ export const SET_B: ExamSet = {
       'Then he had an idea. “Every morning of her life, Grandma has made a cup of tea. So I thought: what if the kettle could tell us that she\'s OK?” Daniel designed a small plastic box that sits under the kettle and notices when someone lifts it. If nobody uses the kettle by ten o\'clock in the morning, the box automatically sends a text message to three members of the family.',
       'Building it was not easy. Daniel had learned some basic programming at an after-school club, but he had never made anything electronic before. He watched online videos, asked his physics teacher for advice and failed many times. “The first version sent my mum twenty messages in one minute,” he laughs. After four months of work, the box finally worked properly. All the parts together cost less than fifteen pounds.',
       'In the spring, Daniel\'s teacher encouraged him to enter a national competition for young inventors. Out of more than six hundred projects, his ‘Kettle Friend’ won first prize. Since then, over fifty families have asked him to build one for them, and a large electronics company has offered to produce it. Daniel hasn\'t said yes yet. “I want it to stay cheap,” he says. “It should be for everyone, not only for people with lots of money.”',
-      'And what does Rose think? “At first I told him it was a silly idea,” she admits. “Now I\'m really proud of it. I show it to all my friends at the café.”',
+      'And what does Rose think? “At first I told him it was a silly idea,” she admits. “Now I\'m really proud of it. I show it to all my friends when they come for tea.”',
       'Daniel hopes to study engineering at university one day. But first, he has another job to do: Rose\'s neighbour wants a Kettle Friend too.',
     ].join('\n\n'),
     questions: [
@@ -693,7 +678,8 @@ export const SET_B: ExamSet = {
       },
       {
         accept: ['myself'],
-        explanationCs: 'Zvratné zájmeno: I blamed myself = dával(a) jsem vinu sám (sama) sobě.',
+        explanationCs:
+          'Zvratné zájmeno, protože jde o tutéž osobu (I – myself): blame myself = dávat vinu sobě, vyčítat si něco.',
       },
       {
         accept: ['for'],

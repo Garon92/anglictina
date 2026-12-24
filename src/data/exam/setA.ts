@@ -6,7 +6,7 @@ import type { ExamSet } from '../../exam/types';
  */
 export const SET_A: ExamSet = {
   id: 'set-a',
-  title: 'Cvičný test A',
+  title: 'Test A',
   descriptionCs:
     'Školní výlet na hory, botanická zahrada, hudební festival, cesta na kole k moři, jazykové kurzy v zahraničí a historie čokolády.',
 
@@ -22,12 +22,7 @@ export const SET_A: ExamSet = {
           "M: They're on my head, look. Oh no, wait! My phone charger is still in the kitchen, next to the kettle.",
           'W: Well, run and get it. The taxi will be here in five minutes.',
         ].join('\n'),
-        options: [
-          { emoji: '🪥', caption: 'a toothbrush' },
-          { emoji: '🩳🌊', caption: 'swimming shorts' },
-          { emoji: '📱🔌', caption: 'a phone charger' },
-          { emoji: '🕶️☀️', caption: 'sunglasses' },
-        ],
+        options: ['a toothbrush', 'swimming shorts', 'a phone charger', 'sunglasses'],
         answer: 2,
         explanationCs:
           'Jack říká: „My phone charger is still in the kitchen“ – nabíječku zapomněl v kuchyni. Kartáček i plavky už sbalil a sluneční brýle má na hlavě.',
@@ -41,12 +36,7 @@ export const SET_A: ExamSet = {
           'W: He does, but Grandma always gives him books. So I bought him a board game. We can all play it together at the weekend.',
           "M: Great idea. I think I'll get him some chocolate.",
         ].join('\n'),
-        options: [
-          { emoji: '🎲♟️', caption: 'a board game' },
-          { emoji: '⚽👕', caption: 'a football shirt' },
-          { emoji: '📚', caption: 'a book' },
-          { emoji: '🍫', caption: 'some chocolate' },
-        ],
+        options: ['a board game', 'a football shirt', 'a book', 'some chocolate'],
         answer: 0,
         explanationCs:
           'Lucy říká: „So I bought him a board game.“ Dres byl moc drahý, knihy mu dává babička a čokoládu mu koupí kamarád.',
@@ -61,12 +51,7 @@ export const SET_A: ExamSet = {
           "W: Oh, right. And I'm afraid I can't drive you. I've got to be at work by seven.",
           "M: Don't worry, Mum. It's only half an hour on foot. I'll leave now.",
         ].join('\n'),
-        options: [
-          { emoji: '🚲', caption: 'by bike' },
-          { emoji: '🚌', caption: 'by bus' },
-          { emoji: '🚗', caption: 'by car' },
-          { emoji: '🚶🎒', caption: 'on foot' },
-        ],
+        options: ['by bike', 'by bus', 'by car', 'on foot'],
         answer: 3,
         explanationCs:
           'Kolo má píchlé, autobusy kvůli stávce nejezdí a maminka ho nemůže odvézt. Tom říká: „It\'s only half an hour on foot. I\'ll leave now.“ – půjde pěšky.',
@@ -81,12 +66,7 @@ export const SET_A: ExamSet = {
           "M: I've just checked there. Oh, here they are! Under the newspaper on the sofa.",
           'W: Of course. You were reading it before breakfast.',
         ].join('\n'),
-        options: [
-          { emoji: '🔑🚪', caption: 'on the table' },
-          { emoji: '🔑📰🛋️', caption: 'under the newspaper' },
-          { emoji: '🔑🧥', caption: 'in his jacket' },
-          { emoji: '🔑🛁', caption: 'in the bathroom' },
-        ],
+        options: ['on the table', 'under the newspaper', 'in his jacket', 'in the bathroom'],
         answer: 1,
         explanationCs:
           'Muž klíče najde: „Here they are! Under the newspaper on the sofa.“ Na stolku u dveří, v kapse bundy ani v koupelně nebyly.',
@@ -103,8 +83,8 @@ export const SET_A: ExamSet = {
       "M: Yes, I'm fine now, thanks. It was flu, but it's over. So come on, tell me everything.",
       'W: Well, nothing really went as planned. First, our bus broke down on the motorway, about an hour after we left school.',
       'M: Oh no. What did you do?',
-      'W: We waited at a petrol station for nearly three hours until another bus came. So we got to the hostel at nine in the evening, not at lunchtime.',
-      'M: So you missed the first walk?',
+      'W: We waited at a petrol station for nearly three hours until another bus came. So we got to the hostel at nine in the evening, not at six.',
+      'M: So you missed the evening walk?',
       'W: Yes, and our dinner was cold because the cook had made it hours before. But the owner of the hostel made us all hot chocolate, which was really nice of her.',
       "M: And did you climb the big mountain on Saturday? That was the main plan, wasn't it?",
       "W: No, we didn't. It rained all day and there was thick fog, so our teacher, Mr Hill, said it was too dangerous. We went to a glass museum in the town instead.",
@@ -178,7 +158,7 @@ export const SET_A: ExamSet = {
       'W: First, our opening hours. From April to September, the garden is open every day from nine in the morning until seven in the evening. From October to March, we close earlier, at four o\'clock. Please remember that the last entry is always one hour before closing time.',
       "W: Now, tickets. You have already paid at the gate today, but if you want to come back, an adult ticket costs eight pounds and a student ticket is five pounds. Children under six get in free. And if you think you'll visit often, a year pass is great value at thirty pounds.",
       'W: The garden is quite big, so please take a map from the box next to me. The main path goes all the way round the lake, and the walk takes about forty minutes.',
-      "W: Our most popular attraction is the Butterfly House. It's a warm greenhouse in the glass building behind the lake, and more than two hundred butterflies fly freely there among tropical plants. Please don't touch them. And before you leave, check your clothes, because sometimes our butterflies like to travel home with visitors!",
+      "W: Our most popular attraction is the Butterfly House. It's a warm greenhouse behind the lake, and more than two hundred butterflies fly freely there among tropical plants. Please don't touch them. And before you leave, check your clothes, because sometimes our butterflies like to travel home with visitors!",
       "W: If you get hungry, the Orange Tree Café is next to the rose garden. It serves hot meals until three o'clock, and after that you can still get cakes and drinks. And please don't feed the ducks on the lake with bread. It makes them ill.",
       "W: At eleven o'clock and at two o'clock, one of our gardeners leads a free guided tour. It lasts about an hour and starts at the big fountain near the main entrance. Today's tour is about plants that people use as medicine, so it should be really interesting.",
       'W: Finally, a few rules. Dogs are welcome, but they must stay on a lead. Please keep to the paths and don\'t pick any flowers. If you have a question or you lose something, come to the information centre next to the gift shop.',
@@ -203,6 +183,14 @@ export const SET_A: ExamSet = {
           'at 4',
           "at four o'clock",
           "at 4 o'clock",
+          'four pm',
+          'at 4 pm',
+          'at 4pm',
+          'at 4 p.m.',
+          '4.00 pm',
+          '4:00 pm',
+          'at 16.00',
+          'at 16:00',
         ],
         explanationCs:
           'Průvodkyně říká: „From October to March, we close earlier, at four o\'clock.“ Sedm hodin večer platí pro období od dubna do září.',
@@ -210,7 +198,7 @@ export const SET_A: ExamSet = {
       {
         question: 'How much does a student ticket cost?',
         prefix: '£',
-        accept: ['5', 'five', '5 pounds', 'five pounds', '£5'],
+        accept: ['5', 'five', '5 pounds', 'five pounds', '£5', '5.00'],
         explanationCs:
           '„A student ticket is five pounds.“ Osm liber stojí vstupenka pro dospělé a třicet liber roční permanentka.',
       },
@@ -224,6 +212,11 @@ export const SET_A: ExamSet = {
           'under six',
           'under 6',
           'under-sixes',
+          'under sixes',
+          'under 6s',
+          'under-6s',
+          'under six years',
+          'under 6 years',
         ],
         explanationCs: 'V nahrávce zazní: „Children under six get in free.“',
       },
@@ -238,13 +231,18 @@ export const SET_A: ExamSet = {
           '40 min',
           '40',
           'forty',
+          'about 40 mins',
+          'about 40 min',
+          'about 40',
+          'around 40 minutes',
+          'around forty minutes',
         ],
         explanationCs:
           '„The main path goes all the way round the lake, and the walk takes about forty minutes.“',
       },
       {
         question: 'What should visitors check before they leave the Butterfly House?',
-        accept: ['clothes', 'their clothes', 'your clothes', 'the clothes', 'their clothing'],
+        accept: ['clothes', 'their clothes', 'your clothes', 'the clothes', 'their clothing', 'clothing'],
         explanationCs:
           'Průvodkyně říká: „before you leave, check your clothes“ – motýli se totiž rádi „svezou“ s návštěvníky domů.',
       },
@@ -264,6 +262,8 @@ export const SET_A: ExamSet = {
           'fountain',
           'at the fountain',
           'by the fountain',
+          'near the fountain',
+          'at big fountain',
           'near the entrance',
           'near main entrance',
         ],
@@ -272,7 +272,7 @@ export const SET_A: ExamSet = {
       },
       {
         question: 'Dogs are welcome in the garden. What must they stay on?',
-        accept: ['a lead', 'lead', 'on a lead', 'a leash', 'leash', 'on a leash', 'the lead'],
+        accept: ['a lead', 'lead', 'on a lead', 'a leash', 'leash', 'on a leash', 'the lead', 'on the lead', 'their lead', 'on lead', 'leads', 'on leads'],
         explanationCs:
           '„Dogs are welcome, but they must stay on a lead.“ Na cestách (paths) mají zůstat návštěvníci.',
       },
@@ -284,7 +284,7 @@ export const SET_A: ExamSet = {
       {
         question: 'Where should passengers for Bristol go to catch their train?',
         script: [
-          'W: Good afternoon. This is an announcement for passengers waiting for the two twenty-five train to Bristol. Because of a problem with the signals near Reading, this train will leave about twenty minutes late. Please note that it will now depart from platform six, not platform two. The café on platform two is open if you would like a hot drink while you wait. Passengers travelling with bicycles should speak to a member of staff. We are sorry for the delay.',
+          'W: Good afternoon. This is an announcement for passengers waiting for the two twenty-five train to Bristol. Because of a problem with the signals near Swindon, this train will leave about twenty minutes late. Please note that it will now depart from platform six, not platform two. The café on platform two is open if you would like a hot drink while you wait. Passengers travelling with bicycles should speak to a member of staff. We are sorry for the delay.',
         ].join('\n'),
         options: ['to platform two', 'to the café', 'to a member of staff', 'to platform six'],
         answer: 3,
@@ -614,7 +614,7 @@ export const SET_A: ExamSet = {
         text: "I've never studied Spanish, but I'd like to start this summer, so I need a course for complete beginners. I'm fifteen, and my parents say I can't spend more than €700, including accommodation. I also want to see more than just the classroom, so trips to interesting places would be great.",
         answer: 6,
         explanationCs:
-          'Kurz G: španělština pro všechny úrovně včetně úplných začátečníků, věk 14–17, výlety každou sobotu a cena 650 € včetně ubytování. Kurz A je jen pro pokročilé a stojí 890 €.',
+          'Kurz G: španělština pro všechny úrovně včetně úplných začátečníků, věk 14–17, výlety každou sobotu a cena 650 € včetně ubytování. Kurz A je až pro středně pokročilé a stojí 890 €.',
       },
       {
         name: 'Tomáš',
@@ -742,7 +742,7 @@ export const SET_A: ExamSet = {
     title: 'A New Home',
     text: [
       'Hi Olivia,',
-      "Sorry I haven't written {{0}} ages! As you know, we moved to Brno last month because Mum got a new job here. Before we came, I was really afraid {{1}} starting at a new school where I didn't know anyone. But it's been fine. A girl called Tereza sits next to me in maths, and I like {{2}} a lot. She lives in {{3}} same street as me, so we walk to school together every morning. Last weekend she showed me the old town, and we went to a great concert. {{4}} you ever been to Brno? You'd love it! Our new flat is bigger than the old one, so you can come and stay in the summer. Write soon – I'm looking forward to {{5}} from you!",
+      "Sorry I haven't written {{0}} ages! As you know, we moved to Brno last month because Mum got a new job here. Before we came, I was really afraid {{1}} starting at a new school where I didn't know anyone. But it's been fine. A girl called Tereza sits next to me in maths. She's really friendly, and I like {{2}} a lot. She lives in {{3}} same street as me, so we walk to school together every morning. Last weekend she showed me the old town, and we went to a great concert. {{4}} you ever been to Brno? You'd love it! Our new flat is bigger than the old one, so you can come and stay in the summer. Write soon – I'm looking forward to {{5}} from you!",
       'Love,',
       'Jana',
     ].join('\n'),
@@ -768,9 +768,9 @@ export const SET_A: ExamSet = {
           'Otázka v předpřítomném čase se tvoří pomocným slovesem „have“: „Have you ever been to Brno?“',
       },
       {
-        accept: ['hearing'],
+        accept: ['hearing', 'news'],
         explanationCs:
-          'Po „look forward to“ následuje tvar -ing: „I\'m looking forward to hearing from you.“',
+          'Po „look forward to“ následuje tvar -ing nebo podstatné jméno. Ustálený závěr dopisu je „I\'m looking forward to hearing from you.“',
       },
     ],
   },

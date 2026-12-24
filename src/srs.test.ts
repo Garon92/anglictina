@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  processReview, createInitialSRSState, nextIntervalDays, cardStage, isDue, requeue,
+  processReview, createInitialSRSState, nextIntervalDays, cardStage, requeue, markKnown,
   MIN_EASE, RELEARN_DELAY_MS, intervalLabel,
 } from './srs';
 import { startOfDay } from './lib/dates';
@@ -9,12 +9,15 @@ const DAY = 86_400_000;
 const NOW = new Date(2026, 4, 1, 15, 30).getTime();
 
 describe('SRS scheduling', () => {
-  it('graduates a new card to 1 / 2 / 4 days on "hard" / "good" / "easy"', () => {
+  it('keeps a word in the session until it is known without effort, then brings it back tomorrow', () => {
     const s = createInitialSRSState('w1', 'vocab');
-    expect(processReview(s, 2, NOW).intervalDays).toBe(1);
+    const hard = processReview(s, 2, NOW);
+    expect(hard.intervalDays).toBe(0);
+    expect(hard.dueAt).toBe(NOW + RELEARN_DELAY_MS);
+    expect(hard.ease).toBe(s.ease);
     const good = processReview(s, 3, NOW);
-    expect(good.intervalDays).toBe(2);
-    expect(good.dueAt).toBe(startOfDay(NOW) + 2 * DAY);
+    expect(good.intervalDays).toBe(1);
+    expect(good.dueAt).toBe(startOfDay(NOW) + DAY);
     expect(good.totalReviews).toBe(1);
     expect(good.firstReviewAt).toBe(NOW);
     const easy = processReview(s, 4, NOW);
@@ -35,6 +38,9 @@ describe('SRS scheduling', () => {
     expect(s.intervalDays).toBeGreaterThanOrEqual(2);
     const before = s.intervalDays;
     const hard = processReview(s, 2, NOW + 3 * DAY);
+    const recovered = processReview({ ...s, ease: 1.9 }, 3, NOW + 3 * DAY);
+    expect(recovered.ease).toBeGreaterThan(1.9);
+    expect(recovered.ease).toBeLessThan(2);
     expect(hard.ease).toBeLessThan(s.ease);
     expect(hard.intervalDays).toBeGreaterThan(before);
     const good = processReview(s, 3, NOW + 3 * DAY);
@@ -59,11 +65,10 @@ describe('SRS scheduling', () => {
     expect(nextIntervalDays(s, 4)).toBe(365);
   });
 
-  it('knows stages and due state', () => {
+  it('knows stages', () => {
     expect(cardStage(undefined)).toBe('new');
-    const young = { ...createInitialSRSState('w7', 'vocab'), intervalDays: 5, totalReviews: 3, dueAt: NOW - 1 };
+    const young = { ...createInitialSRSState('w7', 'vocab'), intervalDays: 5, totalReviews: 3 };
     expect(cardStage(young)).toBe('young');
-    expect(isDue(young, NOW)).toBe(true);
     expect(cardStage({ ...young, intervalDays: 40 })).toBe('mature');
   });
 
@@ -73,8 +78,21 @@ describe('SRS scheduling', () => {
   });
 
   it('labels intervals', () => {
-    expect(intervalLabel(0)).toBe('10 min');
-    expect(intervalLabel(3)).toBe('3 d');
-    expect(intervalLabel(14)).toBe('2 týd.');
+    expect(intervalLabel(0)).toBe('ještě dnes');
+    expect(intervalLabel(1)).toBe('zítra');
+    expect(intervalLabel(3).replace(/\u00a0/g, ' ')).toBe('za 3 dny');
+    expect(intervalLabel(14).replace(/\u00a0/g, ' ')).toBe('za 2 týdny');
+    expect(intervalLabel(365)).toBe('za rok');
+  });
+
+  it('checks words known from before once, spread over about a month', () => {
+    const days = Array.from({ length: 200 }, (_, i) => markKnown(createInitialSRSState(`w${i}`, 'vocab'), NOW).intervalDays);
+    expect(Math.min(...days)).toBeGreaterThanOrEqual(26);
+    expect(Math.max(...days)).toBeLessThanOrEqual(64);
+    expect(new Set(days).size).toBeGreaterThan(20);
+    const s = markKnown(createInitialSRSState('w', 'vocab'), NOW);
+    expect(cardStage(s)).toBe('mature');
+    expect(s.dueAt).toBeGreaterThan(NOW);
+    expect(s.firstReviewAt).toBe(0);
   });
 });

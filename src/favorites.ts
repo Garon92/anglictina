@@ -44,21 +44,6 @@ export function getFavorites(): FavoriteItem[] {
   return load();
 }
 
-export function addFavorite(item: Omit<FavoriteItem, 'addedAt'>): void {
-  const items = load();
-  if (items.some((f) => same(f, item))) return;
-  save([...items, { ...item, addedAt: Date.now() }]);
-}
-
-export function removeFavorite(id: string): void {
-  const target = load().find((f) => f.id === id);
-  save(load().filter((f) => f.id !== id && !(target && same(f, target))));
-}
-
-export function isFavorite(id: string, match?: Pick<FavoriteItem, 'type' | 'text'>): boolean {
-  return load().some((f) => f.id === id || (match && same(f, { id, ...match })));
-}
-
 export function toggleFavorite(item: Omit<FavoriteItem, 'addedAt'>): boolean {
   const items = load();
   if (items.some((f) => same(f, item))) {

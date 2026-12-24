@@ -1,108 +1,80 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router';
-import { GROUPS, MODULES, type ModuleDef } from '../modules';
 import { getDrillSessions } from '../db';
-import { moduleStats, type ModuleStat } from '../recommend';
+import { fold } from '../lib/fold';
+import { GROUPS, MODULES, moduleStats, type ModuleDef, type ModuleGroup, type ModuleStat } from '../modules';
 import { getMistakeSummary } from '../progress';
-import { ModuleCard } from '../components/ui';
+import { Empty, Label, PageHead, Row } from '../ui/ui';
+import { percentOf } from '../utils';
 
-function fold(s: string) {
-  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-}
+/** Which groups share a column on a wide screen. */
+const COLUMNS: ModuleGroup[][] = [['vocab'], ['grammar'], ['skills', 'games', 'reference']];
 
 export default function Practice() {
   const [stats, setStats] = useState<Record<string, ModuleStat>>({});
-  const [mistakesDue, setMistakesDue] = useState(0);
+  const [mistakes, setMistakes] = useState<{ active: number; due: number }>({ active: 0, due: 0 });
   const [query, setQuery] = useState('');
 
   useEffect(() => {
     getDrillSessions().then((s) => setStats(moduleStats(s))).catch(() => {});
-    getMistakeSummary().then((m) => setMistakesDue(m.due)).catch(() => {});
+    getMistakeSummary().then(setMistakes).catch(() => {});
   }, []);
 
-  const q = fold(query.trim());
-  const filtered = useMemo(
-    () => (q ? MODULES.filter((m) => fold(`${m.title} ${m.desc} ${m.keywords ?? ''}`).includes(q)) : MODULES),
+  const q = fold(query);
+  const found = useMemo(
+    () => MODULES.filter((m) => (q ? fold(`${m.title} ${m.desc} ${m.keywords ?? ''}`).includes(q) : !m.hidden)),
     [q],
   );
 
   return (
-    <div className="page-container page-container--wide">
-      <header className="mb-5">
-        <h1 className="page-title">Procvičování</h1>
-        <p className="text-sm text-muted">Vyber si oblast. Tečka u cvičení ukazuje tvou úspěšnost.</p>
-      </header>
-
-      <div className="mb-5 grid gap-3 sm:grid-cols-[1fr_auto]">
-        <label className="relative block">
-          <span className="sr-only">Hledat cvičení</span>
-          <svg className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-subtle" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="6.5" />
-            <path d="m20 20-4.2-4.2" strokeLinecap="round" />
-          </svg>
-          <input
-            className="input !pl-10"
-            type="search"
-            placeholder="Hledat cvičení… (např. členy, podmínky, poslech)"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </label>
-        <Link to="/mistakes" className={`btn-secondary ${mistakesDue > 0 ? '!border-warning' : ''}`}>
-          🔁 Opakovat chyby{mistakesDue > 0 ? ` (${mistakesDue})` : ''}
-        </Link>
-      </div>
-
-      {filtered.length === 0 && (
-        <div className="card text-center">
-          <p className="text-muted">Takové cvičení nemáme.</p>
-          <Link to={`/search?q=${encodeURIComponent(query.trim())}`} className="btn-soft mt-3">
-            🔍 Hledat „{query.trim()}“ ve slovníku →
-          </Link>
+    <div className="page page--wide">
+      <PageHead title="Procvičování">
+        <input type="search" className="field practice__search" placeholder="Najít cvičení" aria-label="Najít cvičení" value={query} onChange={(e) => setQuery(e.target.value)} />
+      </PageHead>
+      {found.length === 0 ? (
+        <Empty title="Nic takového tu není" action={<button type="button" className="btn" onClick={() => setQuery('')}>Zobrazit všechno</button>}>
+          Slovíčka a pravidla najdeš lupou nahoře v liště.
+        </Empty>
+      ) : (
+        <div className="columns3">
+          {COLUMNS.map((groups, i) => (
+            <div key={groups[0]}>
+              {i === 0 && !q && (
+                <div className="mb-[1.125rem]">
+                  <Label>Tvoje chyby</Label>
+                  <div className="sheet">
+                    <Row
+                      to="/mistakes"
+                      mark={{ icon: 'repeat' }}
+                      name="Opakování chyb"
+                      desc={mistakes.active === 0 ? 'zatím žádné' : mistakes.due > 0 ? 'každá se vrátí, dokud ji dvakrát nezvládneš' : 'na dnešek hotovo'}
+                      meta={mistakes.due > 0 ? <b className="text-accent-text">{mistakes.due}</b> : undefined}
+                    />
+                  </div>
+                </div>
+              )}
+              {groups.map((g) => {
+                const rows = found.filter((m) => m.group === g);
+                if (rows.length === 0) return null;
+                return (
+                  <section key={g} className="group" aria-labelledby={`g-${g}`}>
+                    <Label id={`g-${g}`}>{GROUPS.find((x) => x.id === g)?.title}</Label>
+                    <ul className="sheet rows">
+                      {rows.map((m) => (
+                        <li key={m.id}><ModuleRow m={m} stat={stats[m.id]} /></li>
+                      ))}
+                    </ul>
+                  </section>
+                );
+              })}
+            </div>
+          ))}
         </div>
       )}
-      {filtered.length > 0 && q && (
-        <p className="-mt-2 mb-4 text-sm">
-          <Link to={`/search?q=${encodeURIComponent(query.trim())}`} className="font-bold">Hledat „{query.trim()}“ i ve slovníku →</Link>
-        </p>
-      )}
-
-      <div className="space-y-7">
-        {GROUPS.map((g) => {
-          const items = filtered.filter((m) => m.group === g.id);
-          if (!items.length) return null;
-          return (
-            <section key={g.id} aria-labelledby={`g-${g.id}`}>
-              <div className="mb-2.5 flex flex-wrap items-baseline gap-x-2">
-                <h2 id={`g-${g.id}`} className="text-lg font-black text-fg">
-                  <span aria-hidden="true">{g.icon}</span> {g.title}
-                </h2>
-                <span className="text-sm text-muted">{g.desc}</span>
-              </div>
-              <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
-                {items.map((m) => (
-                  <ModuleTile key={m.id} m={m} st={stats[m.id]} />
-                ))}
-              </div>
-            </section>
-          );
-        })}
-      </div>
-
-      <section className="card g92-card--accent mt-8 flex flex-col gap-4 !p-5 sm:flex-row sm:items-center">
-        <span className="text-4xl" aria-hidden="true">🎯</span>
-        <div className="min-w-0 flex-1">
-          <h2 className="text-lg font-black text-fg">Připraven/a na opravdový test?</h2>
-          <p className="text-sm text-muted">Cvičné didaktické testy ve formátu CERMAT, s časomírou a bodováním.</p>
-        </div>
-        <Link to="/exam" className="btn-primary">Maturita nanečisto</Link>
-      </section>
     </div>
   );
 }
 
-function ModuleTile({ m, st }: { m: ModuleDef; st?: ModuleStat }) {
-  const acc = st && st.total > 0 ? st.correct / st.total : undefined;
-  const meta = st ? `${st.sessions}×` : undefined;
-  return <ModuleCard to={m.path} icon={m.icon} title={m.title} desc={m.desc} meta={meta} accuracy={acc} />;
+function ModuleRow({ m, stat }: { m: ModuleDef; stat?: ModuleStat }) {
+  const share = stat && stat.total >= 5 ? percentOf(stat.correct, stat.total) : undefined;
+  return <Row to={m.path} mark={m.mark} name={m.title} desc={m.desc} meta={share === undefined ? undefined : <span title="Správné odpovědi celkem">{share} %</span>} />;
 }

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { PageHeader, Ring } from '../components/ui';
-import { kvGet, kvSet, kvDelete } from '../db';
+import { kvDelete, kvGet, kvSet } from '../db';
 import { sfx } from '../kit';
-import { FULL_MINUTES, LISTENING_MINUTES } from './structure';
+import { Label, PageHead, Row } from '../ui/ui';
+import { clock } from './clock';
+import { FULL_MINUTES, LISTENING_MINUTES, READING_MINUTES } from './structure';
 
 interface TimerState {
   totalMs: number;
@@ -14,146 +15,129 @@ interface TimerState {
 
 const KEY = 'exam:timer';
 const PRESETS = [
-  { label: 'Celý test', minutes: FULL_MINUTES, withListening: true },
-  { label: 'Jen čtení + jazyk', minutes: 70, withListening: false },
-  { label: 'Jen poslech', minutes: LISTENING_MINUTES, withListening: false },
+  { name: 'Celý test', desc: `${LISTENING_MINUTES} minut poslech, pak čtení a jazyk`, minutes: FULL_MINUTES, withListening: true },
+  { name: 'Čtení a jazyk', desc: 'bez nahrávek', minutes: READING_MINUTES, withListening: false },
+  { name: 'Jen poslech', desc: 'nahrávky si pustíš zvlášť', minutes: LISTENING_MINUTES, withListening: false },
 ];
 
-function fmt(ms: number) {
-  const sec = Math.max(0, Math.ceil(ms / 1000));
-  const h = Math.floor(sec / 3600);
-  const m = Math.floor((sec % 3600) / 60);
-  const s = sec % 60;
-  return `${h > 0 ? `${h}:` : ''}${String(m).padStart(h > 0 ? 2 : 1, '0')}:${String(s).padStart(2, '0')}`;
+/** Keeps the screen on while the clock runs. */
+function useWakeLock(on: boolean) {
+  useEffect(() => {
+    if (!on || !('wakeLock' in navigator)) return;
+    let lock: WakeLockSentinel | null = null;
+    let alive = true;
+    const ask = () => {
+      if (document.visibilityState !== 'visible') return;
+      navigator.wakeLock.request('screen').then((l) => {
+        if (alive) lock = l;
+        else void l.release();
+      }, () => {});
+    };
+    ask();
+    document.addEventListener('visibilitychange', ask); // the lock is lost whenever the page hides
+    return () => {
+      alive = false;
+      document.removeEventListener('visibilitychange', ask);
+      void lock?.release().catch(() => {});
+    };
+  }, [on]);
 }
 
-/** Countdown for printed official CERMAT tests — deadline-based, survives reloads, keeps the screen on. */
+/** Countdown for a printed test. Runs by the clock on the wall, so it survives a reload or a locked screen. */
 export default function ExamTimer() {
   const [state, setState] = useState<TimerState | null>(null);
   const [now, setNow] = useState(() => Date.now());
-  const [custom, setCustom] = useState(FULL_MINUTES);
-  const wakeLock = useRef<{ release: () => Promise<void> } | null>(null);
-  const announced = useRef<Set<string>>(new Set());
+  const said = useRef(new Set<string>());
 
-  useEffect(() => {
-    kvGet<TimerState>(KEY).then((s) => s && setState(s)).catch(() => {});
-  }, []);
-
-  useEffect(() => {
-    const t = window.setInterval(() => setNow(Date.now()), 500);
-    const vis = () => setNow(Date.now());
-    document.addEventListener('visibilitychange', vis);
-    return () => {
-      window.clearInterval(t);
-      document.removeEventListener('visibilitychange', vis);
-    };
-  }, []);
+  useEffect(() => void kvGet<TimerState>(KEY).then((s) => s && setState(s)).catch(() => {}), []);
 
   const running = !!state?.deadline;
-  const remaining = state ? (state.deadline ? state.deadline - now : state.pausedMs ?? state.totalMs) : 0;
-
-  // Keep the screen awake while running.
   useEffect(() => {
-    const nav = navigator as Navigator & { wakeLock?: { request: (t: 'screen') => Promise<{ release: () => Promise<void> }> } };
-    if (running && nav.wakeLock && !wakeLock.current) {
-      nav.wakeLock.request('screen').then((l) => (wakeLock.current = l)).catch(() => {});
-    }
-    if (!running && wakeLock.current) {
-      void wakeLock.current.release().catch(() => {});
-      wakeLock.current = null;
-    }
+    if (!running) return;
+    const tick = () => setNow(Date.now());
+    tick();
+    const t = window.setInterval(tick, 500);
+    document.addEventListener('visibilitychange', tick);
+    return () => {
+      window.clearInterval(t);
+      document.removeEventListener('visibilitychange', tick);
+    };
   }, [running]);
+  useWakeLock(running);
 
-  // Sounds at milestones.
+  const remaining = !state ? 0 : Math.max(0, state.deadline ? state.deadline - now : state.pausedMs ?? state.totalMs);
+  const elapsed = state ? state.totalMs - remaining : 0;
+
+  // A beep when the listening part ends, ten minutes before the end and at the end.
   useEffect(() => {
     if (!state || !running) return;
-    const elapsed = state.totalMs - remaining;
     const marks: [string, boolean][] = [
       ['listening', state.withListening && elapsed >= LISTENING_MINUTES * 60_000],
-      ['10min', remaining <= 10 * 60_000],
+      ['ten', state.totalMs > 15 * 60_000 && remaining <= 10 * 60_000],
       ['end', remaining <= 0],
     ];
     for (const [k, hit] of marks) {
-      if (hit && !announced.current.has(k)) {
-        announced.current.add(k);
-        if (k === 'end') sfx.win();
-        else sfx.countdown();
-      }
+      if (!hit || said.current.has(k)) continue;
+      said.current.add(k);
+      if (k === 'end') sfx.win();
+      else sfx.countdown();
     }
-    if (remaining <= 0) {
-      const done = { ...state, deadline: null, pausedMs: 0 };
-      setState(done);
-      void kvSet(KEY, done);
-    }
-  }, [remaining, running, state]);
+    if (remaining <= 0) keep({ ...state, deadline: null, pausedMs: 0 });
+  }, [remaining, elapsed, running, state]);
 
+  function keep(s: TimerState | null) {
+    setState(s);
+    void (s ? kvSet(KEY, s) : kvDelete(KEY));
+  }
   function start(minutes: number, withListening: boolean) {
-    announced.current = new Set();
-    const s: TimerState = { totalMs: minutes * 60_000, deadline: Date.now() + minutes * 60_000, pausedMs: null, withListening };
-    setState(s);
-    void kvSet(KEY, s);
-  }
-  function pause() {
-    if (!state?.deadline) return;
-    const s = { ...state, deadline: null, pausedMs: Math.max(0, state.deadline - Date.now()) };
-    setState(s);
-    void kvSet(KEY, s);
-  }
-  function resume() {
-    if (!state || state.pausedMs === null) return;
-    const s = { ...state, deadline: Date.now() + state.pausedMs, pausedMs: null };
-    setState(s);
-    void kvSet(KEY, s);
-  }
-  function reset() {
-    setState(null);
-    void kvDelete(KEY);
+    said.current = new Set();
+    setNow(Date.now());
+    keep({ totalMs: minutes * 60_000, deadline: Date.now() + minutes * 60_000, pausedMs: null, withListening });
   }
 
-  const ratio = state ? Math.max(0, remaining) / state.totalMs : 1;
-  const elapsedMin = state ? (state.totalMs - remaining) / 60_000 : 0;
-  const phase = state?.withListening ? (elapsedMin < LISTENING_MINUTES ? 'Poslech (prvních ~40 min)' : 'Čtení a jazyková kompetence') : null;
-
+  const listening = state?.withListening && elapsed < LISTENING_MINUTES * 60_000;
   return (
-    <div className="page-container">
-      <PageHeader title="Časovač k testu" subtitle="Pro vytištěné oficiální testy CERMAT. Běží i po zamčení obrazovky nebo obnovení stránky." back="/exam" icon="⏱️" />
+    <div className="page">
+      <PageHead title="Časovač k testu" sub="K vytištěnému testu z minulých let. Běží dál, i když zhasneš displej." back="/exam" />
       {!state ? (
-        <div className="card space-y-4 !p-5">
-          <div className="grid gap-2 sm:grid-cols-3">
+        <>
+          <ul className="sheet rows">
             {PRESETS.map((p) => (
-              <button key={p.label} type="button" className="card card-link !p-4 text-left" onClick={() => start(p.minutes, p.withListening)}>
-                <div className="text-2xl font-black text-fg">{p.minutes} min</div>
-                <div className="text-sm text-muted">{p.label}</div>
-              </button>
+              <li key={p.name}><Row onClick={() => start(p.minutes, p.withListening)} mark={{ icon: 'timer' }} name={p.name} desc={p.desc} meta={`${p.minutes} min`} /></li>
             ))}
-          </div>
-          <div className="flex flex-wrap items-end gap-3">
-            <label className="block">
-              <span className="eyebrow mb-1 block">Vlastní čas (min)</span>
-              <input type="number" min={1} max={240} className="input !w-32" value={custom} onChange={(e) => setCustom(Math.max(1, Math.min(240, Number(e.target.value) || 1)))} />
-            </label>
-            <button type="button" className="btn-primary" onClick={() => start(custom, false)}>Spustit</button>
-          </div>
-        </div>
+          </ul>
+          <Label>Vlastní čas</Label>
+          <form
+            className="sheet sheet--pad flex items-center gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const minutes = Number(new FormData(e.currentTarget).get('minutes'));
+              if (minutes > 0) start(Math.min(240, minutes), false);
+            }}
+          >
+            <input name="minutes" type="number" inputMode="numeric" min={1} max={240} defaultValue={30} className="field !w-24" aria-label="Počet minut" />
+            <span>minut</span>
+            <button type="submit" className="btn btn--go ml-auto">Spustit</button>
+          </form>
+        </>
       ) : (
-        <div className="card flex flex-col items-center gap-4 !p-6 text-center">
-          <Ring value={ratio} size={220} stroke={14} tone={remaining < 5 * 60_000 ? 'danger' : remaining < 10 * 60_000 ? 'warning' : 'accent'} label="Zbývající čas">
-            <div>
-              <div className="text-5xl font-black tabular-nums text-fg">{fmt(remaining)}</div>
-              <div className="text-sm text-muted">{remaining <= 0 ? 'Konec!' : running ? 'zbývá' : 'pozastaveno'}</div>
-            </div>
-          </Ring>
-          {phase && remaining > 0 && <div className="badge !px-3 !py-1.5 !text-sm">{phase}</div>}
-          <div className="flex flex-wrap justify-center gap-3">
-            {running ? (
-              <button type="button" className="btn-secondary btn-lg" onClick={pause}>Pozastavit</button>
-            ) : remaining > 0 ? (
-              <button type="button" className="btn-primary btn-lg" onClick={resume}>Pokračovat</button>
-            ) : null}
-            <button type="button" className="btn-ghost btn-lg" onClick={reset}>Nový časovač</button>
+        <section className="sheet countdown" aria-label="Odpočet">
+          {state.withListening && remaining > 0 && <p className="note">{listening ? `Poslech, ještě asi ${Math.max(1, Math.ceil(LISTENING_MINUTES - elapsed / 60_000))} min` : 'Čtení a jazyk'}</p>}
+          <p className={`countdown__time${remaining <= 5 * 60_000 ? ' is-last' : ''}`} role="timer">{clock(Math.ceil(remaining / 1000))}</p>
+          <div className="countdown__track" aria-hidden="true">
+            <i style={{ width: `${(elapsed / state.totalMs) * 100}%` }} />
+            {state.withListening && <b style={{ left: `${((LISTENING_MINUTES * 60_000) / state.totalMs) * 100}%` }} />}
           </div>
-          <p className="max-w-md text-xs text-muted">Tip: u maturity se nejdřív píše poslech (nahrávky pouští zadavatel), pak čtení a jazyková kompetence. Na konci si nech pár minut na kontrolu záznamového archu.</p>
-        </div>
+          <p className="note">{remaining <= 0 ? 'Čas vypršel, odlož pero.' : running ? `Konec v ${new Date(now + remaining).toLocaleTimeString('cs-CZ', { hour: 'numeric', minute: '2-digit' })}` : 'Pozastaveno'}</p>
+          <div className="task__do justify-center">
+            {running ? (
+              <button type="button" className="btn btn--big" onClick={() => keep({ ...state, deadline: null, pausedMs: remaining })}>Pozastavit</button>
+            ) : (
+              remaining > 0 && <button type="button" className="btn btn--go btn--big" onClick={() => { setNow(Date.now()); keep({ ...state, deadline: Date.now() + remaining, pausedMs: null }); }}>Pokračovat</button>
+            )}
+            <button type="button" className="btn btn--big" onClick={() => keep(null)}>Nastavit znovu</button>
+          </div>
+        </section>
       )}
     </div>
   );

@@ -1,42 +1,103 @@
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { useLocation, useNavigate, useBlocker, Outlet } from 'react-router';
-import { TabBar, SideNav } from './AppNav';
-import OfflineBanner from './OfflineBanner';
-import { stopSpeaking } from '../tts';
-import { registerHelp } from './HelpDialog';
-import { getDueMistakes, onSessionRecorded, onMilestone, recoverPendingSessions } from '../progress';
-import { setLeaveGuard, sfx, toast, UI_ICONS } from '../kit';
-import { reportActivity } from '../lib/activity';
-import { confirmLeave, getActiveSession, isFocusMode, subscribeActiveSession } from '../lib/activeSession';
-import { routeTitle } from '../lib/titles';
-import { registerSettingsSection } from '../lib/settingsSection';
+import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react';
+import { Link, ScrollRestoration, useBlocker, useLocation, useNavigate } from 'react-router';
 import { useSettings } from '../App';
+import { useKeyboard } from '../hooks/useKeyboard';
+import { countLabel, setLeaveGuard, toast, UI_ICONS } from '../kit';
+import { confirmLeave, getActiveSession, isFocusMode, subscribeActiveSession } from '../lib/activeSession';
+import { reportActivity } from '../lib/activity';
+import { registerHelp } from '../lib/help';
+import { registerSettingsSection } from '../lib/settingsSection';
+import { routeTitle } from '../lib/titles';
+import { useThemeColor } from '../lib/useThemeColor';
+import { onMilestone, onSessionRecorded, recoverPendingSessions } from '../progress';
+import { celebrate } from '../sounds';
+import { stopSpeaking } from '../tts';
+import { Icon } from '../ui/icons';
+import { BarTabs, TabBar } from './Nav';
 
-/** Routes that take over the whole screen (no tab bar / side nav). */
-function isFocusRoute(pathname: string) {
-  return pathname.startsWith('/exam/run');
+function subscribeOnline(cb: () => void) {
+  window.addEventListener('online', cb);
+  window.addEventListener('offline', cb);
+  return () => {
+    window.removeEventListener('online', cb);
+    window.removeEventListener('offline', cb);
+  };
 }
 
-export default function Layout({ children }: { children?: ReactNode }) {
+export default function Layout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const [mistakesDue, setMistakesDue] = useState(0);
-  const focusMode = useSyncExternalStore(subscribeActiveSession, isFocusMode, () => false);
-  const focus = focusMode || isFocusRoute(pathname);
+  const focus = useSyncExternalStore(subscribeActiveSession, isFocusMode, () => false);
+  const online = useSyncExternalStore(subscribeOnline, () => navigator.onLine, () => true);
 
+  useThemeColor();
   useEffect(() => registerHelp(), []);
+  useLeaving();
+  useAppSettings(navigate);
+  useKeyboard(
+    {
+      '/': () => {
+        const field = document.querySelector<HTMLInputElement>('input[type="search"]');
+        if (field) field.focus();
+        else void navigate('/search');
+      },
+    },
+    !focus,
+  );
 
   // Work left behind by a closed tab becomes a normal session.
   useEffect(() => {
     void recoverPendingSessions();
   }, [pathname]);
 
-  // Per-route document title (history, tabs, screen readers).
   useEffect(() => {
     document.title = routeTitle(pathname);
+    stopSpeaking();
   }, [pathname]);
 
-  // ── Leaving a running session: in-app navigation and browser Back ──
+  useEffect(() => onSessionRecorded(() => void reportActivity()), []);
+
+  // Two things worth a small celebration: the daily goal and a round number of days in a row.
+  useEffect(
+    () =>
+      onMilestone((m) => {
+        window.setTimeout(() => {
+          if (m.kind === 'daily-goal') {
+            // The daily lesson has an end of its own.
+            if (location.pathname.endsWith('/lekce')) return;
+            celebrate();
+            toast(`Dnešní cíl je splněný: ${countLabel(m.value, 'minuta', 'minuty', 'minut')}.`, { variant: 'success', icon: UI_ICONS.trophy, duration: 4000 });
+          } else {
+            toast(`${m.value} dní v řadě. Tak vzniká zvyk.`, { variant: 'accent', icon: UI_ICONS.flame, duration: 4500 });
+          }
+        }, 900);
+      }),
+    [],
+  );
+
+  return (
+    <div className={`g92-app shell${focus ? ' shell--focus' : ''}`}>
+      <g92-appbar app="anglictina" keys no-accent no-theme-color>
+        <div slot="title" className="appbar">
+          <Link to="/" className="appbar__name">Angličtina</Link>
+          <BarTabs pathname={pathname} />
+        </div>
+        <button slot="actions" type="button" className="appbar__action" aria-label="Hledat" title="Hledat ve slovníku a pravidlech" onClick={() => navigate('/search')}>
+          <Icon name="search" size={22} />
+        </button>
+      </g92-appbar>
+      {!online && (
+        <p className="offline" role="status">Jsi bez internetu. Všechno funguje dál, jen některé hlasy pro poslech můžou chybět.</p>
+      )}
+      <main className="main" id="main">{children}</main>
+      {!focus && <TabBar pathname={pathname} />}
+      <ScrollRestoration />
+    </div>
+  );
+}
+
+/** Ask before leaving a running exercise: links inside the app, browser Back, and "Menu" in the app bar. */
+function useLeaving() {
   const blocker = useBlocker(({ currentLocation, nextLocation }) => !!getActiveSession() && currentLocation.pathname !== nextLocation.pathname);
   useEffect(() => {
     if (blocker.state !== 'blocked') return;
@@ -50,11 +111,11 @@ export default function Layout({ children }: { children?: ReactNode }) {
       alive = false;
     };
   }, [blocker]);
-
-  // ── …and the app bar's "Menu" (leaves the app): kit v0.7 leave guard ──
   useEffect(() => setLeaveGuard(() => confirmLeave('menu')), []);
+}
 
-  // ── ⚙ opens the kit settings dialog with this app's part + "Další nastavení…" (C-11) ──
+/** The gear in the app bar opens the shared settings dialog with a part of this app's own. */
+function useAppSettings(navigate: ReturnType<typeof useNavigate>) {
   const { settings, updateSettings } = useSettings();
   const latest = useRef({ settings, updateSettings });
   useEffect(() => {
@@ -68,70 +129,5 @@ export default function Layout({ children }: { children?: ReactNode }) {
         openMore: () => navigate('/settings'),
       }),
     [navigate],
-  );
-
-  // Small celebrations: daily goal reached, streak milestones.
-  useEffect(
-    () =>
-      onMilestone((m) => {
-        window.setTimeout(() => {
-          if (m.kind === 'daily-goal') {
-            sfx.levelUp();
-            toast(`Denní cíl splněn — ${m.value} minut procvičování! 🎯`, { variant: 'success', icon: UI_ICONS.trophy, duration: 4000 });
-          } else {
-            toast(`${m.value} dní v řadě! Jen tak dál 🔥`, { variant: 'accent', icon: UI_ICONS.flame, duration: 4500 });
-          }
-        }, 900);
-      }),
-    [],
-  );
-
-  useEffect(() => {
-    stopSpeaking();
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  }, [pathname]);
-
-  useEffect(() => {
-    let alive = true;
-    const refresh = () => getDueMistakes().then((m) => alive && setMistakesDue(m.length)).catch(() => {});
-    refresh();
-    const off = onSessionRecorded(() => {
-      refresh();
-      void reportActivity();
-    });
-    return () => {
-      alive = false;
-      off();
-    };
-  }, [pathname]);
-
-  return (
-    <div className={`g92-app app-shell${focus ? ' app-shell--focus' : ''}`}>
-      <g92-appbar app="anglictina" keys>
-        {!focus && pathname !== '/search' && (
-          <button
-            slot="actions"
-            type="button"
-            className="appbar-action"
-            aria-label="Hledat ve slovníku"
-            title="Hledat ve slovníku"
-            onClick={() => navigate('/search')}
-          >
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="6.5" />
-              <path d="m20 20-4.2-4.2" />
-            </svg>
-          </button>
-        )}
-      </g92-appbar>
-      <OfflineBanner />
-      <div className="app-body">
-        {!focus && <SideNav mistakesDue={mistakesDue} />}
-        <main className="app-main" id="main">
-          {children ?? <Outlet />}
-        </main>
-      </div>
-      {!focus && <TabBar />}
-    </div>
   );
 }

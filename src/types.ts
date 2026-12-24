@@ -4,9 +4,7 @@ export interface VocabWord {
   cs: string;
   example: string;
   exampleCs: string;
-  phonetic?: string;
   band: 1 | 2 | 3;
-  topics: string[];
   partOfSpeech: 'noun' | 'verb' | 'adjective' | 'adverb' | 'preposition' | 'conjunction' | 'pronoun' | 'determiner' | 'interjection' | 'phrase';
 }
 
@@ -39,30 +37,13 @@ export interface ReadingQuestion {
   answerIndex: number;
 }
 
-export interface MatchingExercise {
-  id: string;
-  level: 'A1' | 'A2' | 'B1';
-  topic: string;
-  instructionCs: string;
-  items: { id: string; text: string }[];
-  options: { id: string; text: string }[];
-  correctMatches: Record<string, string>;
-}
-
-export interface GappedTextExercise {
-  id: string;
-  level: 'A1' | 'A2' | 'B1';
-  topic: string;
-  text: string;
-  sentences: { id: string; text: string }[];
-  correctGaps: Record<string, string>;
-}
-
 export interface ListeningExercise {
   id: string;
   type: 'dictation' | 'comprehension' | 'gapfill';
   level: 'A1' | 'A2' | 'B1';
   topic: string;
+  /** Recordings with questions have a name of their own. */
+  title?: string;
   script: string;
   questions: ListeningQuestion[];
 }
@@ -74,6 +55,8 @@ export interface ListeningQuestion {
   options?: string[];
   answerIndex?: number;
   answer?: string;
+  /** What is said in the recording at that place; shown after answering. */
+  quote?: string;
 }
 
 export interface PhrasalVerbEntry {
@@ -171,6 +154,8 @@ export interface ExamSession {
   answers?: unknown;
   sources?: string[];
   parts?: number[];
+  /** Time really spent on the test, without pauses. */
+  activeMinutes?: number;
 }
 
 export interface UserSettings {
@@ -246,8 +231,6 @@ export const MATURITA_TOPICS = [
   { id: 'sports', cs: 'Sport', en: 'Sports' },
   { id: 'daily', cs: 'Denní rutina', en: 'Daily Routine' },
 ] as const;
-
-export type TopicId = typeof MATURITA_TOPICS[number]['id'];
 
 /** A remembered mistake that is re-drilled until answered correctly twice (DB v2). */
 export interface MistakeItem {

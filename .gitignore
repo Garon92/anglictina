@@ -3,3 +3,7 @@ dist
 *.local
 .DS_Store
 *.tsbuildinfo
+
+# Podklady, které do veřejného repa nepatří (zadání CERMATu, rešerše). Appka je nepotřebuje.
+/data/
+/zprava-hluboky-vyzkum.md

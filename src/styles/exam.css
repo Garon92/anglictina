@@ -558,11 +558,6 @@ button.picture:hover,
   flex-wrap: wrap;
   gap: 0.5rem 0.75rem;
 }
-.recording--text {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.375rem;
-}
 .recording .player__play {
   width: 44px;
   height: 44px;

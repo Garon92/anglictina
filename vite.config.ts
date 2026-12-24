@@ -41,6 +41,8 @@ export default defineConfig({
         description: 'Denní lekce na míru, slovíčka, gramatika, čtení, poslech, psaní a cvičné didaktické testy k maturitě z angličtiny.',
         themeColor: '#fafaf8',
         backgroundColor: '#f3f3f0',
+        // Recordings are kept one by one as they are played or downloaded (src/voice/recordings.ts).
+        globIgnores: ['audio/**'],
         // Registered manually (src/pwa.ts) with an "update available" prompt, so an exam is never reloaded mid-way.
         // The service worker keeps its historic URL /anglictina/sw.js, so older installs update in place.
         extra: { registerType: 'prompt', injectRegister: false, filename: 'sw.js' },

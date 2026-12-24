@@ -52,6 +52,7 @@ function write(v: IrregularVerb, ask: Ask): Task {
     },
     explanation: `${threeForms(v)} (${v.meaningCs})`,
     model: v.example,
+    say: sayForms(v),
     saved: { prompt: back ? `${v.meaningCs} → základní tvar` : `${v.base} → ${ask === 'base_to_past' ? 'minulý čas' : 'příčestí minulé'}` },
   };
 }

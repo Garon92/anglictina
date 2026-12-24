@@ -36,6 +36,8 @@ interface TaskBase {
   explanation?: string;
   /** The whole right sentence: shown and read aloud after answering. */
   model?: string;
+  /** Read aloud instead of the model or the answer. */
+  say?: string;
   modelCs?: string;
   /** Differences in how the task is remembered in the list of mistakes. */
   saved?: Partial<Pick<MistakeItem, 'prompt' | 'context' | 'answer' | 'accept'>>;
@@ -112,8 +114,6 @@ export interface CardTask extends TaskBase {
   back: string;
   backLang: Lang;
   backNote?: string;
-  /** What to read aloud (default: the English side). */
-  say?: string;
 }
 
 export type Task = ChoiceTask | TextTask | GapsTask | OrderTask | FixTask | CardTask;

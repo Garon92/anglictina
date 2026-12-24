@@ -4,10 +4,10 @@ import { onDialogChange, toast } from '../kit';
 import { enterFocusMode, setActiveSession } from '../lib/activeSession';
 import { safeConfirm } from '../lib/confirm';
 import { playComplete } from '../sounds';
-import { stopSpeaking } from '../tts';
 import { Drawer } from '../ui/Drawer';
 import { Icon } from '../ui/icons';
 import { Empty, PageHead } from '../ui/ui';
+import { prepare, stopSpeaking } from '../voice';
 import { AnswerSheet } from './AnswerSheet';
 import { clock } from './clock';
 import { Cover } from './Cover';
@@ -15,6 +15,7 @@ import { PartHead } from './PartHead';
 import PartView from './PartViews';
 import { createRun, loadRun, pauseRun, resumeRun, runParts, runSource, saveRun, setTitle, submitRun, type ExamRun } from './run';
 import { answeredCount } from './scoring';
+import { recordingsOf } from './sets';
 import { filled, makeRoom } from './start';
 import { MODE_LABELS, partInfo, partOfTask, type ExamMode, type PartNo } from './structure';
 
@@ -127,6 +128,10 @@ export default function ExamRunner() {
 
   const running = !!run;
   const runId = run?.id ?? '';
+  // All recordings at the beginning, so that a lost connection does not matter later.
+  useEffect(() => {
+    if (latest.current) prepare(runParts(latest.current).flatMap((p) => recordingsOf(runSource(latest.current!)(p), p)));
+  }, [runId]);
   useEffect(() => {
     if (!running) return;
     const focus = enterFocusMode();

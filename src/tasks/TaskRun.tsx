@@ -1,11 +1,13 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useKeyboard } from '../hooks/useKeyboard';
+import { useSoundsAhead } from '../hooks/useSpeaker';
 import { confirmLeave, enterFocusMode } from '../lib/activeSession';
 import { moduleTitle } from '../modules';
 import { Icon } from '../ui/icons';
 import { Box } from '../ui/marks';
 import { Back, Label, Meter } from '../ui/ui';
 import { Correction } from './Correction';
+import { spoken } from './spoken';
 import { TaskView } from './TaskView';
 import type { Entry, Task } from './types';
 import { useSession, type Answered, type SessionOptions } from './useSession';
@@ -74,6 +76,8 @@ export function TaskRun({ entries, module, title, session: options, mixed = fals
   );
 
   useEffect(() => (done ? undefined : enterFocusMode()), [done]);
+  const texts = useMemo(() => items.map(({ task }) => task.audio ?? spoken(task)), [items]);
+  useSoundsAhead(texts);
 
   async function next() {
     if (busy.current) return;

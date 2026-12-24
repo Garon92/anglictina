@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useSettings } from '../App';
-import { useEnglishVoice } from '../hooks/useEnglishVoice';
+import { useSound } from '../hooks/useSound';
 import { countLabel, toast } from '../kit';
 import { appStore } from '../lib/appStore';
 import { FormRow, Label, PageHead, Row, Select } from '../ui/ui';
@@ -25,7 +25,7 @@ export default function VocabPage() {
   const [mode, setMode] = useState<VocabMode>(() => appStore.get('vocabDirection'));
   const [view, setView] = useState<View>({ kind: 'home' });
   const [round, setRound] = useState(0);
-  const voice = useEnglishVoice();
+  const sound = useSound();
 
   const refresh = useCallback(async () => {
     const [o, n] = await Promise.all([getDeckOverview(settings), sortedUpTo()]);
@@ -113,7 +113,7 @@ export default function VocabPage() {
               <Select
                 label="Zkoušet"
                 value={mode}
-                options={MODES.filter((m) => m.value !== 'listen' || voice !== 'no')}
+                options={MODES.filter((m) => m.value !== 'listen' || sound !== 'no')}
                 onChange={(m) => {
                   setMode(m);
                   appStore.set('vocabDirection', m);

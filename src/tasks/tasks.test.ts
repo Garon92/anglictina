@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { checkFix, checkGaps, checkOrder, checkText, rightAnswer, toAnswer } from './check';
 import { DRILL_MODULES, loadSource, storedTask } from './registry';
 import { filterEntries, pickRound } from './round';
+import { spoken } from './spoken';
 import { countGaps, fillGaps, gapAnswers, mergeGaps, norm, partsFor } from './text';
 import type { Source, Task } from './types';
 import { getModule } from '../modules';
@@ -99,6 +100,12 @@ describe('building tasks from the data', () => {
       if (x.task.kind === 'text' && x.task.form === 'gap') expect(x.task.model, where(x)).not.toMatch(/[()]/);
       expect(x.task.model[0], where(x)).toBe(x.task.model[0].toUpperCase());
     }
+  });
+
+  it('reads all three forms of an irregular verb, whatever was asked', () => {
+    const verbs = all.filter((x) => x.module === 'irregular_verbs');
+    expect(verbs.length).toBeGreaterThan(0);
+    for (const x of verbs) expect(spoken(x.task), where(x)).toMatch(/^[^,]+, [^,]+, [^,]+$/);
   });
 
   it('every filter value leads to some exercises', () => {

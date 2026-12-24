@@ -7,7 +7,7 @@ import { chapterRound } from '../course/round';
 import { chapterTag } from '../course/state';
 import { LISTENING_EXERCISES } from '../data/listening';
 import { READING_TEXTS } from '../data/reading';
-import { useEnglishVoice } from '../hooks/useEnglishVoice';
+import { useSound } from '../hooks/useSound';
 import { useKeyboard } from '../hooks/useKeyboard';
 import { countLabel } from '../kit';
 import { enterFocusMode } from '../lib/activeSession';
@@ -83,7 +83,7 @@ const resultOf = (answers: readonly Answered[]): Result => ({ right: answers.fil
 /** The daily lesson from the first step to the summary, without returning to the home screen. */
 export default function LessonRun() {
   const { settings } = useSettings();
-  const voice = useEnglishVoice() !== 'no';
+  const sound = useSound() !== 'no';
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const [lesson, setLesson] = useState<Lesson | null>(null);
@@ -120,8 +120,8 @@ export default function LessonRun() {
   useEffect(() => {
     if (opened.current) return;
     opened.current = true;
-    void openLesson(settings, voice).then((l) => begin(l, l.steps.find((s) => s.kind === params.get('krok') && !s.done)));
-  }, [begin, params, settings, voice]);
+    void openLesson(settings, sound).then((l) => begin(l, l.steps.find((s) => s.kind === params.get('krok') && !s.done)));
+  }, [begin, params, settings, sound]);
 
   async function close(step: Step, result: Result) {
     if (!lesson || closing.current) return;

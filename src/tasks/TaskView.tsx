@@ -11,6 +11,7 @@ import { SHOWN, checkFix, checkGaps, checkOrder, checkText, gapsText, rightAnswe
 import { Player } from './Player';
 import { Readable } from './Readable';
 import { Blank, Filled, Sentence } from './Sentence';
+import { spoken } from './spoken';
 import { countGaps, partsFor } from './text';
 import type { CardTask, ChoiceTask, FixTask, GapsTask, OrderTask, Outcome, Task, TextTask } from './types';
 
@@ -92,13 +93,6 @@ function useModelVoice(task: Task, answered: boolean) {
     return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [answered]);
-}
-
-function spoken(task: Task): string | undefined {
-  if (task.kind === 'card') return task.say;
-  if (task.kind === 'choice' && task.headword) return task.lang === 'en' ? task.prompt : task.options[task.right];
-  if (task.kind === 'text' && task.headword) return `${task.lang === 'en' ? `${task.prompt}, ` : ''}${primaryAnswer(task.answer)}`;
-  return task.model;
 }
 
 function Verdict({ task, outcome, showRight = true, remark, children }: {

@@ -1,6 +1,8 @@
-import { useEffect, useId, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
+import { toast } from '../kit';
 import { cz } from '../lib/cz';
+import type { Ending } from '../voice';
 import { Icon, type IconName } from './icons';
 
 /* ─── Page ────────────────────────────────────────────────────────── */
@@ -154,9 +156,19 @@ export function FormRow({ label, children, wide = false }: { label: ReactNode; c
   );
 }
 
-export function Speak({ onClick, label = 'Přehrát výslovnost', slow = false }: { onClick: () => void; label?: string; slow?: boolean }) {
+/** Reads something aloud; `onClick` says how it ended, so the button knows whether it is being heard. */
+export function Speak({ onClick, label = 'Přehrát výslovnost', slow = false }: { onClick: () => Promise<Ending>; label?: string; slow?: boolean }) {
+  const [on, setOn] = useState(false);
+  const run = useRef(0);
+  async function hear() {
+    const id = ++run.current;
+    setOn(true);
+    const how = await onClick();
+    if (run.current === id) setOn(false);
+    if (how === 'failed') toast(navigator.onLine ? 'Nahrávka se nenačetla. Zkus to ještě jednou.' : 'Bez internetu se tahle nahrávka nepustí.', { duration: 3500 });
+  }
   return (
-    <button type="button" className="speak" onClick={onClick} aria-label={label} title={label}>
+    <button type="button" className={`speak${on ? ' is-on' : ''}`} onClick={() => void hear()} aria-label={label} title={label}>
       <Icon name={slow ? 'slow' : 'speak'} />
     </button>
   );

@@ -1,16 +1,19 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { useEnglishVoice } from '../hooks/useEnglishVoice';
+import { useSettings } from '../App';
+import { useSound } from '../hooks/useSound';
 import { countLabel } from '../kit';
 import { appStore } from '../lib/appStore';
 import { DICTATIONS, RECORDINGS, SENTENCES } from '../tasks/build/listening';
 import { nextToTry, useBest } from '../tasks/best';
+import { clockAt } from '../tasks/Player';
 import { LISTENING_BEST, RecordingRun, topicName } from '../tasks/RecordingRun';
 import { getSeen, pickRound } from '../tasks/round';
 import { TaskRun } from '../tasks/TaskRun';
 import type { Entry } from '../tasks/types';
 import type { ListeningExercise } from '../types';
 import { FormRow, Label, PageHead, Pick, Row } from '../ui/ui';
+import { lengthOf } from '../voice';
 import { BestMark } from './Reading';
 
 type Kind = 'recordings' | 'sentences' | 'write';
@@ -30,7 +33,8 @@ export default function Listening() {
   const [level, setLevel] = useState(last.level ?? '');
   const [run, setRun] = useState<Run | null>(null);
   const { best, refresh } = useBest(LISTENING_BEST);
-  const voice = useEnglishVoice();
+  const sound = useSound();
+  const { ttsRate } = useSettings().settings;
 
   const byLevel = <T extends { level?: string }>(list: readonly T[]) => list.filter((x) => !level || x.level === level);
   const recordings = byLevel(RECORDINGS);
@@ -41,6 +45,11 @@ export default function Listening() {
     setLevel(l);
     appStore.set('drills', { ...appStore.get('drills'), listening: { mode: k, level: l || undefined } });
   }
+  /** Dialogue or not, what about, how long. */
+  const about = ({ script, topic }: ListeningExercise) => {
+    const length = lengthOf(script);
+    return [/^\s*[MW]:/m.test(script) ? 'Rozhovor' : 'Vypravování', topicName(topic).toLowerCase(), ...(length ? [clockAt(length, ttsRate)] : [])].join(' · ');
+  };
   const no = (run?.no ?? 0) + 1;
   const open = (ex?: ListeningExercise) => ex && setRun({ no, ex });
   async function start() {
@@ -82,8 +91,8 @@ export default function Listening() {
           </div>
           <div className="drill__go">
             <button type="button" className="btn btn--go btn--big w-full" disabled={(kind === 'recordings' ? recordings : entries).length === 0} onClick={() => void start()}>Začít</button>
-            {voice === 'no' ? (
-              <p className="note mt-2">Tenhle prohlížeč nemá anglický hlas. Místo nahrávek uvidíš přepis.</p>
+            {sound === 'no' ? (
+              <p className="note mt-2">Bez internetu se nahrávky nepustí. Místo nich uvidíš přepis.</p>
             ) : (
               <p className="note mt-2">Hlas a rychlost změníš v <Link to="/settings">nastavení</Link>.</p>
             )}
@@ -101,7 +110,7 @@ export default function Listening() {
                       mark={{ text: ex.level }}
                       name={ex.title}
                       nameLang="en"
-                      desc={`${/^\s*[MW]:/m.test(ex.script) ? 'Rozhovor' : 'Vypravování'} · ${topicName(ex.topic).toLowerCase()}`}
+                      desc={about(ex)}
                       meta={<BestMark best={best[ex.id]} />}
                     />
                   </li>

@@ -19,11 +19,11 @@ export const MODES: { value: VocabMode; label: string }[] = [
 /** From easier to harder as the word becomes familiar, then round and round. */
 const LADDER: Side[] = ['en-cs', 'cs-en', 'write', 'listen'];
 
-/** New words are always introduced in English; without an English voice nothing is asked by ear. */
-export function sideOf(mode: VocabMode, card: Pick<Card, 'isNew' | 'srs'>, voice: boolean): Side {
+/** New words are always introduced in English; what cannot be heard is not asked by ear. */
+export function sideOf(mode: VocabMode, card: Pick<Card, 'isNew' | 'srs'>, sound: boolean): Side {
   if (card.isNew) return 'en-cs';
   const side = mode === 'mix' ? LADDER[Math.max(0, card.srs.totalReviews - 1) % LADDER.length] : mode;
-  return side === 'listen' && !voice ? 'en-cs' : side;
+  return side === 'listen' && !sound ? 'en-cs' : side;
 }
 
 export const POS_CS: Record<VocabWord['partOfSpeech'], string> = {

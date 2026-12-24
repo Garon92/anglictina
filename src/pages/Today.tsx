@@ -6,7 +6,7 @@ import { getDrillSessions, getExamSessions, getStats, kvGet } from '../db';
 import { LastTest } from '../exam/LastTest';
 import { RUN_KEY } from '../exam/names';
 import { testNudge } from '../exam/nudge';
-import { useEnglishVoice } from '../hooks/useEnglishVoice';
+import { useSound } from '../hooks/useSound';
 import { useSpeaker } from '../hooks/useSpeaker';
 import { countLabel, greeting } from '../kit';
 import { addDays, DAY_NAMES_SHORT, dayKey, daysUntil, parseDayKey } from '../lib/dates';
@@ -94,19 +94,19 @@ export default function Today() {
 
 function LessonCard() {
   const { settings } = useSettings();
-  const voice = useEnglishVoice();
+  const sound = useSound();
   const navigate = useNavigate();
   const [lesson, setLesson] = useState<Lesson | null>(null);
 
   useEffect(() => {
     let alive = true;
-    void openLesson(settings, voice !== 'no').then((l) => alive && setLesson(l));
+    void openLesson(settings, sound !== 'no').then((l) => alive && setLesson(l));
     return () => {
       alive = false;
     };
-  }, [settings, voice]);
+  }, [settings, sound]);
 
-  const resize = (v: string) => void openLesson(settings, voice !== 'no', Number(v) as Size).then(setLesson);
+  const resize = (v: string) => void openLesson(settings, sound !== 'no', Number(v) as Size).then(setLesson);
   const left = lesson ? minutesLeft(lesson.steps) : 0;
   return (
     <section className="today__main" aria-labelledby="lesson">

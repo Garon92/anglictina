@@ -167,6 +167,11 @@
   .btn:active:not(:disabled) {
     background: var(--g92-surface-3);
   }
+  .btn[aria-pressed='true'] {
+    border-color: var(--accent);
+    background: var(--g92-info-soft);
+    color: var(--accent-text);
+  }
   .btn:disabled {
     border-color: var(--g92-border);
     color: var(--g92-text-subtle);
@@ -269,8 +274,12 @@
     width: 20px;
     height: 20px;
   }
-  .speak:hover {
+  .speak:hover,
+  .speak.is-on {
     background: var(--g92-info-soft);
+  }
+  .speak.is-on path + path {
+    animation: speak-waves 0.9s ease-in-out infinite;
   }
   @media (pointer: coarse) {
     .speak {
@@ -579,5 +588,12 @@
 @keyframes draw {
   to {
     stroke-dashoffset: 0;
+  }
+}
+
+/* the button of a sound that is being heard */
+@keyframes speak-waves {
+  50% {
+    opacity: 0.2;
   }
 }

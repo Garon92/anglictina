@@ -57,7 +57,7 @@ function recent(sessions: DrillSession[], module: string, today: string): Set<st
   return new Set(sessions.filter((s) => sessionModule(s) === module && daysBetween(s.date, today) <= 5).flatMap((s) => s.tags ?? []));
 }
 
-async function gather(settings: UserSettings, voice: boolean, today: string): Promise<Facts> {
+async function gather(settings: UserSettings, sound: boolean, today: string): Promise<Facts> {
   const [deck, sorted, mistakes, sessions, stats, readingBest, listeningBest] = await Promise.all([
     getDeckOverview(settings),
     sortedUpTo(),
@@ -84,7 +84,7 @@ async function gather(settings: UserSettings, voice: boolean, today: string): Pr
   const second = practised[1] ?? nextChapter(states.filter((s) => s !== first.state), level, today);
   const chapter = ({ state, why }: { state: ChapterState; why: string }) => ({ id: state.chapter.id, name: state.chapter.name, no: state.no, why, isNew: !state.lastDay });
   const reading = text(READING_TEXTS, readingBest, 'reading');
-  const listening = voice ? text(LISTENING_EXERCISES.filter((x) => x.type === 'comprehension'), listeningBest, 'listening') : undefined;
+  const listening = sound ? text(LISTENING_EXERCISES.filter((x) => x.type === 'comprehension'), listeningBest, 'listening') : undefined;
   return {
     day: today,
     level,
@@ -115,9 +115,9 @@ function build(day: string, size: Size, level: Level, plan: Step[], done: Step[]
 }
 
 /** The lesson as it stands now. `size` replaces the length chosen for today. */
-export async function openLesson(settings: UserSettings, voice: boolean, size?: Size): Promise<Lesson> {
+export async function openLesson(settings: UserSettings, sound: boolean, size?: Size): Promise<Lesson> {
   const day = dayKey();
-  const [stored, facts] = await Promise.all([read(day), gather(settings, voice, day)]);
+  const [stored, facts] = await Promise.all([read(day), gather(settings, sound, day)]);
   const want = size ?? stored?.size ?? sizeFor(settings.minutesPerDay);
   const resized = !!size && size !== stored?.size;
   if (resized) await kvSet(key(day), { size, done: stored?.done ?? [] } satisfies Stored).catch(() => {});

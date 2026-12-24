@@ -2,6 +2,7 @@ import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react';
 import { Link, ScrollRestoration, useBlocker, useLocation, useNavigate } from 'react-router';
 import { useSettings } from '../App';
 import { useKeyboard } from '../hooks/useKeyboard';
+import { useOnline } from '../hooks/useSound';
 import { countLabel, setLeaveGuard, toast, UI_ICONS } from '../kit';
 import { confirmLeave, getActiveSession, isFocusMode, subscribeActiveSession } from '../lib/activeSession';
 import { reportActivity } from '../lib/activity';
@@ -11,24 +12,15 @@ import { routeTitle } from '../lib/titles';
 import { useThemeColor } from '../lib/useThemeColor';
 import { onMilestone, onSessionRecorded, recoverPendingSessions } from '../progress';
 import { celebrate } from '../sounds';
-import { stopSpeaking } from '../tts';
+import { stopSpeaking } from '../voice';
 import { Icon } from '../ui/icons';
 import { BarTabs, TabBar } from './Nav';
-
-function subscribeOnline(cb: () => void) {
-  window.addEventListener('online', cb);
-  window.addEventListener('offline', cb);
-  return () => {
-    window.removeEventListener('online', cb);
-    window.removeEventListener('offline', cb);
-  };
-}
 
 export default function Layout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const focus = useSyncExternalStore(subscribeActiveSession, isFocusMode, () => false);
-  const online = useSyncExternalStore(subscribeOnline, () => navigator.onLine, () => true);
+  const online = useOnline();
 
   useThemeColor();
   useEffect(() => registerHelp(), []);
@@ -87,7 +79,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         </button>
       </g92-appbar>
       {!online && (
-        <p className="offline" role="status">Jsi bez internetu. Všechno funguje dál, jen některé hlasy pro poslech můžou chybět.</p>
+        <p className="offline" role="status">Jsi bez internetu. Všechno funguje dál, jen některé nahrávky můžou chybět.</p>
       )}
       <main className="main" id="main">{children}</main>
       {!focus && <TabBar pathname={pathname} />}

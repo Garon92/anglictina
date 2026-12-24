@@ -1,16 +1,18 @@
 import { useRef } from 'react';
 import { useSettings } from '../App';
 import { VOCABULARY } from '../data/vocabulary';
-import { useVoices } from '../hooks/useEnglishVoice';
+import { useVoices } from '../hooks/useSound';
 import { openSettingsDialog, setSettings as setKitSettings } from '../kit';
 import { deleteEverything, restoreBackup, saveBackup } from '../lib/backup';
 import { dayKey } from '../lib/dates';
 import { useInstall } from '../lib/install';
 import { useSettings as useKitSettings } from '../lib/useKitSettings';
-import { setVoiceByName, speak, voiceLabel } from '../tts';
 import type { UserSettings } from '../types';
 import { FormRow, Label, PageHead, Row, Seg, Select } from '../ui/ui';
 import { downloadFile } from '../utils';
+import { chooseVoice, HELLO, speak } from '../voice';
+import { voiceLabel } from '../voice/system';
+import { KeepRecordings } from './KeepRecordings';
 
 /** Options of a numeric setting; a value from an older version stays available. */
 function numbers(list: number[], value: number, unit = ''): { value: string; label: string }[] {
@@ -33,13 +35,13 @@ function exportForAnki() {
 export default function Settings() {
   const { settings, updateSettings } = useSettings();
   const { voice } = useKitSettings();
-  const { voices, ready } = useVoices();
+  const { voices } = useVoices();
   const { canInstall, install } = useInstall();
   const file = useRef<HTMLInputElement>(null);
   const update = (patch: Partial<UserSettings>) => updateSettings({ ...settings, ...patch });
 
   function hear(rate = settings.ttsRate) {
-    void speak('Hello! How are you today?', rate);
+    void speak(HELLO, { rate });
   }
 
   return (
@@ -82,9 +84,9 @@ export default function Settings() {
             <Select
               label="Hlas"
               value={voices.some((v) => v.name === settings.ttsVoice) ? settings.ttsVoice : ''}
-              options={[{ value: '', label: 'nejlepší, který tu je' }, ...voices.map((v) => ({ value: v.name, label: voiceLabel(v) }))]}
+              options={[{ value: '', label: 'nahrávky' }, ...voices.map((v) => ({ value: v.name, label: voiceLabel(v) }))]}
               onChange={(name) => {
-                setVoiceByName(name);
+                chooseVoice(name);
                 update({ ttsVoice: name });
                 hear();
               }}
@@ -103,7 +105,7 @@ export default function Settings() {
           />
         </FormRow>
       </div>
-      {ready && voices.length === 0 && <p className="note mt-1.5 px-1">Tenhle prohlížeč nemá anglický hlas. V telefonu se dá stáhnout v nastavení systému u převodu textu na řeč.</p>}
+      <KeepRecordings />
 
       <Label>Aplikace a data</Label>
       <ul className="sheet rows">
@@ -131,7 +133,8 @@ export default function Settings() {
       <p className="note mt-6 px-1">
         Cvičné testy jsou vlastní, jen stavbou podobné skutečným. Ty najdeš na{' '}
         <a href="https://maturita.cermat.cz/menu/testy-a-zadani-z-predchozich-obdobi" target="_blank" rel="noopener noreferrer">stránkách CERMATu</a>. Výběr slov vychází z{' '}
-        <a href="https://www.newgeneralservicelist.com/" target="_blank" rel="noopener noreferrer">New General Service List</a> (CC BY-SA 4.0).
+        <a href="https://www.newgeneralservicelist.com/" target="_blank" rel="noopener noreferrer">New General Service List</a> (CC BY-SA 4.0). Na nahrávkách mluví počítačový hlas{' '}
+        <a href="https://huggingface.co/hexgrad/Kokoro-82M" target="_blank" rel="noopener noreferrer">Kokoro</a> (Apache 2.0).
       </p>
     </div>
   );

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { useEnglishVoice } from '../hooks/useEnglishVoice';
 import { useKeyboard } from '../hooks/useKeyboard';
-import { useSpeaker } from '../hooks/useSpeaker';
+import { useSound } from '../hooks/useSound';
+import { useSoundsAhead, useSpeaker } from '../hooks/useSpeaker';
 import { countLabel } from '../kit';
 import { confirmLeave, enterFocusMode } from '../lib/activeSession';
 import { playComplete, playFlip } from '../sounds';
@@ -29,7 +29,9 @@ export function CardRun({ deal, mode, title = 'Kartičky', onExit, more, onDone 
 }) {
   const cards = useCards(deal);
   const { card, at, tally, done } = cards;
-  const voice = useEnglishVoice() !== 'no';
+  const sound = useSound(card?.word.en) !== 'no';
+  const texts = useMemo(() => deal.cards.flatMap((c) => [c.word.en, c.word.example]), [deal]);
+  useSoundsAhead(texts, mode === 'listen');
 
   useEffect(() => (done ? undefined : enterFocusMode()), [done]);
   useEffect(() => {
@@ -47,7 +49,7 @@ export function CardRun({ deal, mode, title = 'Kartičky', onExit, more, onDone 
 
   if (done) return onDone ? null : <Summary tally={tally} title={title} onExit={onExit} more={more} />;
   if (!card) return null;
-  const side = sideOf(mode, card, voice);
+  const side = sideOf(mode, card, sound);
   return (
     <div className="page cards">
       <div className="xbar">

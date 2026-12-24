@@ -1,0 +1,24 @@
+{
+  "slova": {
+    "Alfons": "ˈalfɒnz", "Angeles": "ˈanʤəlˌiːz", "Antonín": "ˈantənˌiːn", "Avel": "ˈAvᵊl", "Baťa": "bˈatjə", "Bedřich": "bˈɛdəʒɪk", "Café": "kˈafA", "café": "kˈafA", "Café's": "kˈafAz", "café's": "kˈafAz", "cafés": "kˈafAz",
+    "Čapek": "ʧˈapɛk", "chata": "hˈatə", "Claus": "klˈɔːz", "Czechs": "ʧˈɛks", "domov": "dˈɒmɒv", "Dvořák": "dvˈɔːʒɑːk", "Família": "fəmˈiːlɪə", "Havel": "hˈavᵊl", "guesthouses": "ɡˈɛsthWzɪz", "headteacher": "hˌɛdtˈiːʧə", "headteacher's": "hˌɛdtˈiːʧəz", "headteachers": "hˌɛdtˈiːʧəz",
+    "houses": "hˈWzɪz", "Jágr": "jˈɑːɡə", "Jan": "jˈan", "Jaromír": "jˈaɹəmɪə", "Karel": "kˈaɹəl", "Karlovy": "kˈɑːləvi", "Kde": "ɡdˈɛ", "Klára": "klˈɑːɹə", "Kolya": "kˈɒljə", "koruna": "kˈɒɹʊnə", "Krkonoše": "kˈɜːkənˌɒʃə", "Krumlov": "kɹˈʊmlɒf", "Kutná": "kˈʊtnɑː",
+    "Lipová": "lˈɪpɒvˌɑː", "Lomond": "lˈQmənd", "Lukáš": "lˈuːkɑːʃ", "Markéta": "mˈɑːkɛtə", "maturita": "mˈatʊɹˌɪtə", "Mucha": "mˈʊkə", "můj": "mˈuːi", "náměstí": "nˈamjɛstjˌiː", "Novák": "nˈɒvɑːk", "pomlázka": "pˈɒmlɑːzkə", "Praha": "pɹˈahə", "Riverton": "ɹˈɪvətən", "Rosie's": "ɹˈQziz", "Rowling": "ɹˈQlɪŋ",
+    "Sagrada": "səɡɹˈɑːdə", "secretary": "sˈɛkɹətɹi", "Šumava": "ʃˈʊmavə", "svíčková": "svˈiːʧkɒvˌɑː", "Svěrák": "svjˈɛɹɑːk", "Svobodová": "svˈɒbɒdɒvˌɑː", "there'll": "ðˈɛːəl", "Tomáš": "tˈɒmɑːʃ", "trdelník": "tˈɜːdəlnˌiːk", "Václav": "vˈɑːtslav", "drawer": "dɹˈɔː", "buffet": "bˈʊfA", "august": "ˈɔːɡəst", "consult": "kənsˈʌlt"
+  },
+  "samostatne": {
+    "a": "ˈA", "an": "ˈan", "the": "ðə", "than": "ðˈan", "to": "tˈuː", "IT": "ˌItˈiː", "presents": "pɹˈɛzᵊnts", "read": "ɹˈiːd", "live": "lˈɪv", "lives": "lˈɪvz", "use": "jˈuːz", "close": "klˈQz", "wind": "wˈɪnd", "tear": "tˈɪə", "used": "jˈuːzd", "object": "ˈɒbʤɛkt", "progress": "pɹˈQɡɹɛs", "conduct": "kəndˈʌkt", "suspect": "sˈʌspɛkt", "affect": "əfˈɛkt", "refund": "ɹˈiːfʌnd", "excuse": "ɪkskjˈuːs", "min": "mˈɪnɪt", "rd": "ɹˈQd"
+  },
+  "ve vetach": [
+    ["\\bused to\\b", "[used](/jˈuːst/) to"],
+    ["\\blive from hand\\b", "[live](/lˈɪv/) from hand"],
+    ["\\breuse and recycle\\b", "[reuse](/ɹˌiːjˈuːz/) and recycle"],
+    ["\\bin Nice and\\b", "in [Nice](/nˈiːs/) and"],
+    ["\\b(Karlovy) Vary\\b", "\\1 [Vary](/vˈaɹi/)"],
+    ["\\bLos Angeles\\b", "[Los](/lɒs/) Angeles"],
+    ["\\bLas Ramblas\\b", "[Las](/las/) Ramblas"],
+    ["\\b(Have you|have you) read\\b", "\\1 [read](/ɹˈɛd/)"],
+    ["\\b(easily,) read customer\\b", "\\1 [read](/ɹˈiːd/) customer"],
+    ["\\b(I|[Yy]ou|I often|I usually|I rarely) read (a lot|the news|books every|before bed|every evening|online|printed)\\b", "\\1 [read](/ɹˈiːd/) \\2"]
+  ]
+}

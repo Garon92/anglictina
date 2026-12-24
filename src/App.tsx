@@ -2,7 +2,7 @@ import { useEffect, useState, Suspense, createContext, useContext, lazy, useCall
 import { Outlet } from 'react-router';
 import Layout from './components/Layout';
 import { getSettings, saveSettings } from './db';
-import { initTTS } from './tts';
+import { initVoice } from './voice';
 import type { UserSettings } from './types';
 import { DEFAULT_SETTINGS } from './types';
 import { getSettings as getKitSettings, setSettings as setKitSettings, SETTINGS_KEY } from './kit';
@@ -61,19 +61,30 @@ function migrateVoice(s: UserSettings) {
   if (s.ttsEnabled === false && getKitSettings().voice) setKitSettings({ voice: false });
 }
 
+/** Recordings are better than any voice of a browser; whoever chose one of those before can choose it again. */
+function preferRecordings(s: UserSettings): UserSettings {
+  if (appStore.get('recordingsPreferred')) return s;
+  appStore.set('recordingsPreferred', true);
+  if (!s.ttsVoice) return s;
+  const now = { ...s, ttsVoice: '' };
+  void saveSettings(now);
+  return now;
+}
+
 export default function App() {
   const [settings, setSettings] = useState<UserSettings | null>(null);
 
   useEffect(() => {
     let alive = true;
     getSettings()
-      .then((s) => {
+      .then((saved) => {
         if (!alive) return;
+        const s = preferRecordings(saved);
         migrateAppearance(s);
         migrateVoice(s);
         applyFontSize(s.fontSize);
         setSettings(s);
-        void initTTS(s.ttsVoice);
+        initVoice(s.ttsVoice);
       })
       .catch(() => {
         // IndexedDB unavailable (e.g. very old private mode) — run with defaults in memory.

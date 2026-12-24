@@ -24,7 +24,9 @@ a zbytek času nepřekáží.
 - **Příručka:** pravidla česky, přehled časů s časovou osou, tabulka nepravidelných sloves a tahák, který se vytiskne
   přesně na jeden list A4.
 
-Nahrávky čte hlas, který je v prohlížeči nebo v telefonu. Když tam anglický není, ukáže se místo nahrávky její přepis.
+Slovíčka, věty i poslechy mají vlastní nahrávky, takže znějí všem stejně. Mluví na nich počítačový hlas
+[Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0) s britskou výslovností. Co už jednou hrálo, hraje
+i bez internetu, a poslechy se dají v nastavení stáhnout všechny najednou. Vlastní slovíčka čte hlas z prohlížeče.
 
 ## Klávesy
 
@@ -58,8 +60,11 @@ src/
   exam/              maturita nanečisto: části, záznamový arch, hodiny, bodování, obrázky
   pages/, reference/ ostatní stránky a pravidla
   data/              slova, úlohy, texty, nahrávky, testy A až E
+  voice/             nahrávky, náhradní hlas z prohlížeče a seznam všeho, co se čte nahlas
   ui/, styles/       stavební kameny a vzhled
   db.ts, srs.ts      uložený pokrok a plánování opakování
+public/audio/        hotové nahrávky
+tools/hlas/          jak se nahrávky vyrábějí
 ```
 
 Pár věcí, na které pozor:
@@ -68,6 +73,8 @@ Pár věcí, na které pozor:
   dál začínat stejným id.
 - Každé slovo z textů, nahrávek a testů musí být ve slovníku nebo v `data/glossary.ts`, jinak by na ně nešlo klepnout.
   Hlídá to test.
+- Změněný text potřebuje novou nahrávku, postup je v `tools/hlas/README.md`. U testů a poslechů to hlídá test, jinde
+  do té doby čte hlas z prohlížeče.
 - Která odpověď je správně, posuzuje `lib/answer.ts`: uznává stažené tvary, britský i americký pravopis a víc možností.
   Co se neuzná a mělo by, patří do `alternatives` u úlohy.
 - Stránky se zapisují v `router.tsx`. Po sestavení z nich `scripts/postbuild.mjs` udělá samostatné soubory, takže přímá

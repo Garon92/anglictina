@@ -30,7 +30,7 @@ export function RecordingRun({ ex, session, ...rest }: { ex: ListeningExercise }
       }
     >
       <section className="reader sheet sheet--bleed" aria-label="Nahrávka">
-        <Player script={ex.script} lead="Pusť si nahrávku, kolikrát chceš. Přepis uvidíš na konci." big />
+        <Player script={ex.script} lead="Pusť si nahrávku, kolikrát chceš. Přepis uvidíš na konci." size="big" />
       </section>
     </SplitRun>
   );
